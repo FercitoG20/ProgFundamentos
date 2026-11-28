@@ -1,0 +1,190 @@
+{
+  "isla": 8,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Auto con motor",
+      "consigna": "El auto contiene un motor y le delega el arranque.",
+      "codigo": [
+        "class Motor { encender() { return \"brum\"; } }",
+        "class Auto {",
+        "  constructor() { this.motor = new ___(); }",
+        "  arrancar() { return this.___.encender(); }",
+        "}",
+        "console.log(new Auto().arrancar());"
+      ],
+      "fichas": [
+        "Motor",
+        "motor",
+        "Auto",
+        "encender",
+        "super"
+      ],
+      "respuestas": [
+        "Motor",
+        "motor"
+      ],
+      "exito": "El auto tiene un motor: eso es composición.",
+      "fallo": [
+        "Una cosa es la clase y otra la propiedad donde se guarda.",
+        "Las mayúsculas importan."
+      ],
+      "pistas": [
+        "Primero se fabrica la pieza con su clase.",
+        "Después se usa a través del nombre de la propiedad."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la composición?",
+          "respuesta": "Construir un objeto usando otros objetos como piezas."
+        },
+        {
+          "pregunta": "¿Qué es delegar?",
+          "respuesta": "Pedirle a una pieza que haga una parte del trabajo."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Piezas intercambiables",
+      "consigna": "¿Cómo avanza el robot antes y después?",
+      "codigo": [
+        "const volar = { mover: () => \"vuela\" };",
+        "const nadar = { mover: () => \"nada\" };",
+        "const robot = { modo: volar };",
+        "console.log(robot.modo.mover());",
+        "robot.modo = nadar;",
+        "console.log(robot.modo.mover());"
+      ],
+      "opciones": [
+        "vuela\nvuela",
+        "vuela\nnada",
+        "nada\nnada"
+      ],
+      "correcta": 1,
+      "exito": "Cambiar la pieza cambia el comportamiento sin crear otra clase.",
+      "fallo": [
+        "Observa qué pieza tiene el robot en cada momento.",
+        "La asignación intermedia modifica el resultado posterior."
+      ],
+      "pistas": [
+        "Anota la pieza activa antes de cada impresión.",
+        "Lo ya impreso no cambia."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué es flexible?",
+          "respuesta": "Las piezas se pueden cambiar mientras el programa funciona."
+        },
+        {
+          "pregunta": "¿Se puede hacer con herencia?",
+          "respuesta": "Es más difícil: la clase de un objeto queda fijada al crearlo."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Ensamblar héroe",
+      "consigna": "Escudo y Heroe ya existen. Fabrica el escudo, equípalo, actúa y muestra el resultado.",
+      "lineas": [
+        "const escudo = new Escudo();",
+        "const heroe = new Heroe(escudo);",
+        "const res = heroe.accion();",
+        "console.log(res);"
+      ],
+      "exito": "La pieza se creó y se entregó al objeto que la usa.",
+      "fallo": [
+        "El héroe necesita la pieza para nacer.",
+        "La acción se pide a un héroe ya equipado."
+      ],
+      "pistas": [
+        "Primero la pieza, luego quien la usa.",
+        "Sigue las dependencias entre variables."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es inyectar una pieza?",
+          "respuesta": "Entregársela al objeto desde fuera, normalmente por el constructor."
+        },
+        {
+          "pregunta": "¿Qué gana el héroe?",
+          "respuesta": "Puede recibir cualquier herramienta que tenga el método esperado."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Pieza sin fabricar",
+      "consigna": "El teléfono debe reportar el nivel de su batería.",
+      "codigo": [
+        "class Telefono {",
+        "  constructor() { this.bat = Bateria; }",
+        "  estado() { return this.bat.nivel(); }",
+        "}",
+        "console.log(new Telefono().estado());"
+      ],
+      "linea": 2,
+      "exito": "La composición necesita una instancia, no el molde.",
+      "fallo": [
+        "El método delega correctamente en la pieza.",
+        "Revisa qué se guarda exactamente como batería."
+      ],
+      "pistas": [
+        "¿Se guardó un objeto o el plano para fabricarlo?",
+        "Los métodos de instancia solo existen en los objetos creados."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué diferencia hay entre clase e instancia?",
+          "respuesta": "La clase es el molde; la instancia es el objeto que puede usar sus métodos."
+        },
+        {
+          "pregunta": "¿Cómo se fabrica la pieza?",
+          "respuesta": "Creando un objeto nuevo a partir de su clase."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Mezclar habilidades",
+      "consigna": "¿Qué puede hacer el bot?",
+      "codigo": [
+        "const habla = { hablar() { return \"bip\"; } };",
+        "const corre = { correr() { return this.nombre + \" corre\"; } };",
+        "const bot = Object.assign({ nombre: \"Z\" }, habla, corre);",
+        "console.log(bot.correr());",
+        "console.log(\"hablar\" in bot);"
+      ],
+      "opciones": [
+        "Z corre\nfalse",
+        "undefined corre\ntrue",
+        "Z corre\ntrue"
+      ],
+      "correcta": 2,
+      "exito": "El objeto sumó habilidades de varias fuentes.",
+      "fallo": [
+        "assign copia las propiedades en el primer objeto.",
+        "this se refiere al objeto que hace la llamada."
+      ],
+      "pistas": [
+        "¿Qué propiedades termina teniendo el bot?",
+        "Revisa qué objeto llama a correr."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace Object punto assign?",
+          "respuesta": "Copia las propiedades de varios objetos dentro del primero."
+        },
+        {
+          "pregunta": "¿Cuándo preferir composición?",
+          "respuesta": "Cuando un objeto necesita combinar capacidades que no forman una sola jerarquía."
+        }
+      ]
+    }
+  ]
+}

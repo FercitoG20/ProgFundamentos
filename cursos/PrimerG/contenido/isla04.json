@@ -17,6 +17,20 @@
       "fallo": [
         "El bucle con contador usa inicio, condición y avance.",
         "Cuenta las vueltas empezando en 0: deben ser exactamente tres."
+      ],
+      "pistas": [
+        "El primer hueco es la palabra que inicia un bucle con contador.",
+        "Escribe los valores que tomará i desde 0 y cuenta cuántos deben pasar la condición."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué partes tiene un for?",
+          "respuesta": "Tres, separadas por punto y coma: el inicio del contador, la condición para seguir y el avance al final de cada vuelta."
+        },
+        {
+          "pregunta": "¿Qué hace i++?",
+          "respuesta": "Suma uno a i al terminar cada vuelta."
+        }
       ]
     },
     {
@@ -35,6 +49,20 @@
       "fallo": [
         "Fíjate en el valor inicial del contador.",
         "El operador <= también acepta el número del límite."
+      ],
+      "pistas": [
+        "Fíjate en qué número arranca el contador.",
+        "Pregunta en cada vuelta si la condición sigue siendo verdadera, incluso cuando i llega al límite."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "El for repite el bloque mientras la condición sea verdadera. En cada vuelta console.log muestra el valor actual de i."
+        },
+        {
+          "pregunta": "¿Qué diferencia hay entre < y <=?",
+          "respuesta": "El operador < excluye el número límite. El operador <= también lo acepta."
+        }
       ]
     },
     {
@@ -54,6 +82,20 @@
       "fallo": [
         "El bucle termina solo si la condición llega a ser falsa.",
         "Busca qué le pasa a i en cada vuelta."
+      ],
+      "pistas": [
+        "Anota el valor de i en las tres primeras vueltas. ¿Se acerca al límite o se aleja?",
+        "La condición está bien planteada. Revisa lo que cambia dentro del bucle."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cuándo termina un while?",
+          "respuesta": "Cuando su condición se vuelve falsa. Si nada dentro del bucle acerca la condición a ese momento, nunca acaba."
+        },
+        {
+          "pregunta": "¿Qué es un bucle infinito?",
+          "respuesta": "Es una repetición sin salida. Puede congelar la página porque el programa no avanza a lo demás."
+        }
       ]
     },
     {
@@ -71,6 +113,20 @@
       "fallo": [
         "Si multiplicas antes de contar, multiplicas un cero.",
         "Declara, repite, transforma y al final muestra."
+      ],
+      "pistas": [
+        "Parte de la meta: ¿qué valor debe tener n justo antes de multiplicar?",
+        "Prueba mentalmente qué ocurre si multiplicas cuando n todavía vale cero."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada línea trabaja con el resultado que dejó la anterior. Un bucle termina todas sus vueltas antes de que el programa continúe."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "while (n < 3) { n++; } repite la suma de uno hasta que n deja de ser menor que 3."
+        }
       ]
     },
     {
@@ -91,6 +147,20 @@
       "fallo": [
         "i += 2 hace que el contador avance de dos en dos.",
         "Acumula en s cada valor de i que cumple la condición."
+      ],
+      "pistas": [
+        "Escribe cada valor que toma i mientras sea menor o igual que 6.",
+        "Lleva una columna para s y suma el valor de i en cada vuelta."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "s += i es la forma corta de s = s + i: acumula en s el valor actual del contador."
+        },
+        {
+          "pregunta": "¿Qué hace i += 2?",
+          "respuesta": "Hace que el contador avance de dos en dos en lugar de uno en uno."
+        }
       ]
     }
   ]

@@ -18,6 +18,20 @@
       "fallo": [
         "Primero se declara la función con su palabra reservada.",
         "Para ejecutarla se escribe su nombre seguido de paréntesis."
+      ],
+      "pistas": [
+        "El primer hueco es la palabra reservada que anuncia una función nueva.",
+        "Para ejecutar algo debes referirte exactamente a como lo bautizaste."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una función?",
+          "respuesta": "Es un bloque de instrucciones con nombre. Se define una vez y se puede ejecutar cuantas veces se necesite."
+        },
+        {
+          "pregunta": "¿Qué hacen los paréntesis?",
+          "respuesta": "Después de un nombre, los paréntesis llaman a la función, es decir, la ejecutan en ese momento."
+        }
       ]
     },
     {
@@ -38,6 +52,20 @@
       "fallo": [
         "Declarar una función no ejecuta lo que tiene dentro.",
         "Sigue el flujo y localiza dónde ocurre la llamada."
+      ],
+      "pistas": [
+        "Localiza la línea donde se usa el nombre con paréntesis fuera de su definición.",
+        "Marca qué console.log se ejecuta primero al seguir el flujo, no al leer el texto."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Definir es lo mismo que llamar?",
+          "respuesta": "No. Definir solo guarda las instrucciones con un nombre. Llamar es pedir que se ejecuten."
+        },
+        {
+          "pregunta": "¿En qué orden se lee el programa?",
+          "respuesta": "De arriba hacia abajo. Al llegar a una llamada, salta dentro de la función, la completa y regresa."
+        }
       ]
     },
     {
@@ -57,6 +85,20 @@
       "fallo": [
         "El cálculo y la llamada están bien escritos.",
         "Revisa qué valor sale realmente de la función."
+      ],
+      "pistas": [
+        "La función hace el cálculo. La duda es qué pasa con ese resultado.",
+        "Compara el nombre que se calcula con el nombre que se entrega."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "return entrega un valor a quien llamó a la función y la termina en ese punto."
+        },
+        {
+          "pregunta": "¿Cómo rastreo el valor devuelto?",
+          "respuesta": "Sustituye el parámetro n por 4 y calcula cada línea. Al final observa qué dato sale de la función."
+        }
       ]
     },
     {
@@ -74,6 +116,20 @@
       "fallo": [
         "Una función flecha debe existir antes de poder usarse.",
         "y necesita el resultado guardado en x."
+      ],
+      "pistas": [
+        "¿Qué debe existir antes de poder llamar a sumar?",
+        "Mira los argumentos de cada llamada: una de ellas depende del resultado de la otra."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Una llamada solo puede usar funciones y datos que ya existen. El resultado de una llamada puede convertirse en la entrada de otra."
+        },
+        {
+          "pregunta": "¿Qué es una función flecha?",
+          "respuesta": "Es una forma corta de escribir una función. En (a, b) => a + b se reciben dos datos y se devuelve su suma."
+        }
       ]
     },
     {
@@ -94,6 +150,20 @@
       "fallo": [
         "e = 2 solo se usa cuando la llamada no envía ese dato.",
         "Recuerda que 2 ** 3 es 2 multiplicado por sí mismo tres veces."
+      ],
+      "pistas": [
+        "En cada llamada cuenta cuántos datos se envían.",
+        "Sustituye n y e por sus valores en cada caso y calcula por separado."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un parámetro por defecto?",
+          "respuesta": "Es el valor que toma un parámetro cuando la llamada no envía ese dato. Si lo envía, se usa el que llegó."
+        },
+        {
+          "pregunta": "¿Qué hace el operador **?",
+          "respuesta": "Eleva a una potencia: multiplica la base por sí misma tantas veces como indique el exponente."
+        }
       ]
     }
   ]

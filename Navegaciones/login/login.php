@@ -1,4 +1,10 @@
-<?php $pagina_actual = 'login'; ?>
+<?php
+// La sesión se abre antes de enviar HTML (encabezado.php la reutiliza).
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$pagina_actual = 'login';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,53 +12,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ingresar | ProgFundamentos</title>
     
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <?php include '../../cabeza.php'; ?>
     <link rel="stylesheet" href="../../home.css">
     <link rel="stylesheet" href="login.css">
-
-    <style>
-        .modal-error-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            z-index: 9999;
-            align-items: center; justify-content: center;
-        }
-        .modal-error-card {
-            background: white;
-            width: 90%; max-width: 380px;
-            padding: 30px; border-radius: 24px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
-        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .modal-icon {
-            width: 60px; height: 60px; background: rgba(255, 71, 87, 0.1);
-            color: #ff4757; display: flex; align-items: center; justify-content: center;
-            font-size: 30px; border-radius: 50%; margin: 0 auto 15px;
-        }
-        .modal-btn {
-            background: #00bcd4; color: white; border: none;
-            padding: 12px 25px; border-radius: 12px;
-            font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px;
-        }
-    </style>
 </head>
 <body>
     <div id="modalError" class="modal-error-overlay">
         <div class="modal-error-card">
             <div class="modal-icon"><i class="ri-shield-user-fill"></i></div>
-            <h3 id="modalTitle" style="color: #2d3436; margin-bottom: 10px;">Error de Acceso</h3>
-            <p id="modalDesc" style="color: #636e72; font-size: 0.95rem;"></p>
+            <h3 id="modalTitle">Error de Acceso</h3>
+            <p id="modalDesc"></p>
             <button class="modal-btn" onclick="closeModal()">Intentar de nuevo</button>
         </div>
     </div>
 
     <div class="progress-container"><div class="progress-bar" id="scroll-bar"></div></div>
-    <div class="ambient-glow"></div>
     
     <?php include '../../encabezado.php'; ?>
 
@@ -61,13 +35,13 @@
             <div class="login-grid glass-panel">
                 
                 <div class="login-hero">
-                    <div class="login-badge">PF</div>
+                    <img class="login-logo" src="/AppCurso/imagenes/iconos/icon-192.png" alt="" width="96" height="96">
                     <h1>Prog<span class="outline">Fundamentos</span></h1>
                     <p>Inicia sesión para acceder al contenido de tu curso: temario, proyectos y recursos interactivos.</p>
                     <div class="login-chips">
-                        <span class="chip">💡 Lógica</span>
-                        <span class="chip">📚 Recursos</span>
-                        <span class="chip">🧪 Prácticas</span>
+                        <span class="chip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Lógica</span>
+                        <span class="chip"><i class="ri-book-open-line" aria-hidden="true"></i> Recursos</span>
+                        <span class="chip"><i class="ri-flask-line" aria-hidden="true"></i> Prácticas</span>
                     </div>
                 </div>
 
@@ -85,7 +59,7 @@
                             <label for="password">Contraseña</label>
                             <div class="password-wrapper">
                                 <input type="password" id="password" name="password" placeholder="••••••••" required>
-                                <button type="button" id="togglePassword" class="toggle-btn">
+                                <button type="button" id="togglePassword" class="toggle-btn" aria-label="Mostrar u ocultar contraseña">
                                     <i class="ri-eye-line"></i>
                                 </button>
                             </div>
@@ -99,7 +73,7 @@
                             <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
                         </div>
 
-                        <button type="submit" class="btn-theme login-btn">
+                        <button type="submit" class="login-btn">
                             <span>Entrar</span>
                             <i class="ri-arrow-right-line"></i>
                         </button>

@@ -16,6 +16,20 @@
       "fallo": [
         "Necesitas el método que busca un solo elemento por su id.",
         "El texto visible de un nodo no se cambia con value."
+      ],
+      "pistas": [
+        "El primer método busca por id y devuelve un solo elemento. Su nombre lo dice.",
+        "La segunda propiedad se refiere al contenido de texto del nodo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es el DOM?",
+          "respuesta": "Es la representación de la página como un árbol de elementos que JavaScript puede consultar y modificar."
+        },
+        {
+          "pregunta": "¿Cómo cambio lo que se lee en pantalla?",
+          "respuesta": "Cada elemento tiene propiedades. Una controla su texto visible y otras controlan cosas como el valor de un campo."
+        }
       ]
     },
     {
@@ -34,6 +48,20 @@
       "fallo": [
         "Esa línea funcionaría si la variable b tuviera el botón.",
         "Revisa el símbolo usado para buscar: ¿es de clase o de id?"
+      ],
+      "pistas": [
+        "Compara cómo está declarado el botón en el HTML con la forma en que se le busca.",
+        "El error puede notarse en una línea posterior, pero toca la línea que lo origina."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo funcionan los selectores?",
+          "respuesta": "querySelector usa la sintaxis de CSS. Cada tipo de búsqueda tiene su propio símbolo: no se busca igual una clase que un id."
+        },
+        {
+          "pregunta": "¿Qué pasa si no encuentra nada?",
+          "respuesta": "Devuelve null. Los errores aparecen después, al intentar usar ese resultado vacío."
+        }
       ]
     },
     {
@@ -51,6 +79,20 @@
       "fallo": [
         "No puedes pedir el hijo de un nodo que aún no tienes.",
         "El texto debe modificarse antes de mostrarlo."
+      ],
+      "pistas": [
+        "Sigue el árbol: ¿qué nodo se obtiene directamente del documento?",
+        "Ordena las acciones en localizar, bajar al hijo, modificar y mostrar."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Para llegar a un hijo primero necesitas a su padre. Y un cambio debe ocurrir antes de mostrar el resultado."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "firstElementChild devuelve el primer elemento contenido dentro de otro."
+        }
       ]
     },
     {
@@ -69,6 +111,20 @@
       "fallo": [
         "toggle agrega la clase si falta y la quita si existe.",
         "contains responde con verdadero o falso."
+      ],
+      "pistas": [
+        "Anota qué clases tiene panel después de cada línea.",
+        "Alternar significa hacer lo contrario del estado actual."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace classList?",
+          "respuesta": "Administra las clases de un elemento. add agrega, toggle alterna y contains pregunta si una clase está presente."
+        },
+        {
+          "pregunta": "¿Qué tipo de dato devuelve contains?",
+          "respuesta": "Responde a una pregunta, así que entrega un valor lógico y no el nombre de la clase."
+        }
       ]
     },
     {
@@ -87,6 +143,20 @@
       "fallo": [
         "Hay un método que registra quién escucha un evento.",
         "El nombre del evento se escribe sin el prefijo on."
+      ],
+      "pistas": [
+        "El primer hueco es un método que sirve para escuchar eventos.",
+        "El segundo es el nombre del evento y va entre las comillas que ya están escritas."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un evento?",
+          "respuesta": "Es algo que ocurre en la página, como un clic. Puedes indicar qué función debe ejecutarse cuando suceda."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "El bloque entre llaves es la función que quedará esperando. panel.classList.add le agrega la clase activo."
+        }
       ]
     }
   ]

@@ -17,6 +17,20 @@
       "fallo": [
         "El temporizador no detiene las líneas siguientes.",
         "Lo programado se ejecuta cuando pasa el tiempo indicado."
+      ],
+      "pistas": [
+        "Separa lo que se ejecuta de inmediato de lo que queda programado.",
+        "Primero termina todo el código directo; los temporizadores atienden después."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la asincronía?",
+          "respuesta": "Algunas tareas se programan para terminar más tarde. Mientras tanto, el programa continúa con las líneas siguientes."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "setTimeout guarda una función y la ejecuta cuando transcurre el tiempo indicado, en milisegundos."
+        }
       ]
     },
     {
@@ -35,6 +49,20 @@
       "fallo": [
         "Una función repite en intervalos; otra se ejecuta una sola vez.",
         "El tiempo se escribe en milisegundos, no en segundos."
+      ],
+      "pistas": [
+        "Lee los nombres de los temporizadores en inglés y descarta el que sugiere repetición.",
+        "Convierte los segundos de la consigna a milisegundos."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué diferencia hay entre los temporizadores?",
+          "respuesta": "JavaScript ofrece uno que ejecuta la tarea una sola vez y otro que la repite cada cierto intervalo."
+        },
+        {
+          "pregunta": "¿En qué unidad va el tiempo?",
+          "respuesta": "En milisegundos. Mil milisegundos equivalen a un segundo."
+        }
       ]
     },
     {
@@ -54,6 +82,20 @@
       "fallo": [
         "Esa línea es correcta si p ya contiene los datos.",
         "Busca dónde se pide algo que tarda sin usar await."
+      ],
+      "pistas": [
+        "Busca la llamada que devuelve algo que tarda en llegar.",
+        "El fallo se nota al leer los datos, pero se origina donde se obtuvieron."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una promesa?",
+          "respuesta": "Es un objeto que representa un resultado que todavía no está listo."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "await pausa la función async hasta que la promesa se resuelve y entrega su resultado."
+        }
       ]
     },
     {
@@ -71,6 +113,20 @@
       "fallo": [
         "No puedes convertir una respuesta que todavía no llegó.",
         "Para contar los datos primero deben estar listos."
+      ],
+      "pistas": [
+        "Fíjate en los nombres: cada línea crea una variable que otra necesita.",
+        "Empieza por la única línea que no depende de ninguna variable anterior."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada paso usa el resultado del anterior: no se puede transformar ni contar algo que todavía no se tiene."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "fetch pide información a una dirección y res.json() convierte la respuesta en datos que JavaScript puede usar."
+        }
       ]
     },
     {
@@ -90,6 +146,20 @@
       "fallo": [
         "Ni siquiera un tiempo de 0 se adelanta al código directo.",
         "Las promesas resueltas tienen prioridad sobre setTimeout."
+      ],
+      "pistas": [
+        "Identifica la única línea que imprime sin pasar por ninguna cola.",
+        "Entre una promesa resuelta y un temporizador, recuerda cuál se atiende antes."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la cola de tareas?",
+          "respuesta": "El código directo se ejecuta primero. Lo pendiente espera en colas distintas y no todas tienen la misma prioridad."
+        },
+        {
+          "pregunta": "¿Cero milisegundos es inmediato?",
+          "respuesta": "No. Aun con cero, la función queda programada y debe esperar su turno."
+        }
       ]
     }
   ]

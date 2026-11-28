@@ -1,0 +1,189 @@
+{
+  "isla": 4,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "salida",
+      "titulo": "Torre de platos",
+      "consigna": "¿Qué platos salen?",
+      "codigo": [
+        "const pila = [];",
+        "pila.push(\"A\");",
+        "pila.push(\"B\");",
+        "pila.push(\"C\");",
+        "console.log(pila.pop());",
+        "console.log(pila.pop());"
+      ],
+      "opciones": [
+        "A\nB",
+        "C\nB",
+        "C\nA"
+      ],
+      "correcta": 1,
+      "exito": "El último en entrar fue el primero en salir.",
+      "fallo": [
+        "Imagina una torre: solo puedes tomar el de arriba.",
+        "Después de retirar uno, cambia cuál queda arriba."
+      ],
+      "pistas": [
+        "Apila las letras una sobre otra en papel.",
+        "Cada pop quita la que está en la cima en ese momento."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significa LIFO?",
+          "respuesta": "Son las siglas en inglés de último en entrar, primero en salir."
+        },
+        {
+          "pregunta": "¿Qué operaciones tiene una pila?",
+          "respuesta": "Apilar con push y desapilar con pop, siempre por el mismo extremo."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "completar",
+      "titulo": "La cima",
+      "consigna": "Mira el elemento de la cima sin quitarlo y muestra cuántos hay.",
+      "codigo": [
+        "const pila = [4, 9, 7];",
+        "console.log(pila[pila.length - ___]);",
+        "console.log(pila.___);"
+      ],
+      "fichas": [
+        "1",
+        "0",
+        "length",
+        "pop",
+        "2"
+      ],
+      "respuestas": [
+        "1",
+        "length"
+      ],
+      "exito": "Consultaste la cima y la pila quedó intacta.",
+      "fallo": [
+        "La cima es la última posición ocupada.",
+        "La segunda línea pregunta cuántos hay, no quita ninguno."
+      ],
+      "pistas": [
+        "Calcula el índice del último elemento a partir de la longitud.",
+        "Necesitas una propiedad que informe el tamaño."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la cima?",
+          "respuesta": "El elemento que entró más recientemente y que saldría con el siguiente pop."
+        },
+        {
+          "pregunta": "¿En qué se diferencia mirar de desapilar?",
+          "respuesta": "Mirar solo lee el dato. Desapilar lo lee y además lo elimina."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Versiones apiladas",
+      "consigna": "Cada versión nace de la anterior. Apílalas, saca la más nueva y repórtala.",
+      "lineas": [
+        "const pila = [\"v1\"];",
+        "pila.push(pila[0] + \".2\");",
+        "pila.push(pila[1] + \".3\");",
+        "const cima = pila.pop();",
+        "console.log(cima, pila.length);"
+      ],
+      "exito": "Apilaste en orden y recuperaste la versión más reciente.",
+      "fallo": [
+        "Una línea usa una posición que otra tiene que llenar antes.",
+        "Saca la cima solo cuando ya esté completa la pila."
+      ],
+      "pistas": [
+        "Fíjate en los índices que lee cada push.",
+        "La posición uno solo existe después del primer push."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada push lee un elemento anterior, así que ese elemento debe estar apilado primero."
+        },
+        {
+          "pregunta": "¿Dónde se usan las pilas?",
+          "respuesta": "En el botón deshacer, en el historial del navegador y en las llamadas a funciones."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Disciplina rota",
+      "consigna": "La pila debe atender el último plato que llegó: C.",
+      "codigo": [
+        "const pila = [];",
+        "pila.push(\"A\");",
+        "pila.push(\"C\");",
+        "const plato = pila.shift();",
+        "console.log(plato);"
+      ],
+      "linea": 4,
+      "exito": "shift saca por el principio; una pila usa pop.",
+      "fallo": [
+        "Esa línea respeta las reglas de la pila.",
+        "Busca la operación que trabaja por el extremo equivocado."
+      ],
+      "pistas": [
+        "¿Por qué lado entran los platos? ¿Por qué lado salen aquí?",
+        "En una pila se entra y se sale por el mismo extremo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace shift?",
+          "respuesta": "Retira el primer elemento del arreglo, el más antiguo."
+        },
+        {
+          "pregunta": "¿Qué regla sigue una pila?",
+          "respuesta": "Solo se toca la cima: lo último que entró es lo primero que sale."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Texto al revés",
+      "consigna": "¿Qué imprime este vaciado de pila?",
+      "codigo": [
+        "const pila = \"SOL\".split(\"\");",
+        "let r = \"\";",
+        "while (pila.length > 0) {",
+        "  r += pila.pop();",
+        "}",
+        "console.log(r);"
+      ],
+      "opciones": [
+        "SOL",
+        "LOS",
+        "LSO"
+      ],
+      "correcta": 1,
+      "exito": "Vaciar una pila entrega los datos en orden inverso.",
+      "fallo": [
+        "Anota qué letra sale en cada vuelta.",
+        "El texto se construye en el orden en que salen, no en el que entraron."
+      ],
+      "pistas": [
+        "Escribe la pila y táchala desde arriba.",
+        "La primera letra que sale es la última de la palabra."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace split con comillas vacías?",
+          "respuesta": "Parte el texto en un arreglo con una letra en cada posición."
+        },
+        {
+          "pregunta": "¿Cuándo termina el bucle?",
+          "respuesta": "Cuando la pila ya no tiene elementos."
+        }
+      ]
+    }
+  ]
+}

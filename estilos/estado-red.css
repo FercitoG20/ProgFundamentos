@@ -1,19 +1,32 @@
-/* Indicador de red en las páginas con encabezado */
+/* Píldora de estado de red, dentro de la barra de navegación */
 .estado-red {
-    position: fixed;
-    top: 98px;                 /* debajo de la barra de navegación */
-    right: 12px;
-    z-index: 900;              /* queda bajo el menú móvil */
-    max-width: calc(100vw - 24px);
-    padding: 5px 11px;
-    border: 1px solid rgba(0, 255, 204, 0.45);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 28px;
+    padding: 0 11px;
+    border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
     border-radius: 999px;
-    background: rgba(2, 6, 23, 0.9);
-    color: #00ffcc;
-    font: 700 0.7rem ui-monospace, "SF Mono", "Ubuntu Mono", Menlo, Consolas, monospace;
-    letter-spacing: 0.03em;
-    pointer-events: none;      /* nunca tapa un toque */
+    background: var(--success-soft);
+    color: var(--success);
+    font: 700 0.68rem var(--font-mono);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 .estado-red[hidden] { display: none; }
-.estado-red.sincronizando { border-color: rgba(56, 189, 248, 0.6); color: #38bdf8; }
-.estado-red.local { border-color: rgba(251, 191, 36, 0.65); color: #fbbf24; }
+.estado-red .punto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.estado-red i { font-size: 0.9rem; line-height: 1; }
+.estado-red .corto { display: none; }
+.estado-red.sincronizando { border-color: color-mix(in srgb, var(--accent-text) 45%, transparent); background: var(--accent-soft); color: var(--accent-text); }
+.estado-red.local { border-color: color-mix(in srgb, var(--warning) 50%, transparent); background: var(--warning-soft); color: var(--warning); }
+
+/* Entre menú desplegable y escritorio amplio se usa la etiqueta corta */
+@media (max-width: 1500px) {
+    .estado-red .largo { display: none; }
+    .estado-red .corto { display: inline; }
+}
+@media (max-width: 480px) {
+    .estado-red { justify-content: center; min-width: 30px; padding: 0 8px; }
+    .estado-red .corto { display: none; }
+}

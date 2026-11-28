@@ -1,0 +1,195 @@
+{
+  "isla": 5,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Dron de carga",
+      "consigna": "Carguero debe heredar de Dron y poder volar.",
+      "codigo": [
+        "class Dron {",
+        "  volar() { return \"vuelo\"; }",
+        "}",
+        "class Carguero ___ Dron {}",
+        "console.log(new Carguero().___());"
+      ],
+      "fichas": [
+        "extends",
+        "volar",
+        "super",
+        "implements",
+        "cargar"
+      ],
+      "respuestas": [
+        "extends",
+        "volar"
+      ],
+      "exito": "La clase hija obtuvo el método sin volver a escribirlo.",
+      "fallo": [
+        "Hay una palabra reservada que enlaza dos clases.",
+        "Solo puedes llamar métodos que alguna de las clases defina."
+      ],
+      "pistas": [
+        "La palabra significa extiende.",
+        "Revisa qué método tiene la clase base."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la herencia?",
+          "respuesta": "Crear una clase a partir de otra para recibir sus datos y métodos."
+        },
+        {
+          "pregunta": "¿Qué es la clase base?",
+          "respuesta": "La clase de la que se hereda."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Orden de nacimiento",
+      "consigna": "¿En qué orden se anuncian?",
+      "codigo": [
+        "class Base {",
+        "  constructor() { console.log(\"base\"); }",
+        "}",
+        "class Hija extends Base {",
+        "  constructor() { super(); console.log(\"hija\"); }",
+        "}",
+        "new Hija();"
+      ],
+      "opciones": [
+        "hija\nbase",
+        "base\nhija",
+        "hija"
+      ],
+      "correcta": 1,
+      "exito": "super ejecuta primero el constructor de la clase base.",
+      "fallo": [
+        "Sigue las instrucciones del constructor hijo en orden.",
+        "Hay una llamada que salta a otro constructor."
+      ],
+      "pistas": [
+        "¿Qué hace la primera instrucción de la hija?",
+        "Después de volver, continúa con la siguiente línea."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace super con paréntesis?",
+          "respuesta": "Llama al constructor de la clase de la que se hereda."
+        },
+        {
+          "pregunta": "¿Es obligatorio?",
+          "respuesta": "En una clase hija con constructor propio, sí, antes de usar this."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Dato que no sube",
+      "consigna": "Profe hereda de Persona, pero pierde el nombre. Toca la línea corrupta.",
+      "codigo": [
+        "class Profe extends Persona {",
+        "  constructor(n) {",
+        "    super();",
+        "  }",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "super debe recibir los datos que la base necesita.",
+      "fallo": [
+        "La herencia está bien declarada.",
+        "Sigue el nombre: llega a la clase hija, ¿y luego?"
+      ],
+      "pistas": [
+        "El constructor de Persona espera un dato.",
+        "Revisa qué se envía hacia la clase base."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo viaja un dato a la base?",
+          "respuesta": "Como argumento dentro de la llamada a super."
+        },
+        {
+          "pregunta": "¿Quién guarda el nombre?",
+          "respuesta": "El constructor de la clase Persona."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Instancia heredera",
+      "consigna": "Perro hereda de Animal. Define el nombre, crea el perro, pide su ladrido y muéstralo.",
+      "lineas": [
+        "const nombre = \"Fido\";",
+        "const p = new Perro(nombre);",
+        "const voz = p.ladra();",
+        "console.log(voz);"
+      ],
+      "exito": "El constructor heredado preparó al perro.",
+      "fallo": [
+        "El objeto necesita el nombre para nacer.",
+        "El ladrido se pide a un perro ya creado."
+      ],
+      "pistas": [
+        "Sigue los nombres de las variables.",
+        "Dato, objeto, acción y reporte."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Perro necesita su propio constructor?",
+          "respuesta": "No: si no define uno, usa el de la clase base."
+        },
+        {
+          "pregunta": "¿Qué agrega la hija?",
+          "respuesta": "Comportamientos propios, además de lo heredado."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "completar",
+      "titulo": "Ampliar la herencia",
+      "consigna": "La hija reutiliza el saludo base y le agrega un signo: Hola!",
+      "codigo": [
+        "class A { hola() { return \"Hola\"; } }",
+        "class B extends A {",
+        "  hola() { return ___.hola() + ___; }",
+        "}",
+        "console.log(new B().hola());"
+      ],
+      "fichas": [
+        "super",
+        "\"!\"",
+        "this",
+        "\"?\"",
+        "A"
+      ],
+      "respuestas": [
+        "super",
+        "\"!\""
+      ],
+      "exito": "Reutilizaste el método base y lo ampliaste.",
+      "fallo": [
+        "Llamarte a ti mismo no te lleva a la clase base.",
+        "Compara el signo pedido en la consigna."
+      ],
+      "pistas": [
+        "Necesitas la referencia a la clase padre.",
+        "La consigna muestra exactamente cómo termina el texto."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace super punto hola?",
+          "respuesta": "Ejecuta la versión del método que está en la clase base."
+        },
+        {
+          "pregunta": "¿Qué pasaría usando this?",
+          "respuesta": "El método se llamaría a sí mismo sin fin."
+        }
+      ]
+    }
+  ]
+}

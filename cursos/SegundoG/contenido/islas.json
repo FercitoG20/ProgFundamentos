@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "titulo": "Arreglos",
+    "rotulo": "Arreglos",
+    "corto": "ARR",
+    "color": "#00ffcc",
+    "centro": "contenedor",
+    "descripcion": "Arreglos de una dimensión: casillas numeradas desde cero para guardar muchos datos bajo un solo nombre."
+  },
+  {
+    "id": 2,
+    "titulo": "Métodos de Arrays",
+    "rotulo": "Métodos",
+    "corto": "MAP",
+    "color": "#38bdf8",
+    "centro": "engranes",
+    "descripcion": "push, pop, map y filter: agregar, retirar, transformar y seleccionar elementos sin bucles manuales."
+  },
+  {
+    "id": 3,
+    "titulo": "Matrices 2D",
+    "rotulo": "Matrices",
+    "corto": "2D",
+    "color": "#a78bfa",
+    "centro": "cristal",
+    "descripcion": "Tablas de filas y columnas: arreglos dentro de arreglos y bucles anidados para recorrerlas."
+  },
+  {
+    "id": 4,
+    "titulo": "Pilas (LIFO)",
+    "rotulo": "Pilas",
+    "corto": "LIFO",
+    "color": "#ff9800",
+    "centro": "torre",
+    "descripcion": "Estructura donde el último en entrar es el primero en salir: historiales, deshacer y llamadas."
+  },
+  {
+    "id": 5,
+    "titulo": "Colas (FIFO)",
+    "rotulo": "Colas",
+    "corto": "FIFO",
+    "color": "#f44336",
+    "centro": "compuerta",
+    "descripcion": "Estructura de turnos: quien llega primero se atiende primero. Impresoras, filas y mensajes."
+  },
+  {
+    "id": 6,
+    "titulo": "Hash Maps",
+    "rotulo": "Hash Maps",
+    "corto": "MAP",
+    "color": "#22d3ee",
+    "centro": "red",
+    "descripcion": "Diccionarios de clave y valor: Map y objetos para encontrar un dato al instante por su nombre."
+  },
+  {
+    "id": 7,
+    "titulo": "Conjuntos (Sets)",
+    "rotulo": "Sets",
+    "corto": "SET",
+    "color": "#c084fc",
+    "centro": "nodo",
+    "descripcion": "Colecciones sin repetidos: pertenencia, limpieza de duplicados e intersecciones."
+  },
+  {
+    "id": 8,
+    "titulo": "Búsqueda",
+    "rotulo": "Búsqueda",
+    "corto": "BUS",
+    "color": "#ffc107",
+    "centro": "proyector",
+    "descripcion": "Búsqueda lineal y binaria: encontrar datos revisando uno por uno o partiendo a la mitad."
+  },
+  {
+    "id": 9,
+    "titulo": "Ordenamiento",
+    "rotulo": "Orden",
+    "corto": "SORT",
+    "color": "#4ade80",
+    "centro": "bucle",
+    "descripcion": "Burbuja y selección: comparar e intercambiar hasta dejar los datos en orden."
+  },
+  {
+    "id": 10,
+    "titulo": "Strings y Buffers",
+    "rotulo": "Strings",
+    "corto": "STR",
+    "color": "#a5b4fc",
+    "centro": "fabrica",
+    "descripcion": "Manipulación de texto y memoria de tamaño fijo: separar, recortar, transformar y almacenar."
+  }
+]

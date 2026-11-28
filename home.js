@@ -9,38 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', handleScroll);
 
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const navMenu = document.getElementById('nav-menu');
-
-    if (mobileBtn && navMenu) {
-        mobileBtn.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-    }
-
-    const btnTheme = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-
-    const setTheme = (theme) => {
-        if (theme === 'dark') {
-            document.body.classList.add('dark-mode');
-            if(btnTheme) btnTheme.innerText = 'MODO CLARO';
-        } else {
-            document.body.classList.remove('dark-mode');
-            if(btnTheme) btnTheme.innerText = 'MODO OSCURO';
-        }
-        localStorage.setItem('theme', theme);
-    };
-    
-    setTheme(savedTheme);
-
-    if(btnTheme) {
-        btnTheme.addEventListener('click', () => {
-            const isDark = document.body.classList.contains('dark-mode');
-            setTheme(isDark ? 'light' : 'dark');
-        });
-    }
-
     document.querySelectorAll('.scroll-to').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -53,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     const elementPosition = targetElement.getBoundingClientRect().top;
                     const offsetPosition = elementPosition + window.pageYOffset - offset;
                     window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-                    if(navMenu && navMenu.classList.contains('active')) navMenu.classList.remove('active');
                 }
             }
         });
@@ -88,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         camera.position.set(1.2, 0.5, 1.8);
 
         const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-        renderer.setSize(width, height);
+        renderer.setSize(width, height, false);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         
         const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -102,8 +69,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const shaderUniforms = {
             uTime: { value: 0 },
-            uColor1: { value: new THREE.Color(0x00ffff) }, 
-            uColor2: { value: new THREE.Color(0x883997) }
+            uColor1: { value: new THREE.Color() },
+            uColor2: { value: new THREE.Color() }
         };
         
         const vertexShader = `
@@ -149,14 +116,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const dataCore = new THREE.Mesh(coreGeometry, coreMaterial);
         scene.add(dataCore);
-        
-        const light1 = new THREE.PointLight(0x00ffff, 1.5, 8);
-        light1.position.set(2, 2, 2);
-        scene.add(light1);
-        
-        const light2 = new THREE.PointLight(0x883997, 1.5, 8);
-        light2.position.set(-2, -2, 2);
-        scene.add(light2);
+
+        // La mezcla aditiva desaparece sobre fondo claro: allí se usa la normal.
+        function pintarTema() {
+            const claro = document.documentElement.dataset.theme === 'light';
+            shaderUniforms.uColor1.value.set(claro ? 0x0e7490 : 0x06b6d4);
+            shaderUniforms.uColor2.value.set(claro ? 0x1d4ed8 : 0x2563eb);
+            coreMaterial.blending = claro ? THREE.NormalBlending : THREE.AdditiveBlending;
+            coreMaterial.needsUpdate = true;
+        }
+        pintarTema();
+        window.addEventListener('pf:tema', pintarTema);
 
         const clock = new THREE.Clock();
 
@@ -164,10 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(animate);
             const elapsedTime = clock.getElapsedTime();
             shaderUniforms.uTime.value = elapsedTime;
-            light1.position.x = Math.sin(elapsedTime * 0.7) * 2;
-            light1.position.y = Math.cos(elapsedTime * 0.5) * 2;
-            light2.position.x = Math.sin(elapsedTime * 0.3) * -2;
-            light2.position.y = Math.cos(elapsedTime * 0.4) * -2;
             controls.update();
             renderer.render(scene, camera);
         }
@@ -177,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const newHeight = container.clientHeight;
             camera.aspect = newWidth / newHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(newWidth, newHeight);
+            renderer.setSize(newWidth, newHeight, false);
         });
 
         animate();

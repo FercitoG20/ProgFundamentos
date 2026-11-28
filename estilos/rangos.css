@@ -1,0 +1,19 @@
+/* Colores e insignia de los rangos de Arena (clasificacion.php y estadisticas.php). */
+
+body.clasificacion, body.estadisticas {
+    --oro: #FBBF24; --plata: #CBD5E1; --bronce: #F08A4B; --platino: #7DD3FC; --diamante: #C4A5FF;
+}
+:root[data-theme="light"] :is(body.clasificacion, body.estadisticas) {
+    --oro: #92580A; --plata: #475569; --bronce: #9A3412; --platino: #0E7490; --diamante: #6D28D9;
+}
+
+.insignia {
+    --tono: var(--bronce);
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--tono) 55%, transparent);
+    border-radius: 999px; background: color-mix(in srgb, var(--tono) 12%, transparent); color: var(--tono);
+    font: 800 0.7rem var(--font-ui); white-space: nowrap;
+}
+.insignia.plata { --tono: var(--plata); }
+.insignia.oro { --tono: var(--oro); }
+.insignia.platino { --tono: var(--platino); }
+.insignia.diamante { --tono: var(--diamante); }

@@ -17,6 +17,20 @@
       "fallo": [
         "El primer elemento de un array no está en la posición 1.",
         "La cantidad de elementos se consulta con la propiedad de longitud."
+      ],
+      "pistas": [
+        "Para el primer hueco, recuerda desde qué número se cuentan las posiciones.",
+        "Para el segundo, piensa cómo se dice en inglés cuánto mide algo. No todas las fichas parecidas existen en los arrays."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un índice?",
+          "respuesta": "Es la posición de un elemento dentro del array. En JavaScript la numeración no empieza en uno."
+        },
+        {
+          "pregunta": "¿Cómo sé cuántos elementos hay?",
+          "respuesta": "Los arrays tienen una propiedad que informa su longitud. Se consulta con un punto y sin paréntesis."
+        }
       ]
     },
     {
@@ -34,6 +48,20 @@
       "fallo": [
         "Las posiciones se cuentan desde cero.",
         "c[0] es el primero; avanza una posición más."
+      ],
+      "pistas": [
+        "Escribe debajo de cada color su índice.",
+        "Empieza a numerar en cero y avanza de izquierda a derecha."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "c[1] pide el elemento que está en la posición con índice 1 del array c."
+        },
+        {
+          "pregunta": "¿Desde dónde se cuenta?",
+          "respuesta": "El conteo empieza en cero. Por eso el índice siempre es uno menos que el lugar que ocupa contando de forma habitual."
+        }
       ]
     },
     {
@@ -53,6 +81,20 @@
       "fallo": [
         "Tres elementos ocupan los índices 0, 1 y 2.",
         "Busca dónde se permite que el contador avance de más."
+      ],
+      "pistas": [
+        "Escribe todos los valores que toma i y comprueba si existe un sensor en cada uno.",
+        "La lista y la longitud son correctas. Observa hasta dónde permite llegar el bucle."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué aparece undefined?",
+          "respuesta": "Es lo que devuelve JavaScript al pedir una posición que no tiene ningún elemento."
+        },
+        {
+          "pregunta": "¿Cuál es el último índice?",
+          "respuesta": "Como se empieza en cero, el último índice queda una unidad por debajo de la longitud."
+        }
       ]
     },
     {
@@ -70,6 +112,20 @@
       "fallo": [
         "El orden entre agregar e invertir cambia el resultado.",
         "Imagina la lista después de cada operación."
+      ],
+      "pistas": [
+        "La meta es que C quede en la primera posición. ¿Qué debe pasar antes de invertir?",
+        "Dibuja el array después de cada línea y compara los posibles órdenes."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "push agrega un elemento al final del array y reverse invierte el orden de todos sus elementos."
+        },
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "El resultado depende de qué elementos hay en la lista al momento de invertirla."
+        }
       ]
     },
     {
@@ -90,6 +146,20 @@
       "fallo": [
         "push agrega al final y pop quita el último.",
         "Escribe el array tras cada línea antes de contar."
+      ],
+      "pistas": [
+        "Escribe el contenido completo de p después de cada línea.",
+        "Al final cuenta los elementos y luego busca el que está en el índice 2."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hacen push y pop?",
+          "respuesta": "push añade un elemento al final. pop retira el último elemento."
+        },
+        {
+          "pregunta": "¿Qué imprime console.log con dos datos?",
+          "respuesta": "Muestra ambos en el mismo renglón, separados por un espacio, en el orden en que aparecen."
+        }
       ]
     }
   ]

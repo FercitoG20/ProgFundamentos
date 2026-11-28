@@ -3,7 +3,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+require_once __DIR__ . '/jugador.php';
 $pagina_actual = 'home';
+$xp = xp_de_sesion();
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -12,19 +14,16 @@ $pagina_actual = 'home';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProgFundamentos | Inicio</title>
   <link rel="manifest" href="/AppCurso/manifest.json">
-  <meta name="theme-color" content="#020617">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="ProgFundamentos">
   <link rel="apple-touch-icon" sizes="180x180" href="/AppCurso/imagenes/iconos/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/AppCurso/imagenes/iconos/favicon-32.png">
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <?php include __DIR__ . '/cabeza.php'; ?>
   <link rel="stylesheet" href="home.css">
 </head>
-<body class="dark-mode"> 
+<body>
 <div class="progress-container"><div class="progress-bar" id="scroll-bar"></div></div>
-<div class="ambient-glow"></div>
 
 <?php include 'encabezado.php'; ?>
 
@@ -76,8 +75,13 @@ $pagina_actual = 'home';
                 <div class="card-content">
                     <span class="card-year code-font">2DO GRADO</span>
                     <h3>Estructuras y Datos</h3>
-                    <p>Toma el control. Manipula ciclos, condiciones y almacenamiento básico en memoria usando vectores y matrices unidimensionales.</p>
-                    <button class="btn-info" data-link="cursos/SegundoG/mapa2.php">Ver Módulo <i class="ri-arrow-right-line"></i></button>
+                    <p>Toma el control. Domina arreglos, matrices, pilas, colas, diccionarios y conjuntos, y aprende a buscar y ordenar datos.</p>
+                    <?php echo html_requisito(2, $xp); ?>
+                    <?php if (grado_abierto(2, $xp)): ?>
+                        <button class="btn-info" data-link="cursos/SegundoG/mapa2.php">Ver Módulo <i class="ri-arrow-right-line"></i></button>
+                    <?php else: ?>
+                        <button class="btn-info" type="button" disabled><i class="ri-lock-2-line" aria-hidden="true"></i> Bloqueado</button>
+                    <?php endif; ?>
                 </div>
             </article>
 
@@ -86,8 +90,13 @@ $pagina_actual = 'home';
                 <div class="card-content">
                     <span class="card-year code-font">3ER GRADO</span>
                     <h3>P.O.O. y Proyectos</h3>
-                    <p>Construye el futuro. Domina el paradigma de Orientación a Objetos creando clases y desarrollando aplicaciones reales.</p>
-                    <button class="btn-info" data-link="cursos/TercerG/mapa3.php">Ver Módulo <i class="ri-arrow-right-line"></i></button>
+                    <p>Construye el futuro. Domina clases, herencia, polimorfismo y patrones de diseño hasta armar la arquitectura de un proyecto.</p>
+                    <?php echo html_requisito(3, $xp); ?>
+                    <?php if (grado_abierto(3, $xp)): ?>
+                        <button class="btn-info" data-link="cursos/TercerG/mapa3.php">Ver Módulo <i class="ri-arrow-right-line"></i></button>
+                    <?php else: ?>
+                        <button class="btn-info" type="button" disabled><i class="ri-lock-2-line" aria-hidden="true"></i> Bloqueado</button>
+                    <?php endif; ?>
                 </div>
             </article>
         </div>
@@ -96,9 +105,9 @@ $pagina_actual = 'home';
 
 <?php include 'pie-pagina.php'; ?>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="home.js"></script> 
+<script src="librerias/three.min.js"></script>
+<script src="librerias/OrbitControls.js"></script>
+<script src="home.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/AppCurso/sw.js')

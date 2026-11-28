@@ -11,15 +11,27 @@ if (!isset($_SESSION['usuario_id'])) {
 $pagina_actual = 'estadisticas';
 
 include '../../conexion.php';
+// Mismo cálculo de posición, BP, XP y rango que la Clasificación y los candados de grado.
+require_once __DIR__ . '/../../api/clasificacion.php';
+require_once __DIR__ . '/../../cursos/PrimerG/motor/catalogo.php';
 
 $total_completados = 0;
 $promedio_intentos = 0;
 
-$total_juegos_curso = 50;    // 10 islas x 5 retos
-$total_juegos_global = 150;  // 3 grados
-
-$porcentaje_curso = 0;
+// Totales reales de cada grado según su catálogo de contenido.
+$grados = [];
+foreach (GRADOS as $numero => $info) {
+    $islas = cargar_catalogo($numero);
+    $grados[$numero] = $info + [
+        'islas' => count($islas),
+        'niveles' => array_sum(array_map(fn($i) => count($i['retos']), $islas)),
+        'retos_por_isla' => array_combine(array_column($islas, 'id'), array_map(fn($i) => count($i['retos']), $islas)),
+        'hechos' => 0, 'islas_completas' => 0, 'xp' => 0,
+    ];
+}
+$total_juegos_global = array_sum(array_column($grados, 'niveles'));
 $porcentaje_global = 0;
+$porcentaje = fn(int $hechos, int $total) => $total ? min(100, (int) round($hechos * 100 / $total)) : 0;
 
 $nombres_juegos = [];
 $intentos_juegos = [];
@@ -27,9 +39,26 @@ $nombres_islas = [];
 $conteo_islas = [];
 $actividad_reciente = [];
 $error_db = null;
+$competitivo = null;   // posición, BP, victorias y rango de Arena
+$xp_total = null;
+$total_jugadores = 0;
 
 if (isset($conexion)) {
     $usuario_id = intval($_SESSION['usuario_id']);
+
+    try {
+        $conexion->set_charset('utf8mb4');
+        $xp_grados = xp_por_grado($conexion, $usuario_id);
+        $xp_total = array_sum($xp_grados);
+        foreach ($xp_grados as $numero => $xp) {
+            $grados[$numero]['xp'] = $xp;
+        }
+        $ranking = datos_clasificacion($conexion, $usuario_id);
+        $competitivo = $ranking['yo'];
+        $total_jugadores = $ranking['jugadores'];
+    } catch (Throwable $e) {
+        error_log('estadisticas: ' . $e->getMessage());
+    }
     
     $query_stats = "SELECT COUNT(*) as total, AVG(intentos) as promedio FROM progreso_usuario WHERE usuario_id = $usuario_id";
     $res_stats = mysqli_query($conexion, $query_stats);
@@ -37,11 +66,25 @@ if (isset($conexion)) {
         $total_completados = $row['total'];
         $promedio_intentos = round($row['promedio'] ?? 0, 1);
         
-        $porcentaje_curso = min(100, round(($total_completados / $total_juegos_curso) * 100));
-        $porcentaje_global = min(100, round(($total_completados / $total_juegos_global) * 100, 1)); 
+        $porcentaje_global = $porcentaje((int) $total_completados, $total_juegos_global);
     }
 
-    $query_grafica1 = "SELECT nombre_juego, intentos FROM progreso_usuario WHERE usuario_id = $usuario_id ORDER BY fecha_completado ASC LIMIT 10";
+    $res_grados = mysqli_query($conexion, "SELECT grado, isla_id, COUNT(*) AS hechos FROM progreso_usuario WHERE usuario_id = $usuario_id GROUP BY grado, isla_id");
+    while ($res_grados && $row = mysqli_fetch_assoc($res_grados)) {
+        $numero = (int) $row['grado'];
+        if (!isset($grados[$numero])) {
+            continue;
+        }
+        $grados[$numero]['hechos'] += (int) $row['hechos'];
+        $en_isla = $grados[$numero]['retos_por_isla'][(int) $row['isla_id']] ?? 0;
+        if ($en_isla && (int) $row['hechos'] >= $en_isla) {
+            $grados[$numero]['islas_completas']++;
+        }
+    }
+
+    // Las 10 misiones más recientes, mostradas de la más antigua a la más nueva.
+    $query_grafica1 = "SELECT nombre_juego, intentos FROM (SELECT id, nombre_juego, intentos, fecha_completado FROM progreso_usuario
+        WHERE usuario_id = $usuario_id ORDER BY fecha_completado DESC, id DESC LIMIT 10) ultimas ORDER BY fecha_completado ASC, id ASC";
     $res_grafica1 = mysqli_query($conexion, $query_grafica1);
     if($res_grafica1) {
         while($row = mysqli_fetch_assoc($res_grafica1)) {
@@ -69,6 +112,14 @@ if (isset($conexion)) {
 } else {
     $error_db = "Error crítico: No se encontró la conexión a la base de datos.";
 }
+
+// Con avance en un solo grado la dona se reparte por islas; con varios, por grado (30 islas no caben).
+$con_avance = array_filter($grados, fn($g) => $g['hechos'] > 0);
+$dona_por_grado = count($con_avance) > 1;
+if ($dona_por_grado) {
+    $nombres_islas = array_values(array_map(fn($g) => "{$g['ordinal']} · {$g['nombre']}", $con_avance));
+    $conteo_islas = array_values(array_column($con_avance, 'hechos'));
+}
 ?>
 
 <!DOCTYPE html>
@@ -77,12 +128,13 @@ if (isset($conexion)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ProgFundamentos | Mis Estadísticas</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <?php include '../../cabeza.php'; ?>
     <link rel="stylesheet" href="../../home.css">
+    <link rel="stylesheet" href="/AppCurso/estilos/rangos.css">
     <link rel="stylesheet" href="estadisticas.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body class="dark-mode"> 
+<body class="estadisticas">
     
     <?php include '../../encabezado.php'; ?>
 
@@ -93,29 +145,35 @@ if (isset($conexion)) {
         </div>
         
         <?php if($error_db): ?>
-            <div class="glass-panel" style="padding: 30px; text-align: center; border: 1px solid #ff4757; color: #ff4757;">
-                <i class="ri-error-warning-line" style="font-size: 3rem; margin-bottom: 10px; display: block;"></i>
+            <div class="glass-panel error-db">
+                <i class="ri-error-warning-line" aria-hidden="true"></i>
                 <strong><?php echo $error_db; ?></strong>
             </div>
         <?php else: ?>
             
             <div class="progress-section glass-panel">
                 <div class="progress-info">
-                    <h3>Progreso del Curso Actual</h3>
-                    <span><?php echo $porcentaje_curso; ?>%</span>
+                    <h3>Progreso Global (Todos los Cursos)</h3>
+                    <span class="global"><?php echo $porcentaje_global; ?>%</span>
                 </div>
                 <div class="progress-track">
-                    <div class="progress-fill" style="width: <?php echo $porcentaje_curso; ?>%;"></div>
-                </div>
-
-                <div class="progress-info" style="margin-top: 25px;">
-                    <h3 style="color: #9b59b6;">Progreso Global (Todos los Cursos)</h3>
-                    <span style="color: #9b59b6; text-shadow: 0 0 10px rgba(155, 89, 182, 0.5);"><?php echo $porcentaje_global; ?>%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" style="width: <?php echo $porcentaje_global; ?>%; background: linear-gradient(90deg, #9b59b6, #3498db); box-shadow: 0 0 15px rgba(155, 89, 182, 0.6);"></div>
+                    <div class="progress-fill global" style="width: <?php echo $porcentaje_global; ?>%;"></div>
                 </div>
             </div>
+
+            <section class="grados-grid" aria-label="Progreso por grado">
+                <?php foreach ($grados as $numero => $g): $avance = $porcentaje($g['hechos'], $g['niveles']);
+                    $abierto = grado_abierto($numero, $xp_total); ?>
+                    <a class="grado-card glass-panel<?php echo $abierto ? '' : ' bloqueado'; ?>"
+                       href="<?php echo $abierto ? "/AppCurso/cursos/{$g['carpeta']}/{$g['mapa']}" : "/AppCurso/Navegaciones/temario/temario.php?bloqueado=$numero"; ?>">
+                        <p class="grado-ordinal code-font"><i class="<?php echo $abierto ? 'ri-map-2-line' : 'ri-lock-2-line'; ?>" aria-hidden="true"></i><?php echo $g['ordinal']; ?></p>
+                        <h3><?php echo $g['nombre']; ?></h3>
+                        <div class="progress-info"><small><?php echo "{$g['hechos']}/{$g['niveles']} niveles · {$g['islas_completas']}/{$g['islas']} islas"; ?></small><span><?php echo $avance; ?>%</span></div>
+                        <div class="progress-track"><div class="progress-fill" style="width: <?php echo $avance; ?>%;"></div></div>
+                        <p class="grado-xp"><b class="code-font"><?php echo number_format($g['xp']); ?> XP</b><?php echo $abierto ? '' : ' · se abre con ' . XP_REQUISITO[$numero] . ' XP de mapa'; ?></p>
+                    </a>
+                <?php endforeach; ?>
+            </section>
 
             <div class="kpi-grid">
                 <div class="kpi-card glass-panel">
@@ -126,20 +184,65 @@ if (isset($conexion)) {
                     </div>
                 </div>
                 <div class="kpi-card glass-panel">
-                    <div class="kpi-icon" style="color: #3498db; background: rgba(52, 152, 219, 0.1);"><i class="ri-focus-3-line"></i></div>
+                    <div class="kpi-icon azul"><i class="ri-focus-3-line"></i></div>
                     <div class="kpi-data">
                         <h4>Promedio de Intentos</h4>
                         <h2><?php echo $promedio_intentos; ?></h2>
                     </div>
                 </div>
                 <div class="kpi-card glass-panel">
-                    <div class="kpi-icon" style="color: #f1c40f; background: rgba(241, 196, 15, 0.1);"><i class="ri-medal-fill"></i></div>
+                    <div class="kpi-icon ambar"><i class="ri-medal-fill"></i></div>
                     <div class="kpi-data">
-                        <h4>Rango Actual</h4>
+                        <h4>Rango Académico</h4>
                         <h2><?php echo ($total_completados > 10) ? 'Programador' : 'Novato'; ?></h2>
                     </div>
                 </div>
             </div>
+
+            <section class="competitivo" aria-labelledby="competitivo-titulo">
+                <h3 id="competitivo-titulo"><i class="ri-sword-fill" aria-hidden="true"></i> Perfil Competitivo</h3>
+                <div class="kpi-grid competitivo-grid">
+                    <a class="kpi-card glass-panel" href="/AppCurso/clasificacion.php">
+                        <div class="kpi-icon azul"><i class="ri-global-line" aria-hidden="true"></i></div>
+                        <div class="kpi-data">
+                            <h4>Clasificación Global</h4>
+                            <h2><?php echo $competitivo ? '#' . number_format($competitivo['posicion']) . ' <small>Global</small>' : '—'; ?></h2>
+                            <p><?php echo $competitivo ? 'de ' . number_format($total_jugadores) . ($total_jugadores === 1 ? ' jugador' : ' jugadores') : 'No disponible'; ?>
+                                <span class="ver-ranking">Ver ranking <i class="ri-arrow-right-line" aria-hidden="true"></i></span></p>
+                        </div>
+                    </a>
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon"><i class="ri-flashlight-fill" aria-hidden="true"></i></div>
+                        <div class="kpi-data">
+                            <h4>XP de Mapa</h4>
+                            <h2><?php echo $xp_total !== null ? number_format($xp_total) . ' <small>XP</small>' : '—'; ?></h2>
+                            <p>Suma de los tres grados</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon ambar"><i class="ri-copper-coin-fill" aria-hidden="true"></i></div>
+                        <div class="kpi-data">
+                            <h4>Puntos de Batalla</h4>
+                            <h2><?php echo $competitivo ? number_format($competitivo['bp']) . ' <small>BP</small>' : '—'; ?></h2>
+                            <p>Saldo de Arena 1v1</p>
+                        </div>
+                    </div>
+                    <?php $rango = $competitivo ? rango_de($competitivo['bp']) : null; ?>
+                    <div class="kpi-card glass-panel">
+                        <div class="kpi-icon rango <?php echo $rango['clave'] ?? ''; ?>"><i class="<?php echo ($rango['clave'] ?? '') === 'diamante' ? 'ri-vip-diamond-fill' : 'ri-shield-star-fill'; ?>" aria-hidden="true"></i></div>
+                        <div class="kpi-data">
+                            <h4>Rango de Arena</h4>
+                            <?php if ($rango): ?>
+                                <h2><span class="insignia <?php echo $rango['clave']; ?>"><?php echo $rango['nombre']; ?></span></h2>
+                                <p><?php echo number_format($competitivo['victorias']) . ($competitivo['victorias'] === 1 ? ' victoria' : ' victorias'); ?></p>
+                            <?php else: ?>
+                                <h2>—</h2>
+                                <p>No disponible</p>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <?php if($total_completados > 0): ?>
                 <div class="charts-grid">
@@ -150,7 +253,7 @@ if (isset($conexion)) {
                         </div>
                     </div>
                     <div class="chart-container glass-panel">
-                        <h3>Misiones por Sector</h3>
+                        <h3>Misiones por <?php echo $dona_por_grado ? 'Grado' : 'Sector'; ?></h3>
                         <div class="doughnut-wrapper">
                             <canvas id="doughnutChart"></canvas>
                         </div>

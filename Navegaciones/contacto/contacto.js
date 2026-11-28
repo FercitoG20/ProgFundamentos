@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerHTML;
             
-            btn.innerHTML = "Enviando... 🚀";
+            btn.innerHTML = 'Enviando…';
             btn.style.opacity = "0.7";
             btn.disabled = true;
 

@@ -1,0 +1,196 @@
+{
+  "isla": 3,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Bóveda",
+      "consigna": "Compara la clave privada mediante el método público.",
+      "codigo": [
+        "class Boveda {",
+        "  #clave = 42;",
+        "  abrir(c) { return c === this.___; }",
+        "}",
+        "console.log(new Boveda().___(42));"
+      ],
+      "fichas": [
+        "#clave",
+        "abrir",
+        "clave",
+        "open",
+        "#abrir"
+      ],
+      "respuestas": [
+        "#clave",
+        "abrir"
+      ],
+      "exito": "El dato quedó oculto y se consulta por una puerta controlada.",
+      "fallo": [
+        "El nombre privado incluye su signo.",
+        "Desde fuera solo puedes usar lo que es público."
+      ],
+      "pistas": [
+        "Observa cómo se declaró el campo, con todos sus caracteres.",
+        "Desde fuera de la clase se llama al método público."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un campo privado?",
+          "respuesta": "Un dato cuyo nombre empieza con el signo numeral y solo se puede usar dentro de la clase."
+        },
+        {
+          "pregunta": "¿Qué es la interfaz pública?",
+          "respuesta": "El conjunto de métodos y propiedades que el resto del programa sí puede usar."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Puerta cerrada",
+      "consigna": "¿Qué se puede ver desde fuera?",
+      "codigo": [
+        "class S {",
+        "  #pin = 1234;",
+        "  publico = \"ok\";",
+        "}",
+        "const s = new S();",
+        "console.log(s.publico);",
+        "console.log(s.pin);"
+      ],
+      "opciones": [
+        "ok\n1234",
+        "ok\nundefined",
+        "undefined\n1234"
+      ],
+      "correcta": 1,
+      "exito": "El campo privado no aparece como una propiedad normal.",
+      "fallo": [
+        "Un nombre con numeral y otro sin él son distintos.",
+        "Pregúntate si existe una propiedad pública con ese nombre."
+      ],
+      "pistas": [
+        "La última línea no escribe el signo numeral.",
+        "¿Qué devuelve leer una propiedad que no existe?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué ocultar datos?",
+          "respuesta": "Para que nadie los cambie sin pasar por las reglas de la clase."
+        },
+        {
+          "pregunta": "¿Existe s punto pin?",
+          "respuesta": "Solo existiría si la clase declarara una propiedad pública con ese nombre exacto."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Acceso indebido",
+      "consigna": "Muestra el nivel respetando la privacidad.",
+      "codigo": [
+        "class Tanque {",
+        "  #nivel = 50;",
+        "  leer() { return this.#nivel; }",
+        "}",
+        "console.log(new Tanque().#nivel);"
+      ],
+      "linea": 5,
+      "exito": "Desde fuera se usa el método, nunca el campo privado.",
+      "fallo": [
+        "Dentro de la clase ese acceso es válido.",
+        "Busca dónde se toca un dato privado desde fuera."
+      ],
+      "pistas": [
+        "¿En qué líneas estamos fuera de la clase?",
+        "La clase ofrece un método justamente para consultar el dato."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué pasa si leo un privado desde fuera?",
+          "respuesta": "JavaScript detiene el programa con un error de sintaxis."
+        },
+        {
+          "pregunta": "¿Para qué sirve el método leer?",
+          "respuesta": "Es la puerta pública que entrega el valor de forma controlada."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Depósito validado",
+      "consigna": "La clase Banco ya existe. Ábrelo, deposita 50, anota el saldo, deposítalo otra vez y muéstralo.",
+      "lineas": [
+        "const b = new Banco();",
+        "b.depositar(50);",
+        "const previo = b.ver();",
+        "b.depositar(previo);",
+        "console.log(b.ver());"
+      ],
+      "exito": "Todo cambio pasó por métodos que protegen el saldo.",
+      "fallo": [
+        "El saldo anotado debe incluir el primer depósito.",
+        "No se puede depositar un valor que aún no se anota."
+      ],
+      "pistas": [
+        "Sigue la consigna paso a paso.",
+        "¿Qué valdría la nota si la tomas antes del primer depósito?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué validar dentro del método?",
+          "respuesta": "Así ningún código externo puede dejar el saldo en un estado inválido."
+        },
+        {
+          "pregunta": "¿Cómo leo un saldo privado?",
+          "respuesta": "A través del método público que la clase ofrece."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "completar",
+      "titulo": "Contador blindado",
+      "consigna": "Cada llamada suma uno y valor() entrega el total.",
+      "codigo": [
+        "class Contador {",
+        "  #n = 0;",
+        "  sumar() { this.#n ___ 1; }",
+        "  valor() { ___ this.#n; }",
+        "}"
+      ],
+      "fichas": [
+        "+=",
+        "return",
+        "=",
+        "-=",
+        "print"
+      ],
+      "respuestas": [
+        "+=",
+        "return"
+      ],
+      "exito": "El estado solo cambia como tú lo permites.",
+      "fallo": [
+        "Sumar sobre el valor actual no es lo mismo que reemplazarlo.",
+        "Un método de consulta debe entregar el dato."
+      ],
+      "pistas": [
+        "Dos llamadas deben acumularse.",
+        "¿Qué palabra devuelve un valor desde un método?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué logra el encapsulamiento aquí?",
+          "respuesta": "Nadie puede poner el contador en cualquier número: solo avanzar con sumar."
+        },
+        {
+          "pregunta": "¿Qué significa más igual?",
+          "respuesta": "Suma al valor actual y guarda el resultado."
+        }
+      ]
+    }
+  ]
+}

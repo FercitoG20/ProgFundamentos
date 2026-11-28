@@ -16,6 +16,20 @@
       "fallo": [
         "Un programa se ejecuta de arriba hacia abajo, una línea a la vez.",
         "Pregúntate qué necesita cada acción antes de poder ocurrir."
+      ],
+      "pistas": [
+        "Imagina que el dron está apagado sobre la mesa. ¿Qué es lo único que puede pasar primero?",
+        "Relee la consigna: dice qué falta para calibrar, para despegar y dónde se toma la foto."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada acción necesita que algo haya ocurrido antes. Un programa no adivina esos requisitos: ejecuta las líneas tal como las escribes, de arriba hacia abajo."
+        },
+        {
+          "pregunta": "¿Qué es una instrucción?",
+          "respuesta": "Es una orden completa para la computadora, como encenderDron(). Los paréntesis indican que se ejecuta, y el punto y coma marca dónde termina."
+        }
       ]
     },
     {
@@ -34,6 +48,20 @@
       "fallo": [
         "El orden de las órdenes debe seguir el orden de la misión.",
         "No se puede abrir la puerta sin tener la llave y estar frente a ella."
+      ],
+      "pistas": [
+        "Fíjate en lo que va entre paréntesis: cada acción debe tener sentido con una llave, con una puerta o sin nada.",
+        "Sobran fichas. Descarta las acciones que la consigna nunca menciona."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "robot punto algo significa pedirle al objeto robot que realice una de sus acciones. El texto entre paréntesis le dice sobre qué o hacia dónde actuar."
+        },
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "La misión es una cadena de requisitos. Si una acción usa algo que todavía no tienes, la secuencia está mal planteada."
+        }
       ]
     },
     {
@@ -52,6 +80,20 @@
       "fallo": [
         "La computadora no ordena los números por su cuenta.",
         "Imprime cada mensaje en el momento en que llega a su línea."
+      ],
+      "pistas": [
+        "Recorre el código con el dedo, una línea a la vez, y anota lo que se escribe en cada paso.",
+        "Lo que decide el orden de la salida es la posición de cada línea, no su contenido."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "console.log muestra en la consola lo que recibe entre paréntesis. Cada llamada escribe en un renglón nuevo."
+        },
+        {
+          "pregunta": "¿Importan los números que se imprimen?",
+          "respuesta": "Para la computadora son solo textos entre comillas. No los compara ni los acomoda de menor a mayor."
+        }
       ]
     },
     {
@@ -71,6 +113,20 @@
       "fallo": [
         "Esa línea sí puede ir en esa posición sin arruinar el lavado.",
         "Busca la acción que deshace el trabajo previo y se adelanta."
+      ],
+      "pistas": [
+        "Haz el recorrido como si fueran tus manos. ¿En qué momento algo deja de tener sentido?",
+        "Solo hay una línea fuera de lugar: las demás conservan un orden correcto entre sí."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada paso del lavado prepara el siguiente. Una línea puede estar bien escrita y aun así arruinar el resultado por estar donde no debe: eso es un error de lógica."
+        },
+        {
+          "pregunta": "¿Qué es un error de lógica?",
+          "respuesta": "El programa se ejecuta sin quejarse, pero no logra lo que querías. Se encuentra siguiendo los pasos y comparando con el objetivo."
+        }
       ]
     },
     {
@@ -88,6 +144,20 @@
       "fallo": [
         "Nada viaja por un canal que aún no existe o que ya se cerró.",
         "Y el servidor no recibe datos de alguien sin identificar."
+      ],
+      "pistas": [
+        "Piensa en una llamada telefónica: ¿qué haces primero y qué haces al final?",
+        "La consigna enumera las cuatro acciones. Compara su orden con las dependencias entre ellas."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Una conexión tiene un ciclo de vida: nace, se usa y termina. Además, un servidor responsable pide saber quién eres antes de recibir tus datos."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "Cada función representa una etapa del enlace: crear el canal, identificarte, transmitir el reporte o cerrar. Su nombre describe lo que hace."
+        }
       ]
     }
   ]

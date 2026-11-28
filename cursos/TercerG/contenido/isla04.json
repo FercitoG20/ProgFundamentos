@@ -1,0 +1,192 @@
+{
+  "isla": 4,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Propiedad calculada",
+      "consigna": "El área debe leerse como una propiedad, sin paréntesis.",
+      "codigo": [
+        "class Rect {",
+        "  constructor(a, b) { this.a = a; this.b = b; }",
+        "  ___ area() { return this.a * this.b; }",
+        "}",
+        "console.log(new Rect(3, 4).___);"
+      ],
+      "fichas": [
+        "get",
+        "area",
+        "set",
+        "area()",
+        "return"
+      ],
+      "respuestas": [
+        "get",
+        "area"
+      ],
+      "exito": "Un getter se usa como dato aunque ejecute código.",
+      "fallo": [
+        "Hay una palabra para leer y otra para escribir.",
+        "Al usar un getter no se escriben paréntesis."
+      ],
+      "pistas": [
+        "La palabra que falta significa obtener.",
+        "En la última línea se lee como cualquier propiedad."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un getter?",
+          "respuesta": "Un método que se ejecuta al leer una propiedad."
+        },
+        {
+          "pregunta": "¿Cuándo conviene?",
+          "respuesta": "Cuando un valor se puede calcular a partir de otros datos del objeto."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Filtro del setter",
+      "consigna": "¿Qué temperaturas quedan guardadas?",
+      "codigo": [
+        "class T {",
+        "  #g = 20;",
+        "  set grados(v) { if (v <= 100) this.#g = v; }",
+        "  get grados() { return this.#g; }",
+        "}",
+        "const t = new T();",
+        "t.grados = 500; console.log(t.grados);",
+        "t.grados = 80; console.log(t.grados);"
+      ],
+      "opciones": [
+        "500\n80",
+        "20\n80",
+        "20\n20"
+      ],
+      "correcta": 1,
+      "exito": "El setter rechazó el valor inválido y aceptó el correcto.",
+      "fallo": [
+        "La asignación pasa por una condición.",
+        "Comprueba cada número contra el límite."
+      ],
+      "pistas": [
+        "Cuando la condición falla, ¿cambia algo?",
+        "Evalúa las dos asignaciones por separado."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un setter?",
+          "respuesta": "Un método que se ejecuta al asignar un valor a una propiedad."
+        },
+        {
+          "pregunta": "¿Para qué validar al escribir?",
+          "respuesta": "Para impedir que el objeto quede con datos imposibles."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Espejo infinito",
+      "consigna": "El programa se desborda al leer la edad. Toca la línea corrupta.",
+      "codigo": [
+        "class Perfil {",
+        "  #edad = 15;",
+        "  get edad() { return this.edad; }",
+        "}",
+        "console.log(new Perfil().edad);"
+      ],
+      "linea": 3,
+      "exito": "El getter debe leer el campo privado, no llamarse a sí mismo.",
+      "fallo": [
+        "La lectura externa de la propiedad es correcta.",
+        "Sigue qué ocurre cuando el getter pide ese nombre."
+      ],
+      "pistas": [
+        "¿Qué se ejecuta al leer this punto edad dentro del getter?",
+        "Compara el nombre que devuelve con el nombre donde está el dato."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una recursión infinita?",
+          "respuesta": "Algo que se llama a sí mismo sin parar hasta agotar la memoria de llamadas."
+        },
+        {
+          "pregunta": "¿Dónde está el dato real?",
+          "respuesta": "En el campo privado declarado al inicio de la clase."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Ajustar brillo",
+      "consigna": "La clase Lampara limita el brillo. Créala, asigna 25, léelo y muéstralo.",
+      "lineas": [
+        "const l = new Lampara();",
+        "l.brillo = 25;",
+        "const leido = l.brillo;",
+        "console.log(\"Brillo \" + leido);"
+      ],
+      "exito": "El setter recortó el valor y el getter lo entregó.",
+      "fallo": [
+        "Primero debe existir la lámpara.",
+        "Si lees antes de asignar, obtienes el valor inicial."
+      ],
+      "pistas": [
+        "Crear, escribir, leer y mostrar.",
+        "¿Qué línea cambia el estado?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace Math punto min?",
+          "respuesta": "Devuelve el menor de los números que recibe; aquí sirve de tope."
+        },
+        {
+          "pregunta": "¿Se nota desde fuera que hay un setter?",
+          "respuesta": "No: se escribe como una asignación normal."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Solo lectura",
+      "consigna": "¿Qué imprime?",
+      "codigo": [
+        "class C {",
+        "  get id() { return 7; }",
+        "}",
+        "const c = new C();",
+        "console.log(c.id + 1);",
+        "console.log(typeof c.id);"
+      ],
+      "opciones": [
+        "8\nnumber",
+        "71\nstring",
+        "8\nfunction"
+      ],
+      "correcta": 0,
+      "exito": "Al leer un getter recibes su resultado, no la función.",
+      "fallo": [
+        "Piensa qué valor entrega la propiedad al leerla.",
+        "typeof examina lo que devuelve el getter."
+      ],
+      "pistas": [
+        "Sustituye la propiedad por lo que retorna.",
+        "No hay paréntesis, pero el método sí se ejecuta."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Y si no hay setter?",
+          "respuesta": "La propiedad es de solo lectura: no se puede cambiar desde fuera."
+        },
+        {
+          "pregunta": "¿Qué devuelve typeof con un número?",
+          "respuesta": "El texto que nombra ese tipo en inglés."
+        }
+      ]
+    }
+  ]
+}

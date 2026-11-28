@@ -20,6 +20,20 @@
       "fallo": [
         "Un molde con constructor tiene su propia palabra reservada.",
         "Para fabricar un objeto se antepone otra palabra al nombre."
+      ],
+      "pistas": [
+        "El primer hueco es la palabra reservada que declara un molde.",
+        "El segundo es la palabra que, antepuesta al nombre, fabrica un objeto nuevo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una clase?",
+          "respuesta": "Es un molde que describe cómo se construyen los objetos: qué datos guardan y qué pueden hacer."
+        },
+        {
+          "pregunta": "¿Qué es una instancia?",
+          "respuesta": "Es cada objeto concreto fabricado a partir del molde. El constructor prepara sus datos iniciales."
+        }
       ]
     },
     {
@@ -41,6 +55,20 @@
       "fallo": [
         "El constructor recibe un valor distinto en cada new.",
         "Identifica con qué dato se creó el objeto b."
+      ],
+      "pistas": [
+        "Anota qué texto recibió cada variable al crearse.",
+        "Observa a cuál de los dos objetos se le consulta el nombre."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "new Nave(...) crea un objeto y envía el dato al constructor, que lo guarda en this.nombre."
+        },
+        {
+          "pregunta": "¿Comparten datos las instancias?",
+          "respuesta": "No. Cada objeto creado con new tiene sus propias propiedades."
+        }
       ]
     },
     {
@@ -60,6 +88,20 @@
       "fallo": [
         "El dato sí se guarda correctamente en el constructor.",
         "Revisa cómo un método accede a las propiedades de su objeto."
+      ],
+      "pistas": [
+        "El constructor guarda el dato correctamente. Revisa quién lo lee después.",
+        "Compara cómo se escribió la propiedad al guardarla y al devolverla."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significa this?",
+          "respuesta": "Dentro de un método, this se refiere al objeto sobre el que se está trabajando. A través de él se llega a sus propiedades."
+        },
+        {
+          "pregunta": "¿Por qué falla el programa?",
+          "respuesta": "Un nombre escrito solo se busca como variable. Las propiedades de un objeto no son variables sueltas."
+        }
       ]
     },
     {
@@ -77,6 +119,20 @@
       "fallo": [
         "Una clase debe declararse antes de usar new.",
         "El método se llama sobre un objeto ya creado, antes de mostrarlo."
+      ],
+      "pistas": [
+        "¿Qué se necesita para poder escribir new Contador()?",
+        "Para que la consola muestre el cambio, la suma tiene que haber ocurrido."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Primero debe existir el molde, después el objeto, y solo entonces puedes usar sus métodos y consultar el resultado."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "sumar() { this.n++; } es un método que aumenta en uno la propiedad n del objeto que lo llama."
+        }
       ]
     },
     {
@@ -99,6 +155,20 @@
       "fallo": [
         "La clase hija redefine el método, pero también usa el original.",
         "Junta lo que devuelve la base con lo que añade la hija."
+      ],
+      "pistas": [
+        "Calcula primero lo que devuelve el método de la clase base.",
+        "Después observa qué le añade la clase hija a ese resultado."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la herencia?",
+          "respuesta": "Una clase hija recibe lo que define su clase base y puede ampliarlo o redefinirlo con extends."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "super.hablar() ejecuta la versión del método que pertenece a la clase base y entrega su resultado."
+        }
       ]
     }
   ]

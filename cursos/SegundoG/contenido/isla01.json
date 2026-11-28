@@ -1,0 +1,184 @@
+{
+  "isla": 1,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Casilleros",
+      "consigna": "Imprime el primer sensor y después el último.",
+      "codigo": [
+        "const sensores = [\"luz\", \"gas\", \"voz\"];",
+        "console.log(sensores[___]);",
+        "console.log(sensores[sensores.length ___ 1]);"
+      ],
+      "fichas": [
+        "0",
+        "-",
+        "1",
+        "+",
+        "3"
+      ],
+      "respuestas": [
+        "0",
+        "-"
+      ],
+      "exito": "Abriste el primer y el último casillero sin contar a mano.",
+      "fallo": [
+        "Las posiciones de un arreglo no empiezan en uno.",
+        "La longitud cuenta elementos; la última posición es un poco menor."
+      ],
+      "pistas": [
+        "Escribe debajo de cada sensor el número de su posición.",
+        "Si hay tres elementos, compara el número tres con la posición del último."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un arreglo?",
+          "respuesta": "Es una lista ordenada de datos guardada bajo un solo nombre. Cada dato ocupa una posición numerada."
+        },
+        {
+          "pregunta": "¿Para qué sirve length?",
+          "respuesta": "Indica cuántos elementos tiene el arreglo en este momento, sin que tengas que contarlos."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Reemplazo en memoria",
+      "consigna": "¿Qué imprime después de cambiar una casilla?",
+      "codigo": [
+        "const notas = [7, 8, 9];",
+        "notas[1] = 10;",
+        "console.log(notas[0] + notas[1]);",
+        "console.log(notas.length);"
+      ],
+      "opciones": [
+        "17\n3",
+        "15\n3",
+        "18\n4"
+      ],
+      "correcta": 0,
+      "exito": "Asignar a una posición reemplaza el dato: el tamaño no cambia.",
+      "fallo": [
+        "Revisa qué casilla se modificó realmente.",
+        "Cambiar un valor no es lo mismo que agregar uno."
+      ],
+      "pistas": [
+        "Dibuja las tres casillas y tacha la que se reemplaza.",
+        "El índice 1 es la segunda casilla. Después cuenta cuántas hay."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "notas[1] = 10 guarda un valor nuevo en la posición de índice uno y borra el que estaba ahí."
+        },
+        {
+          "pregunta": "¿Un arreglo declarado con const puede cambiar?",
+          "respuesta": "Sí cambia su contenido. const impide asignar otro arreglo al mismo nombre."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Carga acumulada",
+      "consigna": "Crea la lista, toma la primera carga como total, suma las demás y muéstralo.",
+      "lineas": [
+        "const cargas = [5, 10, 15];",
+        "let total = cargas[0];",
+        "total += cargas[1] + cargas[2];",
+        "console.log(total);"
+      ],
+      "exito": "Primero existe el arreglo, luego se lee y al final se reporta.",
+      "fallo": [
+        "No se puede leer una casilla de un arreglo que todavía no existe.",
+        "Para sumar sobre el total, el total debe haber nacido antes."
+      ],
+      "pistas": [
+        "Busca la única línea que no depende de ninguna otra.",
+        "Sigue las dependencias: qué nombre crea cada línea y quién lo usa."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada línea usa algo que creó una anterior: el arreglo, después el total y por último su impresión."
+        },
+        {
+          "pregunta": "¿Qué significa el operador más igual?",
+          "respuesta": "Suma lo que está a la derecha sobre el valor actual de la variable y guarda el resultado."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Recorrido incompleto",
+      "consigna": "Debe sumar las TRES temperaturas. Toca la línea que deja una fuera.",
+      "codigo": [
+        "const temp = [21, 23, 19];",
+        "let suma = 0;",
+        "for (let i = 1; i < temp.length; i++) {",
+        "  suma += temp[i];",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "El recorrido de un arreglo arranca en la posición cero.",
+      "fallo": [
+        "Esa línea no es la que decide qué posiciones se visitan.",
+        "Anota qué valores toma el contador y qué casillas quedan sin visitar."
+      ],
+      "pistas": [
+        "Escribe los valores de i en cada vuelta.",
+        "Hay una temperatura que nunca se lee. ¿En qué posición está?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo funciona este bucle?",
+          "respuesta": "El contador i recorre posiciones. En cada vuelta se lee temp en esa posición y se agrega a la suma."
+        },
+        {
+          "pregunta": "¿Por qué se compara con length?",
+          "respuesta": "Porque las posiciones válidas son menores que la cantidad de elementos."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Huecos en la lista",
+      "consigna": "¿Qué imprime al escribir más allá del final?",
+      "codigo": [
+        "const v = [\"a\", \"b\"];",
+        "v[3] = \"d\";",
+        "console.log(v.length);",
+        "console.log(v[2]);"
+      ],
+      "opciones": [
+        "3\nd",
+        "4\nundefined",
+        "3\nundefined"
+      ],
+      "correcta": 1,
+      "exito": "JavaScript estira el arreglo y deja vacía la posición intermedia.",
+      "fallo": [
+        "La longitud depende de la posición más alta ocupada.",
+        "Fíjate qué se guardó en la posición dos: ¿alguien escribió ahí?"
+      ],
+      "pistas": [
+        "Dibuja las casillas desde el índice 0 hasta el que se escribe.",
+        "Entre la segunda letra y la nueva queda un espacio sin dato."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es undefined?",
+          "respuesta": "Es el valor que se obtiene al leer algo a lo que nunca se le asignó un dato."
+        },
+        {
+          "pregunta": "¿Cómo se calcula length?",
+          "respuesta": "Es el índice más alto ocupado más uno, aunque haya huecos en medio."
+        }
+      ]
+    }
+  ]
+}

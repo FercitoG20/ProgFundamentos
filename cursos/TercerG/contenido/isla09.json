@@ -1,0 +1,196 @@
+{
+  "isla": 9,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Instancia única",
+      "consigna": "Crea la configuración solo la primera vez y devuélvela siempre.",
+      "codigo": [
+        "class Config {",
+        "  static #unica;",
+        "  static obtener() {",
+        "    Config.#unica ___ new Config();",
+        "    ___ Config.#unica;",
+        "  }",
+        "}"
+      ],
+      "fichas": [
+        "??=",
+        "return",
+        "=",
+        "&&=",
+        "throw"
+      ],
+      "respuestas": [
+        "??=",
+        "return"
+      ],
+      "exito": "Eso es un Singleton: una sola instancia compartida.",
+      "fallo": [
+        "No debe crearse una configuración nueva en cada llamada.",
+        "El método tiene que entregar lo que guarda."
+      ],
+      "pistas": [
+        "Necesitas asignar solo cuando todavía no hay nada.",
+        "¿Qué palabra entrega un valor al que llama?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un Singleton?",
+          "respuesta": "Un patrón que garantiza que exista un solo objeto de una clase."
+        },
+        {
+          "pregunta": "¿Qué hace static?",
+          "respuesta": "Hace que el miembro pertenezca a la clase y no a cada instancia."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "La fábrica",
+      "consigna": "¿Qué usuario entrega?",
+      "codigo": [
+        "function crear(rol) {",
+        "  if (rol === \"admin\") return { rol, nivel: 9 };",
+        "  return { rol: \"invitado\", nivel: 1 };",
+        "}",
+        "console.log(crear(\"admin\").nivel);",
+        "console.log(crear(\"otro\").rol);"
+      ],
+      "opciones": [
+        "9\notro",
+        "9\ninvitado",
+        "1\ninvitado"
+      ],
+      "correcta": 1,
+      "exito": "La fábrica decidió qué objeto construir.",
+      "fallo": [
+        "Evalúa la condición con cada texto.",
+        "Cuando no coincide, se usa el objeto de respaldo."
+      ],
+      "pistas": [
+        "Resuelve cada llamada por separado.",
+        "¿El texto recibido se conserva en el segundo caso?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una Factory?",
+          "respuesta": "Una función o método que crea y devuelve el objeto adecuado según lo pedido."
+        },
+        {
+          "pregunta": "¿Qué ventaja da?",
+          "respuesta": "Quien pide el objeto no necesita saber cómo se construye."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Observadores",
+      "consigna": "Canal ya existe. Suscribe a A, publica \"uno\", suscribe a B y publica \"dos\".",
+      "lineas": [
+        "const canal = new Canal();",
+        "canal.suscribir(m => console.log(\"A \" + m));",
+        "canal.publicar(\"uno\");",
+        "canal.suscribir(m => console.log(\"B \" + m));",
+        "canal.publicar(\"dos\");"
+      ],
+      "exito": "Cada aviso llegó solo a quienes ya estaban suscritos.",
+      "fallo": [
+        "El canal debe existir antes de suscribirse.",
+        "Quien se suscribe tarde no recibe avisos anteriores."
+      ],
+      "pistas": [
+        "La consigna narra los hechos en orden.",
+        "Fíjate en qué momento entra cada observador."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es el patrón Observer?",
+          "respuesta": "Un objeto avisa automáticamente a todos los que se suscribieron a él."
+        },
+        {
+          "pregunta": "¿Quién recibe un aviso?",
+          "respuesta": "Solo los suscritos en el momento de publicar."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Aviso que no llega",
+      "consigna": "Los suscriptores deben recibir el mensaje.",
+      "codigo": [
+        "const oyentes = [];",
+        "const suscribir = (f) => oyentes.push(f);",
+        "const avisar = (m) => oyentes.forEach(f => f);",
+        "suscribir(m => console.log(m));",
+        "avisar(\"alerta\");"
+      ],
+      "linea": 3,
+      "exito": "Notificar es llamar a cada función con el mensaje.",
+      "fallo": [
+        "La suscripción guarda bien las funciones.",
+        "Mira qué se hace con cada oyente al avisar."
+      ],
+      "pistas": [
+        "Mencionar una función no es lo mismo que ejecutarla.",
+        "El mensaje debe llegar a cada oyente."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo se ejecuta una función?",
+          "respuesta": "Escribiendo paréntesis después de su nombre, con los datos que recibe."
+        },
+        {
+          "pregunta": "¿Qué hace forEach?",
+          "respuesta": "Recorre el arreglo y aplica la función indicada a cada elemento."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Una sola vez",
+      "consigna": "¿Qué ve el segundo registro?",
+      "codigo": [
+        "class Reg {",
+        "  static unico;",
+        "  constructor() {",
+        "    if (Reg.unico) return Reg.unico;",
+        "    this.total = 0; Reg.unico = this;",
+        "  }",
+        "}",
+        "const a = new Reg(); a.total = 5;",
+        "const b = new Reg(); console.log(b.total, a === b);"
+      ],
+      "opciones": [
+        "0 false",
+        "5 true",
+        "0 true"
+      ],
+      "correcta": 1,
+      "exito": "El constructor devolvió la instancia ya existente.",
+      "fallo": [
+        "Revisa qué ocurre en la segunda creación.",
+        "La condición evita volver a inicializar."
+      ],
+      "pistas": [
+        "¿Qué hay guardado cuando se crea b?",
+        "Si ambos nombres apuntan al mismo objeto, comparten datos."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Puede un constructor devolver otro objeto?",
+          "respuesta": "Sí: si retorna un objeto, ese es el resultado de new."
+        },
+        {
+          "pregunta": "¿Cuándo usar un Singleton?",
+          "respuesta": "Cuando debe haber un solo punto de verdad, como una configuración."
+        }
+      ]
+    }
+  ]
+}

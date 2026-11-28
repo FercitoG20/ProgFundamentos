@@ -3,13 +3,23 @@
 //   evaluar()  -> la respuesta es correcta
 //   marcar(ok) -> pinta el resultado y bloquea la interacción
 //   tecla(k)   -> atajos de escritorio (1-9, Backspace)
+//   narrar()   -> frases que dicta el narrador, en el mismo orden que se ve en pantalla
+//   respuesta()-> lo elegido por el jugador (la Arena lo envía a PHP para calificarlo)
+// Con reto.barajado el orden ya viene mezclado del servidor y se respeta.
 
 import { el, resaltar, mezclar } from './dom.js';
 import { sonar } from './audio.js';
+import { codigoHablado } from './dictado.js';
+
+const presentar = (reto, lista) => (reto.barajado ? [...lista] : mezclar(lista));
 
 const numeroDeLinea = (i) => el('span', { class: 'num-linea', 'aria-hidden': 'true' }, String(i + 1));
 const codigoSoloLectura = (lineas) => el('div', { class: 'terminal' },
     ...lineas.map((l, i) => el('div', { class: 'linea' }, numeroDeLinea(i), el('code', {}, resaltar(l)))));
+
+const dictarCodigo = (lineas) => lineas.map((l, i) => `Línea ${i + 1}: ${codigoHablado(l)}.`);
+const dictarOpciones = (opciones) => opciones.map((o, i) =>
+    `Opción ${i + 1}: ${codigoHablado(o).replace(/\n/g, ', luego ')}.`);
 
 function bloquear(raiz, ok) {
     raiz.classList.add('resuelto', ok ? 'es-correcto' : 'es-error');
@@ -33,7 +43,7 @@ function completar(reto, raiz, cambio) {
         return el('div', { class: 'linea' }, numeroDeLinea(i), code);
     }));
 
-    const fichas = mezclar(reto.fichas).map((texto) => {
+    const fichas = presentar(reto, reto.fichas).map((texto) => {
         const ficha = el('button', { type: 'button', class: 'ficha', onclick: () => poner(ficha) }, texto);
         return ficha;
     });
@@ -68,8 +78,11 @@ function completar(reto, raiz, cambio) {
     pintar();
 
     return {
+        narrar: () => ['Código por completar.', ...dictarCodigo(reto.codigo),
+            `Fichas disponibles: ${fichas.map((f) => codigoHablado(f.textContent)).join('; ')}.`],
         listo: () => huecos.every((h) => h.ficha),
         evaluar: () => huecos.every((h, i) => h.ficha?.textContent === reto.respuestas[i]),
+        respuesta: () => huecos.map((h) => h.ficha?.textContent),
         marcar: (ok) => bloquear(raiz, ok),
         tecla(k) {
             if (k === 'Backspace') {
@@ -83,7 +96,7 @@ function completar(reto, raiz, cambio) {
 /* 2. Ordenamiento de algoritmo */
 function ordenar(reto, raiz, cambio) {
     const secuencia = [];
-    const tarjetas = mezclar(reto.lineas).map((texto) => {
+    const tarjetas = presentar(reto, reto.lineas).map((texto) => {
         const orden = el('span', { class: 'orden' });
         const boton = el('button', { type: 'button', class: 'tarjeta', onclick: () => alternar(item) },
             orden, el('code', {}, resaltar(texto)));
@@ -112,8 +125,10 @@ function ordenar(reto, raiz, cambio) {
     pintar();
 
     return {
+        narrar: () => ['Líneas por ordenar.', ...dictarOpciones(tarjetas.map((t) => t.texto))],
         listo: () => secuencia.length === tarjetas.length,
         evaluar: () => secuencia.every((t, i) => t.texto === reto.lineas[i]),
+        respuesta: () => secuencia.map((t) => t.texto),
         marcar: (ok) => bloquear(raiz, ok),
         tecla(k) {
             if (k === 'Backspace') { if (secuencia.length) alternar(secuencia[secuencia.length - 1]); }
@@ -141,6 +156,7 @@ function seleccionUnica(botones, correcto, raiz, cambio) {
     return {
         listo: () => elegido >= 0,
         evaluar: () => elegido === correcto,
+        respuesta: () => elegido,
         marcar: (ok) => bloquear(raiz, ok),
         tecla(k) { if (botones[k - 1]) elegir(k - 1); },
     };
@@ -151,17 +167,26 @@ function bug(reto, raiz, cambio) {
     const lineas = reto.codigo.map((texto, i) =>
         el('button', { type: 'button', class: 'linea tocable' }, numeroDeLinea(i), el('code', {}, resaltar(texto))));
     raiz.append(el('div', { class: 'terminal' }, ...lineas));
-    return seleccionUnica(lineas, reto.linea - 1, raiz, cambio);
+    return {
+        ...seleccionUnica(lineas, reto.linea - 1, raiz, cambio),
+        narrar: () => ['Este es el código.', ...dictarCodigo(reto.codigo)],
+    };
 }
 
 /* 4. Predicción de salida */
 function salida(reto, raiz, cambio) {
-    const orden = mezclar(reto.opciones.map((_, i) => i));
+    const orden = presentar(reto, reto.opciones.map((_, i) => i));
     const botones = orden.map((i) => el('button', { type: 'button', class: 'opcion' },
         el('span', { class: 'prompt', 'aria-hidden': 'true' }, '>_'),
         el('pre', {}, reto.opciones[i])));
     raiz.append(codigoSoloLectura(reto.codigo), el('div', { class: 'opciones' }, ...botones));
-    return seleccionUnica(botones, orden.indexOf(reto.correcta), raiz, cambio);
+    const seleccion = seleccionUnica(botones, orden.indexOf(reto.correcta), raiz, cambio);
+    return {
+        ...seleccion,
+        respuesta: () => orden[seleccion.respuesta()],     // índice en reto.opciones
+        narrar: () => ['Este es el código.', ...dictarCodigo(reto.codigo),
+            'Posibles salidas.', ...dictarOpciones(orden.map((i) => reto.opciones[i]))],
+    };
 }
 
 export const MECANICAS = {

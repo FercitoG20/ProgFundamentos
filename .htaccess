@@ -7,3 +7,8 @@ Options -Indexes
 
 # Historial de git: permitiría reconstruir cualquier archivo del proyecto
 RedirectMatch 403 "/\.git(/|$)"
+
+# Clave de la API de IA y su plantilla
+<FilesMatch "^config_ia(\.ejemplo)?\.php$">
+    Require all denied
+</FilesMatch>

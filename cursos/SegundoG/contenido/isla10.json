@@ -1,0 +1,186 @@
+{
+  "isla": 10,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Mensaje en red",
+      "consigna": "Separa las palabras y vuelve a unirlas con guiones.",
+      "codigo": [
+        "const msg = \"datos en red\";",
+        "const p = msg.___(\" \");",
+        "console.log(p.___(\"-\"));"
+      ],
+      "fichas": [
+        "split",
+        "join",
+        "slice",
+        "concat",
+        "replace"
+      ],
+      "respuestas": [
+        "split",
+        "join"
+      ],
+      "exito": "split convierte texto en lista y join la vuelve texto.",
+      "fallo": [
+        "Primero hay que obtener una lista de palabras.",
+        "La segunda operación trabaja sobre un arreglo."
+      ],
+      "pistas": [
+        "Un método parte por el separador y otro une con él.",
+        "Piensa en separar y en juntar, en inglés."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace split?",
+          "respuesta": "Corta un texto en cada aparición del separador y devuelve un arreglo."
+        },
+        {
+          "pregunta": "¿Qué hace join?",
+          "respuesta": "Une los elementos de un arreglo en un solo texto."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Rebanadas",
+      "consigna": "¿Qué imprime?",
+      "codigo": [
+        "const s = \"PROGRAMA\";",
+        "console.log(s.slice(0, 3));",
+        "console.log(s.length);",
+        "console.log(s[s.length - 1]);"
+      ],
+      "opciones": [
+        "PRO\n8\nA",
+        "PROG\n8\nA",
+        "PRO\n7\nM"
+      ],
+      "correcta": 0,
+      "exito": "slice incluye el inicio y excluye el final.",
+      "fallo": [
+        "Cuenta con cuidado cuántas letras toma el recorte.",
+        "La última posición es la longitud menos uno."
+      ],
+      "pistas": [
+        "Numera cada letra empezando desde cero.",
+        "El segundo número del recorte no se incluye."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace slice?",
+          "respuesta": "Extrae un trozo del texto desde una posición hasta antes de otra."
+        },
+        {
+          "pregunta": "¿Puedo leer una letra por índice?",
+          "respuesta": "Sí, con corchetes, igual que en un arreglo."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Normalizar usuario",
+      "consigna": "Quita espacios sobrantes, pasa a minúsculas y muestra el usuario con arroba.",
+      "lineas": [
+        "const crudo = \"  Ada \";",
+        "const limpio = crudo.trim();",
+        "const usuario = limpio.toLowerCase();",
+        "console.log(\"@\" + usuario);"
+      ],
+      "exito": "El dato entró sucio y salió normalizado paso a paso.",
+      "fallo": [
+        "Cada línea transforma el resultado anterior.",
+        "No se puede mostrar un nombre que todavía no existe."
+      ],
+      "pistas": [
+        "Sigue los nombres: crudo, limpio y usuario.",
+        "La limpieza ocurre antes del cambio a minúsculas."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace trim?",
+          "respuesta": "Elimina los espacios al principio y al final del texto."
+        },
+        {
+          "pregunta": "¿Por qué normalizar datos?",
+          "respuesta": "Para que textos escritos de formas distintas se traten como el mismo."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Texto inmutable",
+      "consigna": "Debe saludar con el nombre en mayúsculas.",
+      "codigo": [
+        "let nombre = \"nova\";",
+        "nombre.toUpperCase();",
+        "const saludo = \"Hola \" + nombre;",
+        "console.log(saludo);"
+      ],
+      "linea": 2,
+      "exito": "Los textos no cambian: hay que guardar el resultado nuevo.",
+      "fallo": [
+        "Esa línea usa correctamente el valor que tenga la variable.",
+        "Busca una transformación cuyo resultado se desperdicia."
+      ],
+      "pistas": [
+        "¿Dónde queda el texto en mayúsculas?",
+        "El método devuelve un texto nuevo; el original sigue igual."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significa inmutable?",
+          "respuesta": "Que un texto ya creado no puede modificarse; las operaciones producen otro."
+        },
+        {
+          "pregunta": "¿Cómo conservo el cambio?",
+          "respuesta": "Asignando el resultado del método a una variable."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Búfer circular",
+      "consigna": "¿Qué queda en el búfer de 3 espacios?",
+      "codigo": [
+        "const buf = new Uint8Array(3);",
+        "let i = 0;",
+        "for (const dato of [10, 20, 30, 40]) {",
+        "  buf[i % buf.length] = dato;",
+        "  i++;",
+        "}",
+        "console.log(buf.join(\" \"));"
+      ],
+      "opciones": [
+        "10 20 30",
+        "40 20 30",
+        "20 30 40"
+      ],
+      "correcta": 1,
+      "exito": "El cuarto dato dio la vuelta y reemplazó al más antiguo.",
+      "fallo": [
+        "Calcula en qué posición cae cada dato.",
+        "El búfer no crece: cuando se llena vuelve al principio."
+      ],
+      "pistas": [
+        "Obtén el residuo de i entre 3 en cada vuelta.",
+        "Cuatro datos para tres casillas: alguna se escribe dos veces."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un búfer?",
+          "respuesta": "Una zona de memoria de tamaño fijo para guardar datos temporalmente."
+        },
+        {
+          "pregunta": "¿Qué hace el operador módulo?",
+          "respuesta": "Entrega el residuo de la división y permite volver al inicio en círculo."
+        }
+      ]
+    }
+  ]
+}

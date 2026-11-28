@@ -1,0 +1,191 @@
+{
+  "isla": 8,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Rastreo lineal",
+      "consigna": "Imprime la posición en la que está la llave.",
+      "codigo": [
+        "const caja = [\"tuerca\", \"llave\", \"cable\"];",
+        "for (let i = 0; i < caja.length; i++) {",
+        "  if (caja[i] ___ \"llave\") console.log(___);",
+        "}"
+      ],
+      "fichas": [
+        "===",
+        "i",
+        "!==",
+        "caja",
+        "0"
+      ],
+      "respuestas": [
+        "===",
+        "i"
+      ],
+      "exito": "Comparaste cada casilla hasta dar con la buscada.",
+      "fallo": [
+        "La condición debe ser verdadera solo en la casilla correcta.",
+        "Se pide la posición, no el contenido ni un número fijo."
+      ],
+      "pistas": [
+        "¿Qué comparación detecta una coincidencia exacta?",
+        "La variable que recorre las posiciones ya tiene la respuesta."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una búsqueda lineal?",
+          "respuesta": "Revisar los elementos uno tras otro hasta encontrar el buscado."
+        },
+        {
+          "pregunta": "¿Qué representa i?",
+          "respuesta": "La posición que se está revisando en esa vuelta."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Comparaciones",
+      "consigna": "¿Cuántos pasos necesitó?",
+      "codigo": [
+        "const d = [4, 8, 15, 16];",
+        "let pasos = 0;",
+        "for (const x of d) {",
+        "  pasos++;",
+        "  if (x === 15) break;",
+        "}",
+        "console.log(pasos);"
+      ],
+      "opciones": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correcta": 1,
+      "exito": "La búsqueda se detuvo en cuanto encontró el dato.",
+      "fallo": [
+        "Cuenta la vuelta en la que se encuentra el número.",
+        "break corta el recorrido: no se revisa el resto."
+      ],
+      "pistas": [
+        "Avanza elemento por elemento y suma uno cada vez.",
+        "El contador aumenta antes de comparar."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace break?",
+          "respuesta": "Sale del bucle inmediatamente."
+        },
+        {
+          "pregunta": "¿Qué hace for of?",
+          "respuesta": "Recorre los valores del arreglo uno por uno."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Punto medio",
+      "consigna": "Crea los datos ordenados, calcula la posición central, léela y muéstrala.",
+      "lineas": [
+        "const datos = [2, 5, 8, 11, 14];",
+        "const medio = Math.floor(datos.length / 2);",
+        "const valor = datos[medio];",
+        "console.log(valor);"
+      ],
+      "exito": "Ese es el primer paso de una búsqueda binaria.",
+      "fallo": [
+        "La posición central depende de cuántos datos hay.",
+        "No se puede leer una posición que aún no se calcula."
+      ],
+      "pistas": [
+        "Empieza por los datos y sigue las dependencias.",
+        "Primero la posición y después el valor."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace Math punto floor?",
+          "respuesta": "Redondea hacia abajo para obtener un índice entero."
+        },
+        {
+          "pregunta": "¿Por qué mirar el centro?",
+          "respuesta": "Porque en datos ordenados permite descartar la mitad de la lista."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Búsqueda atascada",
+      "consigna": "La búsqueda binaria nunca termina. Los datos d están ordenados.",
+      "codigo": [
+        "while (ini < fin) {",
+        "  const m = Math.floor((ini + fin) / 2);",
+        "  if (d[m] < meta) ini = m;",
+        "  else fin = m;",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "Al descartar el centro, el rango siempre se hace más pequeño.",
+      "fallo": [
+        "Esa línea reduce el rango sin problema.",
+        "Busca la actualización que puede dejar los límites sin moverse."
+      ],
+      "pistas": [
+        "Simula con ini en 2 y fin en 3.",
+        "Si el valor central es menor que la meta, ¿puede seguir dentro del rango?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un bucle infinito?",
+          "respuesta": "Uno cuya condición nunca deja de cumplirse porque nada avanza."
+        },
+        {
+          "pregunta": "¿Cómo avanza la búsqueda binaria?",
+          "respuesta": "En cada vuelta descarta las posiciones donde ya es imposible que esté el dato."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Partir a la mitad",
+      "consigna": "¿Cuántas veces se puede partir 16 hasta llegar a 1?",
+      "codigo": [
+        "let n = 16;",
+        "let pasos = 0;",
+        "while (n > 1) {",
+        "  n = n / 2;",
+        "  pasos++;",
+        "}",
+        "console.log(pasos);"
+      ],
+      "opciones": [
+        "8",
+        "4",
+        "16"
+      ],
+      "correcta": 1,
+      "exito": "Partir a la mitad crece muy lento: por eso la búsqueda binaria es veloz.",
+      "fallo": [
+        "No se resta: se divide en cada vuelta.",
+        "Cuenta las divisiones, no los números que quedan."
+      ],
+      "pistas": [
+        "Escribe la secuencia de valores de n.",
+        "Detente cuando n ya no sea mayor que uno."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué es rápida la búsqueda binaria?",
+          "respuesta": "Porque cada comparación elimina la mitad de lo que queda."
+        },
+        {
+          "pregunta": "¿Qué requisito tiene?",
+          "respuesta": "Los datos deben estar ordenados."
+        }
+      ]
+    }
+  ]
+}

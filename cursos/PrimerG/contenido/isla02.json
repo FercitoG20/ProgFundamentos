@@ -16,6 +16,20 @@
       "fallo": [
         "En JavaScript una variable se declara con la palabra let.",
         "Con comillas imprimes un texto; sin comillas, el contenido de la variable."
+      ],
+      "pistas": [
+        "El primer hueco es la palabra reservada que anuncia que vas a crear una variable.",
+        "Para el segundo hueco decide: ¿quieres ver la palabra escrita o el dato que guarda?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una variable?",
+          "respuesta": "Es un nombre que guarda un valor para usarlo después. Primero se declara y luego puedes consultar o cambiar lo que contiene."
+        },
+        {
+          "pregunta": "¿Para qué sirven las comillas?",
+          "respuesta": "Las comillas crean un texto literal. Un nombre escrito sin ellas se interpreta como una variable y entrega su valor."
+        }
       ]
     },
     {
@@ -34,6 +48,20 @@
       "fallo": [
         "El signo = no suma: guarda un valor dentro de la variable.",
         "La variable solo recuerda lo último que se le asignó."
+      ],
+      "pistas": [
+        "Escribe cuánto vale nivel después de cada línea.",
+        "La consola se consulta al final: importa el contenido de la variable en ese momento."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "El signo igual toma el valor de la derecha y lo guarda en la variable de la izquierda. No es una comparación ni una suma."
+        },
+        {
+          "pregunta": "¿Qué pasa con el valor anterior?",
+          "respuesta": "Una variable simple guarda un solo valor a la vez. Piensa en una caja donde solo cabe un objeto."
+        }
       ]
     },
     {
@@ -53,6 +81,20 @@
       "fallo": [
         "Esa línea es válida: declara, calcula o muestra sin romper reglas.",
         "Revisa cuál intenta cambiar algo que se declaró como const."
+      ],
+      "pistas": [
+        "Revisa con qué palabra se declaró cada nombre.",
+        "Usar un valor en un cálculo está permitido. Busca dónde se intenta modificar algo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué diferencia hay entre let y const?",
+          "respuesta": "let permite asignar un valor nuevo más adelante. const fija el nombre a un valor desde que se declara."
+        },
+        {
+          "pregunta": "¿Qué significa que el programa se detenga?",
+          "respuesta": "Al encontrar una operación prohibida, JavaScript lanza un error y ya no ejecuta las líneas siguientes."
+        }
       ]
     },
     {
@@ -70,6 +112,20 @@
       "fallo": [
         "Al escribir en una variable, su valor anterior se pierde.",
         "Respalda a en aux antes de cambiarla y recupera ese respaldo al final."
+      ],
+      "pistas": [
+        "Antes de sobrescribir una variable, pregúntate si su valor ya está respaldado.",
+        "Piensa en intercambiar el contenido de dos vasos usando un tercero vacío."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Al asignar un valor, el que había se pierde. Para intercambiar dos datos necesitas un tercer lugar donde resguardar uno de ellos."
+        },
+        {
+          "pregunta": "¿Para qué sirve aux?",
+          "respuesta": "Es una variable auxiliar: una copia temporal que permite mover los valores sin perder ninguno."
+        }
       ]
     },
     {
@@ -89,6 +145,20 @@
       "fallo": [
         "let y = x copia el valor que x tiene en ese instante.",
         "Con números, las dos variables quedan independientes después."
+      ],
+      "pistas": [
+        "Haz una tabla con dos columnas, x e y, y actualízala línea por línea.",
+        "Observa qué variable aparece a la izquierda del igual en la tercera línea: solo esa cambia."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "let y = x evalúa x en ese instante y guarda el resultado en y. A partir de ahí, cada variable tiene su propia caja."
+        },
+        {
+          "pregunta": "¿Qué hace x = x + 3?",
+          "respuesta": "Primero calcula la parte derecha con el valor actual de x y después guarda el resultado otra vez en x."
+        }
       ]
     }
   ]

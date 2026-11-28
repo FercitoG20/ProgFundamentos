@@ -1,0 +1,188 @@
+{
+  "isla": 7,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "salida",
+      "titulo": "Sin repetidos",
+      "consigna": "¿Cuántos elementos guarda?",
+      "codigo": [
+        "const s = new Set([3, 1, 3, 2, 1]);",
+        "console.log(s.size);"
+      ],
+      "opciones": [
+        "5",
+        "3",
+        "2"
+      ],
+      "correcta": 1,
+      "exito": "Un Set conserva una sola copia de cada valor.",
+      "fallo": [
+        "No todos los datos escritos se guardan.",
+        "Cuenta valores distintos, no apariciones."
+      ],
+      "pistas": [
+        "Tacha los números que ya habías visto.",
+        "Escribe la lista dejando cada número una vez."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un Set?",
+          "respuesta": "Una colección en la que no puede haber elementos repetidos."
+        },
+        {
+          "pregunta": "¿Qué indica size?",
+          "respuesta": "La cantidad de elementos distintos que contiene."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "completar",
+      "titulo": "Registro único",
+      "consigna": "Registra el 7 y confirma que está: debe salir true y un total de 1.",
+      "codigo": [
+        "const ids = new Set();",
+        "ids.___(7);",
+        "ids.add(7);",
+        "console.log(ids.___(7), ids.size);"
+      ],
+      "fichas": [
+        "add",
+        "has",
+        "push",
+        "get",
+        "set"
+      ],
+      "respuestas": [
+        "add",
+        "has"
+      ],
+      "exito": "add inserta y has comprueba la pertenencia.",
+      "fallo": [
+        "Un Set tiene sus propios métodos, distintos a los de un arreglo.",
+        "La consulta final espera un verdadero o falso."
+      ],
+      "pistas": [
+        "La línea tres muestra cómo se inserta.",
+        "Preguntar si tiene algo se dice en inglés con un verbo muy corto."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué pasa si agrego dos veces lo mismo?",
+          "respuesta": "La segunda vez no cambia nada: el Set ya lo contiene."
+        },
+        {
+          "pregunta": "¿Cómo sé si un valor está?",
+          "respuesta": "Con el método que devuelve verdadero cuando el conjunto lo incluye."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Limpieza de lista",
+      "consigna": "Crea la lista, elimina repetidos, conviértela en arreglo y muéstrala.",
+      "lineas": [
+        "const lista = [\"a\", \"b\", \"a\"];",
+        "const unicos = new Set(lista);",
+        "const limpia = [...unicos];",
+        "console.log(limpia.join(\",\"));"
+      ],
+      "exito": "De arreglo a conjunto y de regreso, sin duplicados.",
+      "fallo": [
+        "El conjunto se construye a partir de la lista.",
+        "Solo se puede unir cuando ya es un arreglo."
+      ],
+      "pistas": [
+        "Sigue los nombres: lista, unicos y limpia.",
+        "Cada línea transforma el resultado de la anterior."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hacen los tres puntos?",
+          "respuesta": "Reparten los elementos del conjunto dentro de un arreglo nuevo."
+        },
+        {
+          "pregunta": "¿Por qué convertirlo de nuevo?",
+          "respuesta": "Porque el Set no tiene métodos como join; el arreglo sí."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Tamaño perdido",
+      "consigna": "Debe mostrar cuántos visitantes distintos hubo.",
+      "codigo": [
+        "const v = new Set();",
+        "v.add(\"Eva\");",
+        "v.add(\"Leo\");",
+        "v.add(\"Eva\");",
+        "console.log(v.length);"
+      ],
+      "linea": 5,
+      "exito": "Los conjuntos miden su tamaño con size.",
+      "fallo": [
+        "Agregar un repetido no es un error en un Set.",
+        "Busca la propiedad que no existe en este tipo de colección."
+      ],
+      "pistas": [
+        "¿Todas las colecciones miden su tamaño igual?",
+        "Los arreglos y los conjuntos usan nombres distintos para su tamaño."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué sale undefined?",
+          "respuesta": "Porque se pidió una propiedad que el Set no tiene."
+        },
+        {
+          "pregunta": "¿Importa agregar dos veces a Eva?",
+          "respuesta": "No: el conjunto la guarda una sola vez."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "completar",
+      "titulo": "Intersección",
+      "consigna": "Muestra los números de b que también están en a.",
+      "codigo": [
+        "const a = new Set([1, 2, 3]);",
+        "const b = [2, 3, 4];",
+        "const c = b.___(x => a.___(x));",
+        "console.log(c.join(\" \"));"
+      ],
+      "fichas": [
+        "filter",
+        "has",
+        "map",
+        "add",
+        "find"
+      ],
+      "respuestas": [
+        "filter",
+        "has"
+      ],
+      "exito": "Filtraste con una prueba de pertenencia: eso es una intersección.",
+      "fallo": [
+        "Quieres conservar elementos, no transformarlos.",
+        "La función debe responder si cada número pertenece al conjunto."
+      ],
+      "pistas": [
+        "Necesitas seleccionar varios, no solo el primero.",
+        "Combina un método que seleccione con una consulta de pertenencia."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una intersección?",
+          "respuesta": "Los elementos que están en las dos colecciones a la vez."
+        },
+        {
+          "pregunta": "¿Por qué usar un Set aquí?",
+          "respuesta": "Porque consultar si un valor pertenece es directo y rápido."
+        }
+      ]
+    }
+  ]
+}

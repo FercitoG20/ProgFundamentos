@@ -1,12 +1,15 @@
 <?php
 /**
- * Sincronización de progreso de los Núcleos de Lógica (Primer Grado).
+ * Sincronización de progreso de los tres grados: guardar_progreso.php?grado=N (sin él, 1er Grado).
  *
  *   GET  -> estado guardado del usuario en sesión.
  *   POST -> JSON { usuario_id, completados:[{isla,reto,intentos,ts}], dias:["AAAA-MM-DD"] }
  *
+ * 2do y 3er Grado solo aceptan avances si el alumno ya tiene la XP de mapa que los abre.
+ *
  * Es idempotente: reenviar la misma cola no duplica registros.
  * La XP y la racha se calculan a partir de estos datos.
+ * La Arena 1v1 no suma XP de mapa: otorga Puntos de Batalla (ver api/arena.php).
  */
 ini_set('display_errors', '0');
 session_start();
@@ -38,13 +41,17 @@ if ($metodo !== 'GET' && $metodo !== 'POST') {
 }
 
 require __DIR__ . '/motor/catalogo.php';
-const GRADO = 1;
+require __DIR__ . '/../../jugador.php';
 
-/** Lee todo el progreso del usuario: ["isla-reto" => intentos] y días activos. */
-function leer_estado(mysqli $db, int $usuario_id): array
+$grado = filter_var($_GET['grado'] ?? 1, FILTER_VALIDATE_INT);
+if (!isset(GRADOS[$grado])) {
+    responder(400, ['ok' => false, 'error' => 'grado']);
+}
+
+/** Lee el progreso del usuario en un grado (["isla-reto" => intentos]), sus días activos y la XP por grado. */
+function leer_estado(mysqli $db, int $usuario_id, int $grado): array
 {
     $completados = [];
-    $grado = GRADO;
     $q = $db->prepare('SELECT isla_id, juego_id, intentos FROM progreso_usuario WHERE usuario_id = ? AND grado = ?');
     $q->bind_param('ii', $usuario_id, $grado);
     $q->execute();
@@ -60,7 +67,8 @@ function leer_estado(mysqli $db, int $usuario_id): array
         $dias[] = $f['dia'];
     }
 
-    return ['completados' => (object) $completados, 'dias' => $dias];
+    return ['completados' => (object) $completados, 'dias' => $dias,
+            'xp_grados' => (object) xp_por_grado($db, $usuario_id)];
 }
 
 /** Acepta fechas reales de los últimos 60 días (margen de 1 día por zona horaria). */
@@ -96,12 +104,16 @@ try {
             responder(409, ['ok' => false, 'error' => 'usuario']);
         }
 
+        if (isset(XP_REQUISITO[$grado]) && !grado_abierto($grado, xp_mapa($conexion, $usuario_id))) {
+            responder(403, ['ok' => false, 'error' => 'grado_bloqueado']);
+        }
+
         $catalogo = [];
-        foreach (cargar_catalogo() as $isla) {
+        foreach (cargar_catalogo($grado) as $isla) {
             $catalogo[$isla['id']] = $isla;
         }
 
-        $estado = (array) leer_estado($conexion, $usuario_id)['completados'];
+        $estado = (array) leer_estado($conexion, $usuario_id, $grado)['completados'];
 
         $envios = array_slice(array_filter((array) ($entrada['completados'] ?? []), 'is_array'), 0, 200);
         usort($envios, fn($a, $b) =>
@@ -147,9 +159,10 @@ try {
             $intentos     = max(1, min(99, (int) ($envio['intentos'] ?? 1)));
             $ahora        = time();
             $ts           = max($ahora - 60 * 86400, min($ahora, (int) ($envio['ts'] ?? $ahora)));
-            $grado        = GRADO;
             $alumno       = mb_substr($nombre_alumno, 0, 100);
-            $nombre_isla  = mb_substr("Isla $isla - {$catalogo[$isla]['titulo']}", 0, 100);
+            // En 2do y 3er Grado el sector indica el grado: las estadísticas no mezclan islas homónimas.
+            $prefijo      = $grado > 1 ? "G$grado · " : '';
+            $nombre_isla  = mb_substr("{$prefijo}Isla $isla - {$catalogo[$isla]['titulo']}", 0, 100);
             $nombre_juego = mb_substr($titulos[$reto], 0, 100);
 
             $insertar->bind_param('isiisisii', $usuario_id, $alumno, $grado, $isla, $nombre_isla,
@@ -168,7 +181,7 @@ try {
     }
 
     responder(200, ['ok' => true, 'usuario_id' => $usuario_id, 'rechazados' => $rechazados]
-                   + leer_estado($conexion, $usuario_id));
+                   + leer_estado($conexion, $usuario_id, $grado));
 } catch (Throwable $e) {
     if (ob_get_level() > 0) {
         ob_end_clean();

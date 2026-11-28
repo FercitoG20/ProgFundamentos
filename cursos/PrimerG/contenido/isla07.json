@@ -16,6 +16,20 @@
       "fallo": [
         "Las propiedades de un objeto no se asignan con el signo igual.",
         "Después del punto va el nombre de la clave, no su contenido."
+      ],
+      "pistas": [
+        "El primer hueco es el símbolo que separa la clave de su valor dentro de las llaves.",
+        "Después del punto escribe la etiqueta del dato, no el dato."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un objeto?",
+          "respuesta": "Es un conjunto de datos relacionados. Cada dato se guarda en una propiedad formada por una clave y un valor."
+        },
+        {
+          "pregunta": "¿Cómo se lee una propiedad?",
+          "respuesta": "Se escribe el nombre del objeto, un punto y el nombre de la clave que quieres consultar."
+        }
       ]
     },
     {
@@ -34,6 +48,20 @@
       "fallo": [
         "Primero se calcula lo que está a la derecha del igual.",
         "El resultado reemplaza el valor anterior de la propiedad."
+      ],
+      "pistas": [
+        "Resuelve primero la parte derecha usando el valor inicial.",
+        "Piensa qué contiene la propiedad cuando llega el console.log."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "robot.vida = robot.vida - 1 lee la propiedad, calcula el nuevo número y lo guarda en la misma propiedad."
+        },
+        {
+          "pregunta": "¿El signo igual compara?",
+          "respuesta": "No. Un solo signo igual asigna: guarda a la izquierda lo que resulte de la derecha."
+        }
       ]
     },
     {
@@ -52,6 +80,20 @@
       "fallo": [
         "La definición del objeto es correcta.",
         "Compara letra por letra el nombre que se está consultando."
+      ],
+      "pistas": [
+        "El objeto se crea sin problemas. Revisa cómo se consulta.",
+        "Lee letra por letra la clave definida y la clave solicitada."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué sale undefined y no un error?",
+          "respuesta": "Pedir una propiedad que no existe no detiene el programa: JavaScript simplemente responde undefined."
+        },
+        {
+          "pregunta": "¿Cómo identifica las claves?",
+          "respuesta": "Por su nombre exacto. Una sola letra diferente se considera otra clave."
+        }
       ]
     },
     {
@@ -69,6 +111,20 @@
       "fallo": [
         "No puedes ampliar un alias que todavía no existe.",
         "El objeto se crea primero y el resultado se muestra al final."
+      ],
+      "pistas": [
+        "Primero necesitas que exista el objeto user.",
+        "Una de las líneas lee user.alias para ampliarlo. ¿Cuál debe haber ocurrido antes?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "No puedes usar una propiedad antes de crearla, y el valor final se muestra cuando ya está completo."
+        },
+        {
+          "pregunta": "¿Qué hace el + con texto?",
+          "respuesta": "Si uno de los datos es texto, los une uno junto al otro en lugar de sumarlos."
+        }
       ]
     },
     {
@@ -88,6 +144,20 @@
       "fallo": [
         "Con objetos, la asignación comparte una referencia.",
         "Cambiar por medio de b afecta lo que ve a."
+      ],
+      "pistas": [
+        "Cuenta cuántos objetos se crean con llaves en este código.",
+        "Dibuja flechas desde a y desde b hacia el objeto al que apuntan."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una referencia?",
+          "respuesta": "Una variable con un objeto no guarda una copia de sus datos, sino la indicación de dónde está ese objeto."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "let b = a asigna a b lo mismo que contiene a. Piensa qué contiene a cuando se trata de un objeto."
+        }
       ]
     }
   ]

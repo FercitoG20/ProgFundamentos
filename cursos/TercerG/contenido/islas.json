@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "titulo": "Clases e Instancias",
+    "rotulo": "Clases",
+    "corto": "CLS",
+    "color": "#00ffcc",
+    "centro": "fabrica",
+    "descripcion": "El molde y los objetos que salen de él: declarar clases y crear instancias independientes."
+  },
+  {
+    "id": 2,
+    "titulo": "Constructores y this",
+    "rotulo": "this",
+    "corto": "THIS",
+    "color": "#38bdf8",
+    "centro": "cristal",
+    "descripcion": "El método que prepara cada objeto al nacer y la palabra this para referirse a él."
+  },
+  {
+    "id": 3,
+    "titulo": "Encapsulamiento",
+    "rotulo": "Privado",
+    "corto": "PRIV",
+    "color": "#ff9800",
+    "centro": "compuerta",
+    "descripcion": "Datos privados con # y métodos públicos: proteger el estado interno de cada objeto."
+  },
+  {
+    "id": 4,
+    "titulo": "Getters y Setters",
+    "rotulo": "Get/Set",
+    "corto": "GET",
+    "color": "#a78bfa",
+    "centro": "engranes",
+    "descripcion": "Propiedades con lógica: calcular valores al leer y validarlos al escribir."
+  },
+  {
+    "id": 5,
+    "titulo": "Herencia",
+    "rotulo": "Herencia",
+    "corto": "EXT",
+    "color": "#22d3ee",
+    "centro": "torre",
+    "descripcion": "extends y super: crear clases especializadas que reutilizan lo que ya existe."
+  },
+  {
+    "id": 6,
+    "titulo": "Polimorfismo",
+    "rotulo": "Polimorfismo",
+    "corto": "POLI",
+    "color": "#f44336",
+    "centro": "bucle",
+    "descripcion": "Un mismo mensaje, distintas respuestas: sobrescribir métodos en las clases hijas."
+  },
+  {
+    "id": 7,
+    "titulo": "Abstracción",
+    "rotulo": "Abstracción",
+    "corto": "ABS",
+    "color": "#c084fc",
+    "centro": "cristal",
+    "descripcion": "Contratos e interfaces: definir qué debe hacer un objeto y ocultar cómo lo logra."
+  },
+  {
+    "id": 8,
+    "titulo": "Composición",
+    "rotulo": "Composición",
+    "corto": "COMP",
+    "color": "#ffc107",
+    "centro": "red",
+    "descripcion": "Composición frente a herencia: armar objetos con piezas que se pueden intercambiar."
+  },
+  {
+    "id": 9,
+    "titulo": "Patrones de Diseño",
+    "rotulo": "Patrones",
+    "corto": "PAT",
+    "color": "#4ade80",
+    "centro": "nodo",
+    "descripcion": "Singleton, Factory y Observer: soluciones probadas para problemas que se repiten."
+  },
+  {
+    "id": 10,
+    "titulo": "Proyecto Final",
+    "rotulo": "Proyecto",
+    "corto": "ARQ",
+    "color": "#a5b4fc",
+    "centro": "proyector",
+    "descripcion": "Arquitectura por capas: datos, lógica y vista trabajando juntos en un proyecto completo."
+  }
+]

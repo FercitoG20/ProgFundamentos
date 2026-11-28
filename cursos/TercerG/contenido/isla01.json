@@ -1,0 +1,191 @@
+{
+  "isla": 1,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Primer molde",
+      "consigna": "Declara el molde Dron y fabrica un dron que vuele.",
+      "codigo": [
+        "___ Dron {",
+        "  volar() { return \"zum\"; }",
+        "}",
+        "const d = ___ Dron();",
+        "console.log(d.volar());"
+      ],
+      "fichas": [
+        "class",
+        "new",
+        "function",
+        "this",
+        "let"
+      ],
+      "respuestas": [
+        "class",
+        "new"
+      ],
+      "exito": "Definiste el molde y creaste tu primera instancia.",
+      "fallo": [
+        "Una palabra declara el molde y otra fabrica objetos.",
+        "Los métodos escritos así solo son válidos dentro de cierto bloque."
+      ],
+      "pistas": [
+        "La primera palabra significa clase en inglés.",
+        "Para fabricar un objeto se pide uno nuevo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una clase?",
+          "respuesta": "Un molde que describe qué datos y acciones tendrán los objetos creados a partir de él."
+        },
+        {
+          "pregunta": "¿Qué es una instancia?",
+          "respuesta": "Un objeto concreto fabricado con ese molde."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Dos objetos, dos estados",
+      "consigna": "¿Qué valor guarda cada contador?",
+      "codigo": [
+        "class Contador {",
+        "  n = 0;",
+        "  sumar() { this.n++; }",
+        "}",
+        "const a = new Contador(), b = new Contador();",
+        "a.sumar(); a.sumar(); b.sumar();",
+        "console.log(a.n, b.n);"
+      ],
+      "opciones": [
+        "3 3",
+        "2 1",
+        "1 1"
+      ],
+      "correcta": 1,
+      "exito": "Cada instancia tiene su propia copia de los datos.",
+      "fallo": [
+        "Los objetos no comparten su contador.",
+        "Cuenta las llamadas hechas sobre cada objeto por separado."
+      ],
+      "pistas": [
+        "Anota una columna para a y otra para b.",
+        "Solo cambia el objeto que está antes del punto."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Comparten datos las instancias?",
+          "respuesta": "No. Comparten el molde y los métodos, pero cada una guarda sus propios valores."
+        },
+        {
+          "pregunta": "¿Qué es this punto n?",
+          "respuesta": "El dato n del objeto que recibió la llamada."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Fabricar y usar",
+      "consigna": "La clase Robot ya existe. Crea uno, llámalo Kai, pide su saludo y muéstralo.",
+      "lineas": [
+        "const r = new Robot();",
+        "r.nombre = \"Kai\";",
+        "const frase = r.saludar();",
+        "console.log(frase);"
+      ],
+      "exito": "Primero se crea el objeto y después se configura y se usa.",
+      "fallo": [
+        "No se puede configurar un objeto que no existe.",
+        "El saludo usa el nombre que tenga en ese momento."
+      ],
+      "pistas": [
+        "Empieza fabricando el robot.",
+        "¿Qué debe cambiar antes de pedir el saludo?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "El resultado del método depende del estado del objeto cuando se llama."
+        },
+        {
+          "pregunta": "¿Qué es un método?",
+          "respuesta": "Una función que pertenece a la clase y actúa sobre sus objetos."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Fábrica sin llave",
+      "consigna": "Debe crear una nave y despegar. Toca la línea con el error.",
+      "codigo": [
+        "class Nave {",
+        "  despegar() { return \"up\"; }",
+        "}",
+        "const n = Nave();",
+        "console.log(n.despegar());"
+      ],
+      "linea": 4,
+      "exito": "Las clases solo se pueden instanciar con new.",
+      "fallo": [
+        "La declaración de la clase es correcta.",
+        "Mira cómo se está intentando fabricar el objeto."
+      ],
+      "pistas": [
+        "¿Qué palabra acompaña la creación de un objeto?",
+        "Llamar a una clase como si fuera una función produce un error."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace new?",
+          "respuesta": "Crea un objeto vacío, ejecuta el constructor sobre él y lo devuelve."
+        },
+        {
+          "pregunta": "¿Puedo llamar a una clase directamente?",
+          "respuesta": "No. JavaScript lanza un error de tipo."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "¿De qué molde salió?",
+      "consigna": "¿Qué imprime cada comprobación?",
+      "codigo": [
+        "class A {}",
+        "class B {}",
+        "const x = new A();",
+        "console.log(x instanceof A);",
+        "console.log(x instanceof B);",
+        "console.log(typeof A);"
+      ],
+      "opciones": [
+        "true\nfalse\nfunction",
+        "true\ntrue\nclass",
+        "true\nfalse\nclass"
+      ],
+      "correcta": 0,
+      "exito": "instanceof revela el molde y las clases son un tipo de función.",
+      "fallo": [
+        "Un objeto solo pertenece a la cadena de su propio molde.",
+        "Recuerda que JavaScript no tiene un tipo llamado clase."
+      ],
+      "pistas": [
+        "x se fabricó con uno de los dos moldes.",
+        "Por dentro, una clase se comporta como un tipo ya conocido."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace instanceof?",
+          "respuesta": "Responde si un objeto fue creado a partir de una clase o de sus descendientes."
+        },
+        {
+          "pregunta": "¿Qué devuelve typeof?",
+          "respuesta": "Un texto con el tipo básico del valor."
+        }
+      ]
+    }
+  ]
+}

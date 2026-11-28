@@ -20,6 +20,20 @@
       "fallo": [
         "Una condición se evalúa una sola vez y elige entre dos caminos.",
         "Piensa en las palabras para «si ocurre» y «de lo contrario»."
+      ],
+      "pistas": [
+        "El primer hueco va justo antes de una pregunta entre paréntesis.",
+        "El segundo hueco no lleva pregunta: atrapa todos los casos que no cumplieron la primera."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace una condición?",
+          "respuesta": "Es una pregunta cuya respuesta es verdadero o falso. Según esa respuesta, el programa elige qué bloque ejecutar."
+        },
+        {
+          "pregunta": "¿Para qué sirven las llaves?",
+          "respuesta": "Agrupan las líneas que pertenecen a un mismo camino. Todo lo que está dentro se ejecuta junto, o no se ejecuta."
+        }
       ]
     },
     {
@@ -41,6 +55,20 @@
       "fallo": [
         "Solo se ejecuta uno de los dos bloques, nunca ambos.",
         "Compara con cuidado: ¿30 es estrictamente mayor que 30?"
+      ],
+      "pistas": [
+        "Sustituye temp por su valor y lee la comparación en voz alta.",
+        "Decide primero si la condición es verdadera o falsa; después mira qué bloque le corresponde."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significa el operador >?",
+          "respuesta": "Pregunta si el valor de la izquierda es estrictamente mayor que el de la derecha. Para incluir la igualdad se usa >=."
+        },
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "if revisa la condición y ejecuta su bloque solo si es verdadera. De lo contrario, se ejecuta el bloque de else."
+        }
       ]
     },
     {
@@ -60,6 +88,20 @@
       "fallo": [
         "Esa línea hace su trabajo; el problema es cuándo se permite el acceso.",
         "Revisa qué edades cumplen la comparación del sistema."
+      ],
+      "pistas": [
+        "Prueba con una persona de 20 años. ¿Termina con el permiso que le toca?",
+        "Las asignaciones están bien: revisa la pregunta que decide cuándo se ejecutan."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué revisa este programa?",
+          "respuesta": "Parte de que nadie tiene permiso y solo lo concede dentro del if. Por eso la condición decide quién entra."
+        },
+        {
+          "pregunta": "¿Cómo pruebo una condición?",
+          "respuesta": "Usa valores de ejemplo: uno menor que el límite, el límite exacto y uno mayor. Comprueba quién obtiene acceso."
+        }
       ]
     },
     {
@@ -77,6 +119,20 @@
       "fallo": [
         "Una cadena empieza con if y termina con else.",
         "El resultado solo se muestra después de haberlo decidido."
+      ],
+      "pistas": [
+        "Una cadena siempre abre con if. else if y else no pueden existir solos.",
+        "Piensa cuándo la variable r ya tiene un valor listo para mostrarse."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Una cadena de condiciones se revisa de arriba hacia abajo y solo gana la primera que sea verdadera. Por eso se pregunta de lo más exigente a lo más general."
+        },
+        {
+          "pregunta": "¿Qué hace else if?",
+          "respuesta": "Ofrece otra pregunta que solo se evalúa cuando las anteriores fueron falsas."
+        }
       ]
     },
     {
@@ -101,6 +157,20 @@
       "fallo": [
         "&& significa «y»: las dos partes deben ser verdaderas.",
         "|| significa «o»: evalúa qué pasa cuando solo hay llave."
+      ],
+      "pistas": [
+        "Evalúa por separado: ¿cuánto vale llave y qué resultado da energia > 0?",
+        "Con esos dos resultados, revisa la primera condición; solo si falla, pasa a la siguiente."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significan && y ||?",
+          "respuesta": "El operador && se lee «y»: exige que ambas partes sean verdaderas. El operador || se lee «o»: le basta con que una lo sea."
+        },
+        {
+          "pregunta": "¿Se ejecutan varios bloques?",
+          "respuesta": "No. En una cadena de if, else if y else solo se ejecuta el primer bloque cuya condición se cumple."
+        }
       ]
     }
   ]

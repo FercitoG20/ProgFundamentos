@@ -1,0 +1,190 @@
+{
+  "isla": 9,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Intercambio",
+      "consigna": "Intercambia las dos posiciones usando una variable temporal.",
+      "codigo": [
+        "let a = [9, 4];",
+        "const temp = a[0];",
+        "a[0] = a[___];",
+        "a[1] = ___;",
+        "console.log(a.join(\" \"));"
+      ],
+      "fichas": [
+        "1",
+        "temp",
+        "0",
+        "a[0]",
+        "a"
+      ],
+      "respuestas": [
+        "1",
+        "temp"
+      ],
+      "exito": "La variable temporal evitó perder el primer valor.",
+      "fallo": [
+        "Cada posición debe recibir el valor de la otra.",
+        "Cuidado: después de la línea tres, la primera casilla ya cambió."
+      ],
+      "pistas": [
+        "La primera casilla toma el dato de su compañera.",
+        "¿Dónde quedó guardado el valor original?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué se necesita temp?",
+          "respuesta": "Porque al sobrescribir una casilla su valor anterior se pierde si no se guarda."
+        },
+        {
+          "pregunta": "¿Dónde se usa el intercambio?",
+          "respuesta": "Es la operación básica de muchos algoritmos de ordenamiento."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Una pasada de burbuja",
+      "consigna": "¿Cómo queda después de UNA sola pasada?",
+      "codigo": [
+        "const v = [5, 3, 4, 1];",
+        "for (let i = 0; i < v.length - 1; i++) {",
+        "  if (v[i] > v[i + 1]) {",
+        "    [v[i], v[i + 1]] = [v[i + 1], v[i]];",
+        "  }",
+        "}",
+        "console.log(v.join(\" \"));"
+      ],
+      "opciones": [
+        "1 3 4 5",
+        "3 4 1 5",
+        "3 5 4 1"
+      ],
+      "correcta": 1,
+      "exito": "En una pasada, el mayor viaja hasta el final.",
+      "fallo": [
+        "Una sola pasada no siempre deja todo ordenado.",
+        "Compara pares vecinos en orden, usando los valores ya actualizados."
+      ],
+      "pistas": [
+        "Haz las tres comparaciones una por una.",
+        "Después de cada intercambio, vuelve a escribir la lista."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es el método burbuja?",
+          "respuesta": "Comparar vecinos e intercambiarlos si están en desorden, repitiendo varias pasadas."
+        },
+        {
+          "pregunta": "¿Qué hace la línea del intercambio?",
+          "respuesta": "Asigna a la vez los dos valores en posiciones invertidas."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Selección del menor",
+      "consigna": "Encuentra el menor, ubica su posición, ponlo al frente y muestra la lista.",
+      "lineas": [
+        "const v = [7, 2, 9];",
+        "const menor = Math.min(...v);",
+        "const pos = v.indexOf(menor);",
+        "[v[0], v[pos]] = [v[pos], v[0]];",
+        "console.log(v.join(\" \"));"
+      ],
+      "exito": "Así empieza el ordenamiento por selección.",
+      "fallo": [
+        "Para buscar la posición primero hay que saber qué valor es.",
+        "El intercambio necesita la posición ya calculada."
+      ],
+      "pistas": [
+        "Sigue la consigna: menor, posición, intercambio.",
+        "Revisa qué variable usa cada línea."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es el ordenamiento por selección?",
+          "respuesta": "Elegir el menor de lo que falta y colocarlo en su lugar, una y otra vez."
+        },
+        {
+          "pregunta": "¿Qué hace indexOf?",
+          "respuesta": "Devuelve la posición en la que aparece un valor."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Orden invertido",
+      "consigna": "Debe ordenar de menor a mayor. cambiar(v, i) intercambia dos vecinos.",
+      "codigo": [
+        "for (let p = 0; p < v.length; p++) {",
+        "  for (let i = 0; i < v.length - 1; i++) {",
+        "    if (v[i] < v[i + 1]) cambiar(v, i);",
+        "  }",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "Se intercambia solo cuando el de la izquierda es mayor.",
+      "fallo": [
+        "Los bucles recorren bien la lista.",
+        "Piensa cuándo dos vecinos están en el orden equivocado."
+      ],
+      "pistas": [
+        "Prueba la condición con los dos primeros números.",
+        "Si el pequeño ya está a la izquierda, ¿hay que moverlo?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cuándo se intercambia?",
+          "respuesta": "Cuando dos vecinos están en desorden respecto al orden que quieres lograr."
+        },
+        {
+          "pregunta": "¿Para qué sirve el bucle de afuera?",
+          "respuesta": "Para repetir las pasadas hasta que todo quede acomodado."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Trampa de sort",
+      "consigna": "¿Qué imprime cada ordenamiento?",
+      "codigo": [
+        "const n = [10, 2, 33];",
+        "console.log([...n].sort().join(\" \"));",
+        "n.sort((a, b) => a - b);",
+        "console.log(n.join(\" \"));"
+      ],
+      "opciones": [
+        "2 10 33\n2 10 33",
+        "10 2 33\n2 10 33",
+        "10 2 33\n33 10 2"
+      ],
+      "correcta": 1,
+      "exito": "Sin comparador, sort ordena los números como si fueran texto.",
+      "fallo": [
+        "El primer sort no recibe ninguna regla de comparación.",
+        "Piensa en orden de diccionario para la primera línea."
+      ],
+      "pistas": [
+        "Compara los primeros dígitos de cada número.",
+        "El segundo orden usa la resta como regla numérica."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo ordena sort por defecto?",
+          "respuesta": "Convierte cada elemento en texto y compara carácter por carácter."
+        },
+        {
+          "pregunta": "¿Qué hace el comparador a menos b?",
+          "respuesta": "Indica quién va primero según el signo de la resta, logrando orden numérico."
+        }
+      ]
+    }
+  ]
+}

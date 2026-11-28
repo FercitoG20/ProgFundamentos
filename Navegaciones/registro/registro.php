@@ -1,5 +1,13 @@
-<?php 
-$pagina_actual = 'registro'; 
+<?php
+// La sesión se abre antes de enviar HTML (encabezado.php la reutiliza).
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$pagina_actual = 'registro';
+// Resultado del último envío (lo deja procesar_registro.php) y se muestra una sola vez.
+$flash = $_SESSION['registro'] ?? [];
+unset($_SESSION['registro']);
+$valor = fn(string $campo) => htmlspecialchars($flash['valores'][$campo] ?? '');
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -8,7 +16,7 @@ $pagina_actual = 'registro';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro | ProgFundamentos</title>
     
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <?php include '../../cabeza.php'; ?>
     <link rel="stylesheet" href="../../home.css">
     <link rel="stylesheet" href="../login/login.css"> 
     <link rel="stylesheet" href="registro.css"> 
@@ -29,21 +37,20 @@ $pagina_actual = 'registro';
     </div>
 
     <div class="progress-container"><div class="progress-bar" id="scroll-bar"></div></div>
-    <div class="ambient-glow"></div>
     
     <?php include '../../encabezado.php'; ?>
 
     <main class="login-main"> 
-        <section class="login-container anim-on-scroll" style="max-width: 1000px;">
+        <section class="login-container anim-on-scroll">
             <div class="login-grid glass-panel">
                 
                 <div class="login-hero">
-                    <div class="login-badge">PF</div>
+                    <img class="login-logo" src="/AppCurso/imagenes/iconos/icon-192.png" alt="" width="96" height="96">
                     <h1>Únete a <span class="outline">Nosotros</span></h1>
                     <p>Crea tu cuenta para guardar tu progreso, participar en proyectos y acceder a recursos exclusivos.</p>
                     <div class="login-chips">
-                        <span class="chip">🚀 Proyectos</span>
-                        <span class="chip">🎓 Certificados</span>
+                        <span class="chip"><i class="ri-rocket-line" aria-hidden="true"></i> Proyectos</span>
+                        <span class="chip"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Certificados</span>
                     </div>
                 </div>
 
@@ -53,31 +60,35 @@ $pagina_actual = 'registro';
 
                     <form id="registerForm" action="procesar_registro.php" method="POST">
                         <div class="form-group">
-                            <label for="nombres">Nombres</label>
-                            <input type="text" id="nombres" name="nombres" placeholder="Tu(s) nombre(s)" required>
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" value="<?php echo $valor('nombre'); ?>"
+                                   placeholder="Nombre(s) y apellidos" autocomplete="name" maxlength="150" required>
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="paterno">Apellido Paterno</label>
-                                <input type="text" id="paterno" name="paterno" placeholder="Paterno" required>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <div class="usuario-wrapper">
+                                <span aria-hidden="true">@</span>
+                                <input type="text" id="username" name="username" value="<?php echo $valor('username'); ?>"
+                                       placeholder="fer_dev" autocomplete="username" autocapitalize="none" autocorrect="off"
+                                       spellcheck="false" minlength="3" maxlength="20" pattern="[a-z][a-z0-9_]{2,19}"
+                                       title="De 3 a 20 caracteres: empieza con letra; solo letras sin acentos, números y guion bajo"
+                                       aria-describedby="username-ayuda" required>
                             </div>
-                            <div class="form-group">
-                                <label for="materno">Apellido Materno</label>
-                                <input type="text" id="materno" name="materno" placeholder="Materno" required>
-                            </div>
+                            <small id="username-ayuda" class="ayuda">Sin espacios: letras, números y _. Al registrarte recibes tu ID de jugador <b class="code-font">#PF-XXXX</b>.</small>
                         </div>
 
                         <div class="form-group">
                             <label for="email">Correo electrónico</label>
-                            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                            <input type="email" id="email" name="email" value="<?php echo $valor('email'); ?>"
+                                   placeholder="tucorreo@ejemplo.com" autocomplete="email" maxlength="150" required>
                         </div>
 
                         <div class="form-group">
                             <label for="password">Contraseña</label>
                             <div class="password-wrapper">
-                                <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6">
-                                <button type="button" class="toggle-btn" onclick="toggleView('password')">
+                                <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6" maxlength="72" autocomplete="new-password">
+                                <button type="button" class="toggle-btn" onclick="toggleView('password')" aria-label="Mostrar u ocultar contraseña">
                                     <i class="ri-eye-line"></i>
                                 </button>
                             </div>
@@ -85,7 +96,7 @@ $pagina_actual = 'registro';
 
                         <div class="form-group">
                             <label for="confirmPassword">Confirmar Contraseña</label>
-                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" required autocomplete="new-password">
                         </div>
 
                         <button type="submit" class="login-btn">
@@ -127,17 +138,39 @@ $pagina_actual = 'registro';
             if(card.classList.contains('modal-success')) {
                 window.location.href = '../login/login.php';
             }
-            const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-            window.history.replaceState({path: cleanUrl}, '', cleanUrl);
         }
 
-        window.addEventListener('load', () => {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('success')) {
-                showModal('success', '¡Registro Exitoso!', 'Tu cuenta ha sido creada. Ya puedes iniciar sesión para comenzar a aprender.', 'Ir al Login');
-            } else if (params.get('error') === 'email_existe') {
-                showModal('error', 'Correo Duplicado', 'Este correo ya está registrado. Intenta con otro o recupera tu cuenta.');
-            }
+        // Un mensaje por cada problema que devuelve procesar_registro.php.
+        const MENSAJES = {
+            nombre_invalido: ['nombre', 'Escribe tu nombre completo: al menos nombre y un apellido, solo letras.'],
+            username_invalido: ['username', 'El username lleva de 3 a 20 caracteres, empieza con letra y solo admite letras, números y _.'],
+            username_existe: ['username', 'Ese @username ya está en uso. Elige otro.'],
+            email_invalido: ['email', 'El correo electrónico no es válido.'],
+            email_existe: ['email', 'Ese correo ya está registrado. Usa otro o inicia sesión.'],
+            password_invalido: ['password', 'La contraseña debe tener entre 6 y 72 caracteres.'],
+            password_distinto: ['confirmPassword', 'La contraseña y la confirmación no coinciden.'],
+            player_id_existe: [null, 'El ID de jugador generado ya estaba ocupado. Envía el formulario de nuevo.'],
+            player_id_agotado: [null, 'Ya no quedan IDs de jugador disponibles. Avisa al administrador.'],
+            base_de_datos: [null, 'El servidor no está disponible. Intenta de nuevo en un momento.'],
+        };
+        const flash = <?php echo json_encode((object) array_intersect_key($flash, ['exito' => 1, 'errores' => 1]), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+
+        if (flash.exito) {
+            const { username, player_id } = flash.exito;
+            showModal('success', '¡Registro Exitoso!',
+                `Tu jugador es @${username} · ${player_id}\nCompártelo con tus amigos para que te reten en la Arena. Ya puedes iniciar sesión.`, 'Ir al Login');
+        } else if (flash.errores) {
+            const repetido = flash.errores.some((e) => e.endsWith('_existe'));
+            showModal('error', repetido ? 'Dato ya registrado' : 'Revisa tus datos',
+                flash.errores.map((e) => MENSAJES[e]?.[1] || 'No se pudo completar el registro.').join('\n'));
+            flash.errores.forEach((e) => document.getElementById(MENSAJES[e]?.[0])?.classList.add('con-error'));
+        }
+        document.getElementById('registerForm').addEventListener('input', (ev) => ev.target.classList.remove('con-error'));
+
+        // El username se normaliza mientras se escribe.
+        document.getElementById('username').addEventListener('input', (ev) => {
+            const limpio = ev.target.value.toLowerCase().replace(/[\s@]/g, '');
+            if (limpio !== ev.target.value) ev.target.value = limpio;
         });
 
         function toggleView(id) {

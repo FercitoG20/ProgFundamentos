@@ -45,17 +45,22 @@ export function sonar(nombre) {
     if (contexto) EFECTOS[nombre]?.();
 }
 
-export function conectarBotonSilencio(boton) {
+export const estaSilenciado = () => silencio;
+
+export function conectarBotonSilencio(boton, alCambiar) {
     const pintar = () => {
-        boton.textContent = silencio ? '🔇' : '🔊';
+        boton.querySelector('i').className = silencio ? 'ri-volume-mute-line' : 'ri-volume-up-line';
         boton.setAttribute('aria-pressed', String(silencio));
-        boton.setAttribute('aria-label', silencio ? 'Activar sonido' : 'Silenciar');
+        const texto = silencio ? 'Activar voz y sonido' : 'Silenciar voz y sonido';
+        boton.setAttribute('aria-label', texto);
+        boton.title = texto;
     };
     boton.addEventListener('click', () => {
         silencio = !silencio;
         try { localStorage.setItem(LLAVE, silencio ? '1' : '0'); } catch { /* ignorar */ }
         pintar();
         sonar('toque');
+        alCambiar?.(silencio);
     });
     pintar();
 }

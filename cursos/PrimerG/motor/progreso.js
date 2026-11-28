@@ -2,6 +2,19 @@
 
 const XP_BASE = 10;
 const XP_PRIMER_INTENTO = 5;
+export const GRADOS = [1, 2, 3];
+const API = '/AppCurso/cursos/PrimerG/guardar_progreso.php';
+// El 1er Grado conserva su llave original: nadie pierde lo guardado en el dispositivo.
+const llaveDe = (usuarioId, grado) => `pf:nucleos:v1:u${usuarioId}${grado === 1 ? '' : `:g${grado}`}`;
+
+const xpDe = (completados) => Object.values(completados)
+    .reduce((total, intentos) => total + XP_BASE + (intentos === 1 ? XP_PRIMER_INTENTO : 0), 0);
+
+/** Servidor + cola local. Ante un conflicto manda el servidor. */
+const unir = (estado) => ({
+    ...Object.fromEntries(Object.entries(estado.cola.completados).map(([k, v]) => [k, v.intentos])),
+    ...estado.servidor.completados,
+});
 
 const vacio = () => ({
     servidor: { completados: {}, dias: [] },
@@ -21,8 +34,10 @@ export function diaAnterior(dia) {
     return new Date(Date.UTC(a, m - 1, d - 1)).toISOString().slice(0, 10);
 }
 
-export function crearProgreso({ usuarioId, catalogo, api = 'guardar_progreso.php' }) {
-    const llave = `pf:nucleos:v1:u${usuarioId}`;
+export function crearProgreso({ usuarioId, catalogo, grado = 1 }) {
+    const llave = llaveDe(usuarioId, grado);
+    const llaves = new Set(GRADOS.map((g) => llaveDe(usuarioId, g)));
+    const api = grado === 1 ? API : `${API}?grado=${grado}`;
     const oyentes = new Set();
     let respaldo = vacio();       // se usa si localStorage no está disponible
     let enCurso = null;
@@ -46,22 +61,28 @@ export function crearProgreso({ usuarioId, catalogo, api = 'guardar_progreso.php
 
     const avisar = () => oyentes.forEach((fn) => fn());
 
-    /** Servidor + cola local. Ante un conflicto manda el servidor. */
-    function completados() {
-        const e = leer();
-        const locales = Object.fromEntries(
-            Object.entries(e.cola.completados).map(([k, v]) => [k, v.intentos]));
-        return { ...locales, ...e.servidor.completados };
-    }
+    const completados = () => unir(leer());
 
     function dias() {
         const e = leer();
         return new Set([...e.servidor.dias, ...Object.keys(e.cola.dias)]);
     }
 
+    /**
+     * XP de mapa de los tres grados (incluye lo que espera sincronizarse). La Arena otorga BP.
+     * De los otros grados vale lo mayor entre lo que dijo el servidor y lo guardado aquí.
+     */
     function xp() {
-        return Object.values(completados())
-            .reduce((total, intentos) => total + XP_BASE + (intentos === 1 ? XP_PRIMER_INTENTO : 0), 0);
+        const delServidor = leer().servidor.xp_grados || {};
+        return GRADOS.reduce((total, g) => {
+            if (g === grado) return total + xpDe(completados());
+            let local = 0;
+            try {
+                const otro = JSON.parse(localStorage.getItem(llaveDe(usuarioId, g)));
+                if (otro) local = xpDe(unir(otro));
+            } catch { /* sin almacenamiento: queda el dato del servidor */ }
+            return total + Math.max(local, delServidor[g] || 0);
+        }, 0);
     }
 
     /** Días consecutivos con actividad. Se mantiene viva si la última fue ayer. */
@@ -161,7 +182,7 @@ export function crearProgreso({ usuarioId, catalogo, api = 'guardar_progreso.php
 
             // Se relee: pudo haber aciertos nuevos mientras la petición viajaba.
             const e = leer();
-            e.servidor = { completados: datos.completados, dias: datos.dias };
+            e.servidor = { completados: datos.completados, dias: datos.dias, xp_grados: datos.xp_grados };
             // Lo rechazado se conserva en la cola para no perderlo.
             claves.filter((k) => k in datos.completados).forEach((k) => delete e.cola.completados[k]);
             diasEnviados.forEach((d) => delete e.cola.dias[d]);
@@ -205,7 +226,7 @@ export function crearProgreso({ usuarioId, catalogo, api = 'guardar_progreso.php
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') sincronizar();
     });
-    window.addEventListener('storage', (ev) => { if (ev.key === llave) avisar(); });
+    window.addEventListener('storage', (ev) => { if (llaves.has(ev.key)) avisar(); });
     // El servidor puede volver sin que el navegador lance "online".
     setInterval(() => {
         if (document.visibilityState === 'visible' && ['sin-conexion', 'error'].includes(estadoSync)) {
@@ -216,7 +237,7 @@ export function crearProgreso({ usuarioId, catalogo, api = 'guardar_progreso.php
     window.addEventListener('pageshow', (ev) => { if (ev.persisted) { avisar(); sincronizar(); } });
 
     return {
-        completados, estadoIsla, xp, racha, completar, fallar, sincronizar, pendientes,
+        grado, completados, estadoIsla, xp, racha, completar, fallar, sincronizar, pendientes,
         estadoSync: () => estadoSync,
         alCambiar: (fn) => oyentes.add(fn),
     };

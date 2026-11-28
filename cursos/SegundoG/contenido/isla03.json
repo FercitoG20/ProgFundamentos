@@ -1,0 +1,185 @@
+{
+  "isla": 3,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Coordenadas",
+      "consigna": "Imprime el número 3 usando fila y columna.",
+      "codigo": [
+        "const m = [[1, 2], [3, 4]];",
+        "console.log(m[___][___]);"
+      ],
+      "fichas": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "respuestas": [
+        "1",
+        "0"
+      ],
+      "exito": "Primero se elige la fila y después la columna.",
+      "fallo": [
+        "El primer índice no es la columna.",
+        "Filas y columnas también se numeran desde cero."
+      ],
+      "pistas": [
+        "Dibuja la matriz como una tabla de dos por dos.",
+        "Ubica en qué renglón está el dato y luego en qué lugar de ese renglón."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una matriz?",
+          "respuesta": "Es un arreglo cuyos elementos son otros arreglos. Sirve para representar tablas."
+        },
+        {
+          "pregunta": "¿Qué indica cada corchete?",
+          "respuesta": "El primero escoge una fila completa y el segundo un elemento dentro de esa fila."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Dimensiones",
+      "consigna": "¿Qué imprime?",
+      "codigo": [
+        "const g = [[5, 6, 7], [8, 9, 10]];",
+        "console.log(g.length, g[0].length);",
+        "console.log(g[1][2]);"
+      ],
+      "opciones": [
+        "3 2\n10",
+        "2 3\n9",
+        "2 3\n10"
+      ],
+      "correcta": 2,
+      "exito": "La longitud externa cuenta filas y la interna cuenta columnas.",
+      "fallo": [
+        "Distingue entre contar filas y contar elementos de una fila.",
+        "Revisa de nuevo qué fila y qué columna se piden al final."
+      ],
+      "pistas": [
+        "Cuenta cuántos pares de corchetes hay dentro de los de fuera.",
+        "Con índices desde cero, ubica la segunda fila y su tercer dato."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué mide g punto length?",
+          "respuesta": "La cantidad de filas, porque cada fila es un elemento del arreglo exterior."
+        },
+        {
+          "pregunta": "¿Qué mide la longitud de una fila?",
+          "respuesta": "La cantidad de columnas que tiene esa fila."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Aplanar la rejilla",
+      "consigna": "Convierte la tabla en una sola lista, súmala y muestra el total.",
+      "lineas": [
+        "const t = [[1, 2], [3, 4]];",
+        "const plana = t.flat();",
+        "const suma = plana.reduce((a, b) => a + b);",
+        "console.log(suma);"
+      ],
+      "exito": "De tabla a lista y de lista a un solo número.",
+      "fallo": [
+        "La suma trabaja sobre la lista ya aplanada.",
+        "Cada nombre debe existir antes de usarse."
+      ],
+      "pistas": [
+        "Primero la tabla. ¿Qué necesita cada línea siguiente?",
+        "Sigue los nombres: t, plana y suma."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace flat?",
+          "respuesta": "Une las filas en un solo arreglo de una dimensión."
+        },
+        {
+          "pregunta": "¿Qué hace reduce?",
+          "respuesta": "Combina todos los elementos en un solo valor, de dos en dos."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Columnas olvidadas",
+      "consigna": "La tabla m tiene 2 filas y 3 columnas. Debe sumar todo, pero faltan datos.",
+      "codigo": [
+        "for (let f = 0; f < m.length; f++) {",
+        "  for (let c = 0; c < m.length; c++) {",
+        "    suma += m[f][c];",
+        "  }",
+        "}"
+      ],
+      "linea": 2,
+      "exito": "El bucle interno debe medir la fila actual, no la tabla.",
+      "fallo": [
+        "Esa línea hace bien su trabajo.",
+        "Cuenta cuántas columnas visita el bucle de adentro en cada fila."
+      ],
+      "pistas": [
+        "¿Cuántas vueltas da cada bucle?",
+        "El límite de las columnas está medido con la longitud equivocada."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un bucle anidado?",
+          "respuesta": "Un bucle dentro de otro: por cada fila, el interno recorre todas sus columnas."
+        },
+        {
+          "pregunta": "¿Cómo mido una fila?",
+          "respuesta": "Pidiendo la longitud del arreglo que está en esa posición de la tabla."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "completar",
+      "titulo": "Nueva fila",
+      "consigna": "Agrega una fila al final e imprime su primer símbolo.",
+      "codigo": [
+        "const t = [[\"X\", \"O\"]];",
+        "t.___([\"O\", \"X\"]);",
+        "console.log(t[___][0]);"
+      ],
+      "fichas": [
+        "push",
+        "pop",
+        "1",
+        "2",
+        "shift"
+      ],
+      "respuestas": [
+        "push",
+        "1"
+      ],
+      "exito": "Una fila es un elemento más: se agrega igual que cualquier dato.",
+      "fallo": [
+        "Uno de los métodos agrega; los otros retiran.",
+        "Después de agregar, cuenta en qué índice quedó la fila nueva."
+      ],
+      "pistas": [
+        "La matriz es un arreglo: usa el método que añade al final.",
+        "Antes había una fila en el índice cero."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Puedo usar métodos de arreglo en una matriz?",
+          "respuesta": "Sí, porque la matriz es un arreglo cuyos elementos son filas."
+        },
+        {
+          "pregunta": "¿Qué índice tiene la última fila?",
+          "respuesta": "La cantidad de filas menos uno."
+        }
+      ]
+    }
+  ]
+}

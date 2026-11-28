@@ -1,0 +1,195 @@
+{
+  "isla": 7,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Contrato obligatorio",
+      "consigna": "La base debe lanzar error y la hija cumplir el contrato.",
+      "codigo": [
+        "class Pago {",
+        "  cobrar() { ___ new Error(\"Falta cobrar\"); }",
+        "}",
+        "class Efectivo extends Pago {",
+        "  ___() { return \"billetes\"; }",
+        "}",
+        "console.log(new Efectivo().cobrar());"
+      ],
+      "fichas": [
+        "throw",
+        "cobrar",
+        "return",
+        "pagar",
+        "catch"
+      ],
+      "respuestas": [
+        "throw",
+        "cobrar"
+      ],
+      "exito": "La base exige el método y la hija lo implementa.",
+      "fallo": [
+        "Devolver un error no es lo mismo que lanzarlo.",
+        "La hija debe usar el nombre que pide el contrato."
+      ],
+      "pistas": [
+        "Busca la palabra que interrumpe el programa con un error.",
+        "¿Qué método se llama en la última línea?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un método abstracto?",
+          "respuesta": "Uno que la base declara para que las hijas estén obligadas a definirlo."
+        },
+        {
+          "pregunta": "¿Qué hace throw?",
+          "respuesta": "Lanza un error y detiene la ejecución normal."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Molde incompleto",
+      "consigna": "¿Se puede crear cada objeto?",
+      "codigo": [
+        "class Forma {",
+        "  constructor() {",
+        "    if (new.target === Forma) throw Error(\"abstracta\");",
+        "  }",
+        "}",
+        "class Cubo extends Forma {}",
+        "try { new Cubo(); console.log(\"cubo\"); new Forma(); }",
+        "catch (e) { console.log(e.message); }"
+      ],
+      "opciones": [
+        "abstracta",
+        "cubo\nabstracta",
+        "cubo"
+      ],
+      "correcta": 1,
+      "exito": "Solo las clases concretas se pueden instanciar.",
+      "fallo": [
+        "La condición solo se cumple con una de las dos clases.",
+        "Sigue las instrucciones del bloque en orden."
+      ],
+      "pistas": [
+        "¿Qué clase se pidió con new en cada caso?",
+        "Cuando se lanza el error, se pasa al bloque que lo atrapa."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una clase abstracta?",
+          "respuesta": "Una que sirve como base y no está pensada para crear objetos directamente."
+        },
+        {
+          "pregunta": "¿Qué es new punto target?",
+          "respuesta": "Indica qué clase se pidió construir con new."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Contrato incumplido",
+      "consigna": "La función usar() exige un método leer(). Toca la línea que no cumple.",
+      "codigo": [
+        "class Teclado {",
+        "  escribir() { return \"abc\"; }",
+        "}",
+        "const fuente = new Teclado();",
+        "console.log(usar(fuente));"
+      ],
+      "linea": 2,
+      "exito": "Cumplir una interfaz es ofrecer los métodos que se esperan.",
+      "fallo": [
+        "La creación del objeto es correcta.",
+        "Compara lo que se exige con lo que la clase ofrece."
+      ],
+      "pistas": [
+        "¿Qué nombre de método busca la función usar?",
+        "La clase hace el trabajo, pero con otro nombre."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es una interfaz?",
+          "respuesta": "El acuerdo sobre qué métodos debe tener un objeto para poder usarlo."
+        },
+        {
+          "pregunta": "¿JavaScript revisa el contrato?",
+          "respuesta": "No antes de ejecutar: el error aparece al llamar un método que no existe."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Verificar interfaz",
+      "consigna": "Define el requisito, consulta su tipo, decide si cumple y repórtalo.",
+      "lineas": [
+        "const requisito = \"medir\";",
+        "const tipo = typeof sensor[requisito];",
+        "const ok = tipo === \"function\";",
+        "console.log(ok ? \"válido\" : \"no\");"
+      ],
+      "exito": "Comprobaste el contrato antes de confiar en el objeto.",
+      "fallo": [
+        "Cada línea usa el resultado de la anterior.",
+        "No puedes decidir antes de consultar."
+      ],
+      "pistas": [
+        "Requisito, tipo, decisión y reporte.",
+        "Sigue los nombres: requisito, tipo y ok."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Para qué verificar la interfaz?",
+          "respuesta": "Para saber si un objeto sirve antes de usarlo y evitar errores."
+        },
+        {
+          "pregunta": "¿Qué hace el operador condicional?",
+          "respuesta": "Elige entre dos valores según la condición sea verdadera o falsa."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Ocultar la complejidad",
+      "consigna": "¿Qué se ve desde fuera?",
+      "codigo": [
+        "class Cafetera {",
+        "  #moler() { return \"molido\"; }",
+        "  preparar() { return this.#moler() + \" + agua\"; }",
+        "}",
+        "const c = new Cafetera();",
+        "console.log(c.preparar());",
+        "console.log(typeof c.moler);"
+      ],
+      "opciones": [
+        "molido + agua\nfunction",
+        "molido + agua\nundefined",
+        "undefined + agua\nundefined"
+      ],
+      "correcta": 1,
+      "exito": "Se usa un botón sencillo y los detalles quedan dentro.",
+      "fallo": [
+        "Desde dentro sí se puede llamar al método privado.",
+        "La última línea pregunta por un nombre sin numeral."
+      ],
+      "pistas": [
+        "¿Quién puede usar el método privado?",
+        "¿Existe una propiedad pública llamada moler?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es la abstracción?",
+          "respuesta": "Mostrar solo lo necesario para usar algo y esconder cómo funciona."
+        },
+        {
+          "pregunta": "¿Hay métodos privados?",
+          "respuesta": "Sí, se declaran con el numeral y solo la clase puede llamarlos."
+        }
+      ]
+    }
+  ]
+}

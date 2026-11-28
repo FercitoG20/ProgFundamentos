@@ -1,0 +1,155 @@
+/* Arena 1v1 en el encabezado: botón, panel de jugadores y avisos flotantes. */
+
+.arena-boton {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 8px 0 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    font: 800 0.82rem var(--font-ui);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.arena-boton > i { color: var(--accent-text); font-size: 1.1rem; }
+.arena-boton:hover, .arena-boton[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 18px -6px var(--accent); }
+.arena-badge {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 7px; border-radius: 999px;
+    background: var(--success-soft); color: var(--success); font: 800 0.68rem var(--font-mono);
+}
+.arena-badge.vacio { background: var(--track); color: var(--text-muted); }
+
+/* ---------- Panel y avisos ---------- */
+
+.arena-panel, .arena-avisos {
+    position: fixed;
+    top: calc(80px + env(safe-area-inset-top));
+    right: max(var(--margen), env(safe-area-inset-right));
+    width: min(370px, calc(100vw - 2 * var(--margen)));
+}
+.arena-panel {
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px - env(safe-area-inset-top));
+    padding: 14px;
+    border-radius: var(--radius);
+    color: var(--text-primary);
+}
+/* Fondo casi opaco: el texto se lee sobre cualquier pantalla. */
+.arena-panel.glass-panel { background: var(--bg-surface-strong); }
+.arena-panel header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.arena-panel h2 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 1rem; font-weight: 800; }
+.arena-panel h2 i { color: var(--accent-text); }
+.arena-cerrar {
+    display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font-size: 1.2rem; cursor: pointer;
+}
+.arena-panel-nota { margin: 4px 0 10px; color: var(--text-muted); font: 600 0.68rem var(--font-mono); }
+.arena-panel-cuerpo { display: grid; align-content: start; gap: 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.arena-panel-cuerpo section { display: grid; gap: 8px; }
+.arena-panel-cuerpo h3 { margin: 0; color: var(--text-muted); font: 800 0.66rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.arena-buscar {
+    display: flex; flex: none; align-items: center; gap: 8px; margin-bottom: 12px; padding: 0 12px;
+    border: 1px solid var(--glass-border); border-radius: 12px; background: var(--bg-input);
+}
+.arena-buscar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.arena-buscar i { color: var(--accent-text); }
+/* 16px: Safari de iPhone no amplía la pantalla al escribir. */
+.arena-buscar input {
+    flex: 1; min-width: 0; min-height: 44px; border: 0; outline: none; background: transparent;
+    color: var(--text-primary); font: 600 16px var(--font-ui);
+}
+.arena-buscar input::placeholder { color: var(--text-muted); font-size: 0.82rem; }
+.arena-panel ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.arena-panel li {
+    display: flex; align-items: center; gap: 10px; padding: 8px;
+    border: 1px solid var(--glass-border); border-radius: 12px; background: var(--bg-surface);
+}
+.arena-jugador { flex: 1; min-width: 0; display: grid; }
+.arena-jugador strong { overflow: hidden; font-size: 0.85rem; text-overflow: ellipsis; white-space: nowrap; }
+.arena-jugador small { color: var(--success); font: 700 0.66rem var(--font-mono); }
+.arena-jugador small::before { content: "● "; }
+.arena-jugador small.ocupado { color: var(--warning); }
+.arena-jugador small.ocupado::before { content: "⚔️ "; }
+.arena-jugador small.desconectado { color: var(--text-muted); }
+.arena-jugador small.desconectado::before { content: "○ "; }
+.arena-id { overflow: hidden; color: var(--text-muted); font: 600 0.66rem var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.arena-vacio { margin: 6px 0; color: var(--text-secondary); font-size: 0.85rem; text-align: center; }
+
+.arena-avatar {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--gradient-primary); color: var(--on-primary); font: 800 0.85rem var(--font-mono);
+}
+
+.arena-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px;
+    border: 1px solid var(--glass-border); border-radius: 12px; background: var(--bg-surface); color: var(--text-primary);
+    font: 800 0.8rem var(--font-ui); text-decoration: none; white-space: nowrap; cursor: pointer;
+    touch-action: manipulation;
+}
+.arena-btn.aceptar { border-color: transparent; background: var(--gradient-primary); color: var(--on-primary); }
+.arena-btn.rechazar { border-color: color-mix(in srgb, var(--danger) 55%, transparent); background: var(--danger-soft); color: var(--danger); }
+.arena-btn:disabled { border-color: var(--glass-border); background: var(--track); color: var(--text-muted); cursor: default; }
+
+.arena-avisos { z-index: 1200; display: grid; gap: 10px; pointer-events: none; }
+.arena-panel:not([hidden]) ~ .arena-avisos { top: auto; bottom: calc(12px + env(safe-area-inset-bottom)); }
+.arena-aviso-tarjeta {
+    pointer-events: auto;
+    display: grid; gap: 10px; padding: 14px;
+    border: 1px solid var(--accent); border-radius: var(--radius);
+    background: var(--bg-surface-strong); color: var(--text-primary);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.6), 0 0 22px -10px var(--accent);
+    animation: arena-entra 0.25s ease-out;
+}
+.arena-aviso-tarjeta.compacta { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 10px 12px; }
+.arena-aviso-tarjeta.compacta > i { color: var(--accent-text); font-size: 1.3rem; }
+.arena-aviso-tarjeta.compacta p { margin: 0; font-size: 0.84rem; font-weight: 600; }
+.gira { animation: arena-gira 1s linear infinite; }
+.arena-quien { display: flex; align-items: center; gap: 10px; }
+.arena-quien div { display: grid; min-width: 0; }
+.arena-quien strong { overflow: hidden; font-size: 0.92rem; text-overflow: ellipsis; white-space: nowrap; }
+.arena-quien span:not(.arena-avatar) { color: var(--text-secondary); font-size: 0.78rem; }
+.arena-cuenta { height: 6px; overflow: hidden; border-radius: 3px; background: var(--track); }
+.arena-cuenta span { display: block; height: 100%; background: var(--gradient-accent); transform-origin: left; }
+.arena-cuenta-texto { color: var(--text-muted); font: 700 0.68rem var(--font-mono); }
+.arena-aviso-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+@keyframes arena-entra { from { transform: translateX(24px); opacity: 0; } }
+@keyframes arena-gira { to { transform: rotate(1turn); } }
+
+/* ---------- Adaptación ---------- */
+
+@media (max-width: 1520px) {
+    .arena-boton-texto { display: none; }
+    .arena-boton { padding: 0 7px 0 9px; gap: 6px; }
+}
+@media (max-width: 640px) {
+    .arena-panel, .arena-avisos { top: calc(66px + env(safe-area-inset-top)); }
+}
+@media (max-width: 420px) {
+    .arena-boton { gap: 3px; min-height: 38px; padding: 0 5px; }
+    .arena-badge { min-height: 20px; padding: 0 5px; gap: 3px; }
+    .arena-panel li { flex-wrap: wrap; }
+    .arena-panel li .arena-btn { width: 100%; }
+}
+/* Teléfonos angostos: el título se compacta y, en los más pequeños, cede su espacio al botón. */
+@media (max-width: 380px) {
+    .navbar:has(.arena-boton) { gap: 5px; }
+    .navbar .main-title { font-size: 0.7rem; letter-spacing: 0; }
+}
+@media (max-width: 340px) {
+    .navbar:has(.arena-boton) .main-title { display: none; }
+}
+@media (max-height: 520px) {
+    .arena-panel, .arena-avisos { top: calc(54px + env(safe-area-inset-top)); }
+    .arena-panel { max-height: calc(100dvh - 64px); }
+    .arena-boton { min-height: 34px; }
+}

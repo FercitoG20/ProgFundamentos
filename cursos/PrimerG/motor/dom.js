@@ -11,7 +11,7 @@ export function el(etiqueta, atributos = {}, ...hijos) {
     return nodo;
 }
 
-const PATRON = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(let|const|var|if|else|for|while|function|return|class|extends|this|super|new|await|async)\b|\b(\d+(?:\.\d+)?)\b/g;
+const PATRON = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(let|const|var|if|else|for|while|function|return|class|extends|this|super|new|await|async|static)\b|\b(\d+(?:\.\d+)?)\b/g;
 const CLASES = ['com', 'cad', 'res', 'num'];
 
 /** Coloreado de sintaxis mínimo. */

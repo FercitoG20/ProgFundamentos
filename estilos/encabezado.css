@@ -1,0 +1,239 @@
+/* Barra de navegación (encabezado.php) y pie (pie-pagina.php). Los usan todas las pantallas. */
+
+.navbar {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top));
+    left: max(var(--margen), env(safe-area-inset-left));
+    right: max(var(--margen), env(safe-area-inset-right));
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 64px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+}
+
+.brand { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-primary); }
+.brand-mark {
+    flex: none;
+    display: block;
+    width: 40px; height: 40px;
+    border-radius: 11px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 18px -8px var(--accent);
+}
+.main-title { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
+.main-title .highlight { color: var(--accent-text); }
+
+.nav-user {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+.nav-user-nombre {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+/* @username y #PF-XXXX: se tocan para copiarlos. */
+.id-jugador {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 1px 9px;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 999px;
+    background: var(--accent-soft); color: var(--text-secondary);
+    font: 700 0.68rem/1.5 var(--font-mono); cursor: pointer;
+}
+.id-jugador:hover { border-color: var(--accent); }
+.id-arroba { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.id-jugador b { flex: none; color: var(--accent-text); }
+.id-jugador i { flex: none; color: var(--accent-text); }
+.id-jugador.copiado { border-color: var(--success); }
+.id-jugador.copiado i { color: var(--success); }
+.nav-menu-id { display: none; }
+
+.nav-menu { flex: none; display: flex; align-items: center; gap: 4px; }
+.nav-menu-usuario { display: none; }
+.nav-link {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover { color: var(--text-primary); background: var(--bg-hover); }
+.nav-link.active-page { color: var(--accent-text); background: var(--accent-soft); }
+
+.btn-theme, .btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+.btn-theme:hover, .btn-action:hover { border-color: var(--glass-border-strong); transform: translateY(-1px); }
+.btn-action.primary {
+    border-color: transparent;
+    background: var(--gradient-primary);
+    color: var(--on-primary);
+    box-shadow: 0 10px 24px -12px var(--primary), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn-action.primary:hover { box-shadow: 0 14px 28px -12px var(--primary), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+.btn-action.salir { border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: var(--danger-soft); color: var(--danger); }
+.btn-action.salir:hover { border-color: var(--danger); }
+.nav-menu .btn-theme { margin-left: 8px; }
+
+.mobile-menu-btn {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: 44px; height: 44px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+/* ---------- Pie ---------- */
+
+.footer-fijo {
+    flex-shrink: 0;
+    margin: 24px max(var(--margen), env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--margen), env(safe-area-inset-left));
+    padding: 18px;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+}
+.footer-fijo p { margin: 0; }
+
+/* ---------- Pantallas de aplicación (mapa y retos): barra y pie ocupan su propia fila ---------- */
+
+body.app {
+    display: grid;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding:
+        env(safe-area-inset-top) max(var(--margen), env(safe-area-inset-right))
+        0 max(var(--margen), env(safe-area-inset-left));
+}
+body.app .navbar { position: relative; inset: auto; width: 100%; height: 54px; margin-top: 8px; }
+body.app .footer-fijo {
+    min-width: 0; margin: 0 0 calc(6px + env(safe-area-inset-bottom)); padding: 5px 12px;
+    border-radius: var(--radius-sm); font-size: 0.7rem; line-height: 1.4;
+}
+
+/* ---------- Adaptación ---------- */
+
+/* Con seis enlaces, los textos secundarios se vuelven iconos antes de apretar la barra. */
+@media (max-width: 1520px) {
+    .nav-menu .btn-theme { width: 40px; padding: 0; }
+    .nav-menu .btn-theme span { display: none; }
+}
+@media (min-width: 1181px) and (max-width: 1360px) {
+    .navbar { gap: 10px; }
+    .nav-menu { gap: 0; }
+    .nav-menu .nav-link { padding-inline: 7px; font-size: 0.8rem; }
+    .nav-menu .btn-action { padding: 0 12px; }
+    .nav-menu .btn-theme { margin-left: 4px; margin-right: 4px; }
+    .main-title { font-size: 0.9rem; }
+}
+
+/* En la franja más justa el isotipo basta: así caben el @username y el #PF completos. */
+@media (min-width: 1181px) and (max-width: 1260px) {
+    .brand .main-title { display: none; }
+}
+
+@media (max-width: 1180px) {
+    .navbar { gap: 10px; }
+    .mobile-menu-btn { display: grid; }
+    .nav-user { align-items: flex-start; }
+    .nav-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: min(340px, 100%);
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        padding: 14px;
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        background: var(--bg-solid);
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+    .nav-menu.active { visibility: visible; opacity: 1; transform: translateY(0); }
+    .nav-menu .nav-link { padding: 12px; }
+    .nav-menu .btn-theme { width: 100%; margin: 6px 0 0; }
+    .nav-menu .btn-theme span { display: inline; }
+}
+
+@media (max-width: 640px) {
+    .navbar { gap: 8px; padding: 0 10px; }
+    .brand { gap: 8px; margin-right: auto; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+    .main-title { font-size: 0.82rem; }
+    /* El nombre pasa al menú para que el logo y el título quepan siempre. */
+    .nav-user { display: none; }
+    .nav-menu { width: 100%; }
+    .nav-menu-usuario {
+        display: block; padding: 2px 12px 10px; border-bottom: 1px solid var(--glass-border);
+        color: var(--text-primary); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .nav-menu-usuario:empty { display: none; }
+    .nav-menu-id { display: block; padding: 8px 12px 4px; }
+    .nav-menu-id .id-jugador { min-height: 36px; padding: 4px 12px; font-size: 0.76rem; }
+}
+
+@media (max-width: 360px) {
+    .navbar { gap: 6px; padding: 0 8px; }
+    .brand { gap: 6px; }
+    .brand-mark { width: 30px; height: 30px; }
+    .main-title { font-size: 0.72rem; letter-spacing: 0; }
+    .mobile-menu-btn { width: 40px; height: 40px; }
+}
+
+/* Pantallas de aplicación con poca altura */
+@media (max-height: 700px) and (orientation: portrait) {
+    body.app .navbar { height: 48px; margin-top: 6px; }
+}
+@media (max-height: 520px) {
+    body.app .navbar { height: 44px; margin-top: 4px; }
+    body.app .brand-mark { width: 30px; height: 30px; }
+    body.app .mobile-menu-btn { width: 36px; height: 36px; }
+    body.app .footer-fijo { margin-bottom: calc(3px + env(safe-area-inset-bottom)); padding-block: 1px; font-size: 0.62rem; }
+}
+/* En teléfonos pequeños el pie cabe en una línea para no restar altura al juego. */
+@media (max-height: 700px), (max-width: 380px) {
+    body.app .footer-fijo { padding: 2px 6px; font-size: 0.62rem; }
+}

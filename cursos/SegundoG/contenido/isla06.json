@@ -1,0 +1,184 @@
+{
+  "isla": 6,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Tabla de puntos",
+      "consigna": "Guarda el puntaje de Ana y vuelve a leerlo.",
+      "codigo": [
+        "const pts = new Map();",
+        "pts.___(\"Ana\", 90);",
+        "console.log(pts.___(\"Ana\"));"
+      ],
+      "fichas": [
+        "set",
+        "get",
+        "add",
+        "push",
+        "has"
+      ],
+      "respuestas": [
+        "set",
+        "get"
+      ],
+      "exito": "set guarda un par y get lo recupera por su clave.",
+      "fallo": [
+        "Un Map no usa los métodos de los arreglos.",
+        "Uno de los métodos solo responde si la clave existe, no su valor."
+      ],
+      "pistas": [
+        "Uno guarda y otro obtiene: piensa en sus nombres en inglés.",
+        "Quieres ver el puntaje, no un verdadero o falso."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un Map?",
+          "respuesta": "Una colección de pares clave y valor. Cada clave aparece una sola vez."
+        },
+        {
+          "pregunta": "¿Para qué sirve has?",
+          "respuesta": "Responde verdadero o falso según exista la clave."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Clave repetida",
+      "consigna": "¿Qué imprime al guardar dos veces la misma clave?",
+      "codigo": [
+        "const m = new Map();",
+        "m.set(\"a\", 1);",
+        "m.set(\"b\", 2);",
+        "m.set(\"a\", 5);",
+        "console.log(m.size, m.get(\"a\"));"
+      ],
+      "opciones": [
+        "3 5",
+        "2 1",
+        "2 5"
+      ],
+      "correcta": 2,
+      "exito": "Repetir una clave actualiza su valor sin crear otra entrada.",
+      "fallo": [
+        "Piensa si un diccionario puede tener dos veces la misma palabra.",
+        "El último set es el que manda."
+      ],
+      "pistas": [
+        "Anota los pares y sobrescribe cuando la clave ya esté.",
+        "size cuenta claves distintas."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué indica size?",
+          "respuesta": "La cantidad de claves guardadas en el Map."
+        },
+        {
+          "pregunta": "¿Qué pasa con el valor anterior?",
+          "respuesta": "Se reemplaza por el nuevo."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Conteo de votos",
+      "consigna": "Crea la urna, registra un voto rojo, súmale dos y muestra el total.",
+      "lineas": [
+        "const votos = {};",
+        "votos.rojo = 1;",
+        "votos.rojo = votos.rojo + 2;",
+        "console.log(votos.rojo);"
+      ],
+      "exito": "La clave nació, se actualizó y se consultó.",
+      "fallo": [
+        "Para sumar a una clave, primero debe tener un valor.",
+        "La urna es lo primero que debe existir."
+      ],
+      "pistas": [
+        "Una línea crea, otra inicia, otra suma y otra muestra.",
+        "La suma usa el valor anterior de la misma clave."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Un objeto sirve como diccionario?",
+          "respuesta": "Sí: sus propiedades funcionan como claves que apuntan a valores."
+        },
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Sumar sobre una clave sin valor produciría un resultado inválido."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Clave literal",
+      "consigna": "Debe cobrar 2 piezas del producto indicado en la variable clave.",
+      "codigo": [
+        "const precios = { pan: 12 };",
+        "const clave = \"pan\";",
+        "const piezas = 2;",
+        "console.log(precios.clave * piezas);"
+      ],
+      "linea": 4,
+      "exito": "Con corchetes se usa el contenido de la variable como clave.",
+      "fallo": [
+        "Esa línea declara correctamente sus datos.",
+        "Busca dónde se pide una propiedad que no existe en el objeto."
+      ],
+      "pistas": [
+        "¿Qué nombre de propiedad se está buscando realmente?",
+        "El punto busca una propiedad con ese nombre exacto, no el valor de la variable."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Punto o corchetes?",
+          "respuesta": "El punto usa el nombre escrito. Los corchetes evalúan lo que hay dentro y usan ese resultado como clave."
+        },
+        {
+          "pregunta": "¿Qué devuelve una clave inexistente?",
+          "respuesta": "Devuelve undefined, y operar con eso produce un resultado que no es un número."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "¿Existe la clave?",
+      "consigna": "¿Qué responden estas consultas?",
+      "codigo": [
+        "const stock = { foco: 0 };",
+        "console.log(\"foco\" in stock);",
+        "console.log(stock.cable === undefined);",
+        "console.log(Boolean(stock.foco));"
+      ],
+      "opciones": [
+        "false\ntrue\nfalse",
+        "true\ntrue\nfalse",
+        "true\nfalse\ntrue"
+      ],
+      "correcta": 1,
+      "exito": "Una clave puede existir aunque su valor sea cero.",
+      "fallo": [
+        "No confundas existir con valer verdadero.",
+        "Revisa cada línea por separado."
+      ],
+      "pistas": [
+        "El operador in pregunta por la clave, no por el valor.",
+        "Recuerda cómo se convierte el número cero a booleano."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace el operador in?",
+          "respuesta": "Responde si el objeto tiene una propiedad con ese nombre."
+        },
+        {
+          "pregunta": "¿Qué valores cuentan como falsos?",
+          "respuesta": "Entre otros, el cero, el texto vacío, null y undefined."
+        }
+      ]
+    }
+  ]
+}

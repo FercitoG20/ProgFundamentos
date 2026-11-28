@@ -1,0 +1,192 @@
+{
+  "isla": 10,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Capa de datos",
+      "consigna": "El repositorio guarda elementos y entrega una copia de la lista.",
+      "codigo": [
+        "class Repo {",
+        "  #items = [];",
+        "  guardar(x) { this.#items.___(x); }",
+        "  todos() { return [...this.___]; }",
+        "}"
+      ],
+      "fichas": [
+        "push",
+        "#items",
+        "pop",
+        "items",
+        "shift"
+      ],
+      "respuestas": [
+        "push",
+        "#items"
+      ],
+      "exito": "Tu capa de datos guarda y entrega sin exponer su interior.",
+      "fallo": [
+        "Guardar significa agregar a la lista.",
+        "La lista interna es privada: su nombre está completo en la declaración."
+      ],
+      "pistas": [
+        "Elige el método que añade al final.",
+        "Copia el nombre del campo tal como se declaró."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un repositorio?",
+          "respuesta": "Una clase encargada de guardar y recuperar los datos del programa."
+        },
+        {
+          "pregunta": "¿Para qué separar capas?",
+          "respuesta": "Para cambiar una parte sin romper las demás."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "ordenar",
+      "titulo": "Flujo por capas",
+      "consigna": "Recibe la entrada, valídala, arma la lista, genera la vista y muéstrala.",
+      "lineas": [
+        "const entrada = \"  Ada \";",
+        "const nombre = validar(entrada);",
+        "const lista = [nombre];",
+        "const texto = vista(lista);",
+        "console.log(texto);"
+      ],
+      "exito": "Los datos viajaron por cada capa en orden.",
+      "fallo": [
+        "La vista necesita la lista ya armada.",
+        "No se puede guardar un dato sin validar primero."
+      ],
+      "pistas": [
+        "Entrada, validación, datos, vista y salida.",
+        "Sigue qué nombre produce cada línea."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace la capa de validación?",
+          "respuesta": "Revisa y limpia los datos antes de que lleguen a la lógica."
+        },
+        {
+          "pregunta": "¿Qué hace la vista?",
+          "respuesta": "Convierte los datos en lo que la persona verá."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "salida",
+      "titulo": "Inyectar dependencias",
+      "consigna": "¿Qué cuenta el servicio con datos de prueba?",
+      "codigo": [
+        "class Servicio {",
+        "  constructor(repo) { this.repo = repo; }",
+        "  contar() { return this.repo.todos().length; }",
+        "}",
+        "const falso = { todos: () => [1, 2, 3] };",
+        "console.log(new Servicio(falso).contar());"
+      ],
+      "opciones": [
+        "0",
+        "3",
+        "undefined"
+      ],
+      "correcta": 1,
+      "exito": "El servicio funciona con cualquier repositorio que cumpla el contrato.",
+      "fallo": [
+        "Sigue de dónde vienen los datos.",
+        "El servicio no crea su repositorio: lo recibe."
+      ],
+      "pistas": [
+        "¿Qué devuelve el objeto de prueba?",
+        "Cuenta los elementos de esa lista."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es inyectar dependencias?",
+          "respuesta": "Entregar a un objeto las piezas que necesita en lugar de que las fabrique."
+        },
+        {
+          "pregunta": "¿Para qué sirve un repositorio falso?",
+          "respuesta": "Para probar la lógica sin depender de datos reales."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Fuga de datos",
+      "consigna": "Nadie de fuera debe poder alterar la lista interna. Toca la línea insegura.",
+      "codigo": [
+        "class Lista {",
+        "  #datos = [\"a\"];",
+        "  todos() { return this.#datos; }",
+        "}",
+        "const l = new Lista();"
+      ],
+      "linea": 3,
+      "exito": "Entregar una copia protege el estado interno.",
+      "fallo": [
+        "El campo está bien declarado como privado.",
+        "Piensa qué recibe quien llama al método."
+      ],
+      "pistas": [
+        "Si entregas la lista original, ¿quién puede modificarla?",
+        "Habría que entregar un duplicado."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué lo privado no basta?",
+          "respuesta": "Si devuelves el mismo arreglo, quien lo recibe puede cambiar su contenido."
+        },
+        {
+          "pregunta": "¿Cómo copio un arreglo?",
+          "respuesta": "Repartiendo sus elementos dentro de un arreglo nuevo."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Proyecto integrado",
+      "consigna": "¿Quiénes aparecen como aprobados?",
+      "codigo": [
+        "class Alumno {",
+        "  constructor(n, nota) { this.n = n; this.nota = nota; }",
+        "  get pasa() { return this.nota >= 6; }",
+        "}",
+        "const g = [new Alumno(\"Ana\", 9),",
+        "  new Alumno(\"Beto\", 5), new Alumno(\"Caro\", 6)];",
+        "console.log(g.filter(a => a.pasa).map(a => a.n).join(\" \"));"
+      ],
+      "opciones": [
+        "Ana",
+        "Ana Caro",
+        "Ana Beto Caro"
+      ],
+      "correcta": 1,
+      "exito": "Clases, getters y métodos de arreglo en un mismo proyecto.",
+      "fallo": [
+        "Comprueba la condición con cada nota.",
+        "Una nota justo en el límite también se evalúa."
+      ],
+      "pistas": [
+        "Decide alumno por alumno si pasa.",
+        "Después del filtro solo quedan los nombres que cumplen."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace el getter pasa?",
+          "respuesta": "Calcula en el momento si la nota alcanza el mínimo."
+        },
+        {
+          "pregunta": "¿Qué hacen filter y map juntos?",
+          "respuesta": "Primero seleccionan alumnos y después extraen sus nombres."
+        }
+      ]
+    }
+  ]
+}

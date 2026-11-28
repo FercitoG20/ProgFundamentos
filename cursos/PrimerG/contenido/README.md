@@ -1,11 +1,16 @@
 # Contenido de los Núcleos de Lógica
 
+El mismo formato sirve para los tres grados: `cursos/PrimerG/contenido/`, `cursos/SegundoG/contenido/`
+y `cursos/TercerG/contenido/`. El motor y el mapa viven en `cursos/PrimerG/` y los comparten.
+Al añadir archivos nuevos, súbele la versión al caché en `sw.js`.
+
 ## Agregar una isla
 
 1. Crea `islaNN.json` (por ejemplo `isla03.json`) con `{ "isla": 3, "retos": [ ... ] }`.
 2. Listo. El mapa, el motor y el backend lo detectan solos.
 
-Los títulos, el orden y los colores de las islas están en `islas.json`.
+Los títulos, el orden, los colores y las descripciones de las islas están en `islas.json`.
+Si un título es largo, añade `rotulo` (nombre corto para las etiquetas del mapa 3D).
 
 ## Campos comunes de un reto
 
@@ -17,6 +22,18 @@ Los títulos, el orden y los colores de las islas están en `islas.json`.
 | `consigna` | Qué debe lograr el estudiante |
 | `exito`    | Una línea que se muestra al acertar |
 | `fallo`    | Arreglo de 2 líneas que explican el porqué sin regalar la respuesta |
+
+## Tutor contextual (opcionales)
+
+El botón «Tengo dudas / Explicar concepto» usa estos campos. Se pueden leer en voz alta,
+así que conviene escribirlos como se dicen. Ninguno debe revelar la respuesta.
+
+| Campo              | Descripción |
+|--------------------|-------------|
+| `explicacion_duda` | Arreglo de `{ "pregunta": "...", "respuesta": "..." }`; cada pregunta es un botón rápido |
+| `pistas`           | Arreglo de textos, de la más general a la más concreta; «Dame una pista» los muestra uno por uno |
+
+Si faltan, se muestra una explicación general según el `tipo` y las líneas de `fallo` como pistas.
 
 ## Campos por tipo
 

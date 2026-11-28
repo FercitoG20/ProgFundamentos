@@ -1,0 +1,194 @@
+{
+  "isla": 6,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "salida",
+      "titulo": "Distinta voz",
+      "consigna": "¿Qué responde cada ave?",
+      "codigo": [
+        "class Ave { sonido() { return \"pío\"; } }",
+        "class Pato extends Ave {",
+        "  sonido() { return \"cuac\"; }",
+        "}",
+        "class Loro extends Ave {}",
+        "for (const a of [new Pato(), new Loro()]) {",
+        "  console.log(a.sonido());",
+        "}"
+      ],
+      "opciones": [
+        "pío\npío",
+        "cuac\npío",
+        "cuac\ncuac"
+      ],
+      "correcta": 1,
+      "exito": "Cada objeto respondió con su propia versión del método.",
+      "fallo": [
+        "Revisa qué clases redefinen el método.",
+        "La que no redefine usa lo heredado."
+      ],
+      "pistas": [
+        "Mira clase por clase si tiene su propio sonido.",
+        "El orden del arreglo determina el orden de salida."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es el polimorfismo?",
+          "respuesta": "Que objetos distintos respondan al mismo mensaje cada uno a su manera."
+        },
+        {
+          "pregunta": "¿Qué es sobrescribir?",
+          "respuesta": "Definir en la clase hija un método con el mismo nombre que uno heredado."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "completar",
+      "titulo": "Área según figura",
+      "consigna": "Sobrescribe el cálculo y crea el objeto especializado: debe salir 25.",
+      "codigo": [
+        "class Figura { area() { return 0; } }",
+        "class Cuadro extends Figura {",
+        "  ___() { return 5 * 5; }",
+        "}",
+        "const f = new ___();",
+        "console.log(f.area());"
+      ],
+      "fichas": [
+        "area",
+        "Cuadro",
+        "Figura",
+        "calcular",
+        "super"
+      ],
+      "respuestas": [
+        "area",
+        "Cuadro"
+      ],
+      "exito": "La hija reemplazó el cálculo genérico.",
+      "fallo": [
+        "Para sobrescribir, el nombre debe coincidir.",
+        "La figura genérica solo sabe devolver cero."
+      ],
+      "pistas": [
+        "¿Qué método se llama en la última línea?",
+        "¿Cuál de las clases conoce el cálculo correcto?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cuándo se sobrescribe un método?",
+          "respuesta": "Cuando el nombre es idéntico al de la clase base."
+        },
+        {
+          "pregunta": "¿Qué versión se ejecuta?",
+          "respuesta": "La de la clase con la que se creó el objeto."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Sobrescritura fallida",
+      "consigna": "Jefe debe cobrar 300, pero cobra lo mismo que un empleado.",
+      "codigo": [
+        "class Jefe extends Empleado {",
+        "  Pago() { return 300; }",
+        "}",
+        "const j = new Jefe();",
+        "console.log(j.pago());"
+      ],
+      "linea": 2,
+      "exito": "Una mayúscula distinta crea un método diferente.",
+      "fallo": [
+        "La creación y la llamada están bien.",
+        "Compara letra por letra el nombre definido y el llamado."
+      ],
+      "pistas": [
+        "¿Qué método se está invocando?",
+        "JavaScript distingue entre mayúsculas y minúsculas."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué cobra 100?",
+          "respuesta": "Porque no se reemplazó el método heredado, así que se ejecuta el de la base."
+        },
+        {
+          "pregunta": "¿Cómo se sobrescribe correctamente?",
+          "respuesta": "Escribiendo exactamente el mismo nombre."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Flota mixta",
+      "consigna": "V y Barco ya existen. Crea la flota, agrega un barco, pide cómo se mueven y muéstralo.",
+      "lineas": [
+        "const flota = [new V()];",
+        "flota.push(new Barco());",
+        "const rutas = flota.map(v => v.mover());",
+        "console.log(rutas.join(\" / \"));"
+      ],
+      "exito": "Un solo bucle trató por igual a vehículos distintos.",
+      "fallo": [
+        "La flota debe estar completa antes de recorrerla.",
+        "Las rutas se muestran cuando ya existen."
+      ],
+      "pistas": [
+        "Primero arma la colección.",
+        "¿Qué pasa si recorres antes de agregar el barco?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué ventaja tiene esto?",
+          "respuesta": "El código que usa la flota no necesita saber qué tipo es cada elemento."
+        },
+        {
+          "pregunta": "¿Qué hace map aquí?",
+          "respuesta": "Pide a cada vehículo su forma de moverse y reúne las respuestas."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Plantilla heredada",
+      "consigna": "¿Qué frase arma cada clase?",
+      "codigo": [
+        "class P {",
+        "  info() { return \"P\"; }",
+        "  ver() { return \"Soy \" + this.info(); }",
+        "}",
+        "class H extends P { info() { return \"H\"; } }",
+        "console.log(new P().ver());",
+        "console.log(new H().ver());"
+      ],
+      "opciones": [
+        "Soy P\nSoy P",
+        "Soy P\nSoy H",
+        "Soy H\nSoy H"
+      ],
+      "correcta": 1,
+      "exito": "this llevó la llamada hasta la versión de la hija.",
+      "fallo": [
+        "El método ver se hereda, pero llama a otro método.",
+        "Decide qué info ejecuta cada objeto."
+      ],
+      "pistas": [
+        "¿Quién es this en cada llamada?",
+        "La hija solo cambió una pieza de la clase base."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace this punto info?",
+          "respuesta": "Busca el método primero en la clase del objeto actual."
+        },
+        {
+          "pregunta": "¿Para qué sirve este diseño?",
+          "respuesta": "La base fija la estructura y las hijas cambian los detalles."
+        }
+      ]
+    }
+  ]
+}

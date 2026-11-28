@@ -1,30 +1,35 @@
-<?php $pagina_actual = 'contacto'; ?>
+<?php
+// La sesión se abre antes de enviar HTML (encabezado.php la reutiliza).
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$pagina_actual = 'contacto';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto | ProgFundamentos</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <?php include '../../cabeza.php'; ?>
     <link rel="stylesheet" href="../../home.css">
     <link rel="stylesheet" href="contacto.css">
 </head>
 <body>
     <div class="progress-container"><div class="progress-bar" id="scroll-bar"></div></div>
-    <div class="ambient-glow"></div>
     
     <?php include '../../encabezado.php'; ?>
 
-    <main style="padding-top: 40px;">
-        <section class="section-container" style="text-align: center; padding-bottom: 20px;">
-            <h1 class="anim-on-scroll" style="font-size: 3rem;">📞 Ponte en <span class="outline">Contacto</span></h1>
-            <p class="anim-on-scroll" style="color: var(--text-muted); font-size: 1.2rem;">¿Dudas o sugerencias? Estamos aquí para impulsarte.</p>
+    <main>
+        <section class="section-container page-hero">
+            <h1 class="anim-on-scroll">Ponte en <span class="outline">Contacto</span></h1>
+            <p class="anim-on-scroll">¿Dudas o sugerencias? Estamos aquí para impulsarte.</p>
         </section>
 
         <section class="section-container">
             <div class="contact-grid">
                 <aside class="glass-panel contact-info anim-on-scroll">
-                    <h3>📬 Información</h3>
+                    <h3><i class="ri-contacts-line" aria-hidden="true"></i> Información</h3>
                     <div class="contact-details">
                         <div class="contact-item">
                             <i class="ri-map-pin-line"></i>
@@ -49,15 +54,15 @@
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="#" class="social-btn"><i class="ri-facebook-fill"></i></a>
-                        <a href="#" class="social-btn"><i class="ri-twitter-x-fill"></i></a>
-                        <a href="#" class="social-btn"><i class="ri-instagram-line"></i></a>
-                        <a href="#" class="social-btn"><i class="ri-github-line"></i></a>
+                        <a href="#" class="social-btn" aria-label="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a>
+                        <a href="#" class="social-btn" aria-label="X"><i class="ri-twitter-x-fill" aria-hidden="true"></i></a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><i class="ri-instagram-line" aria-hidden="true"></i></a>
+                        <a href="#" class="social-btn" aria-label="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
                     </div>
                 </aside>
 
                 <article class="glass-panel contact-form-container anim-on-scroll">
-                    <h3>✉️ Envíanos un Mensaje</h3>
+                    <h3><i class="ri-mail-send-line" aria-hidden="true"></i> Envíanos un Mensaje</h3>
                     <form id="contactForm">
                         <div class="form-group">
                             <label>Nombre completo</label>
@@ -71,7 +76,7 @@
                             <label>Mensaje</label>
                             <textarea id="message" placeholder="¿Cómo podemos ayudarte?" required></textarea>
                         </div>
-                        <button type="submit" class="btn-theme" style="width: 100%;">Enviar Mensaje ✨</button>
+                        <button type="submit" class="btn-action primary">Enviar mensaje <i class="ri-mail-send-line" aria-hidden="true"></i></button>
                     </form>
                 </article>
             </div>
@@ -81,7 +86,7 @@
             </div>
 
             <div class="faq-section">
-                <h2 style="text-align: center; margin: 60px 0 30px;">❓ Preguntas Frecuentes</h2>
+                <h2 class="section-title">Preguntas Frecuentes</h2>
                 <div class="faq-grid">
                     <div class="glass-panel faq-item anim-on-scroll">
                         <h4>¿Los cursos son gratuitos?</h4>

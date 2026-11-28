@@ -1,0 +1,187 @@
+{
+  "isla": 5,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Ventanilla",
+      "consigna": "Eva llega al final de la fila. Atiende a quien llegó primero y muestra quiénes esperan.",
+      "codigo": [
+        "const cola = [\"Ana\", \"Leo\"];",
+        "cola.___(\"Eva\");",
+        "console.log(cola.___());",
+        "console.log(cola.join(\", \"));"
+      ],
+      "fichas": [
+        "push",
+        "shift",
+        "pop",
+        "unshift",
+        "join"
+      ],
+      "respuestas": [
+        "push",
+        "shift"
+      ],
+      "exito": "Se entra por el final y se sale por el principio.",
+      "fallo": [
+        "Hay un método para formarse y otro para pasar a ventanilla.",
+        "Nadie debe colarse al frente de la fila."
+      ],
+      "pistas": [
+        "¿Por qué extremo entra una persona nueva?",
+        "Quien lleva más tiempo esperando está al inicio del arreglo."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué significa FIFO?",
+          "respuesta": "Son las siglas en inglés de primero en entrar, primero en salir."
+        },
+        {
+          "pregunta": "¿En qué se distingue de una pila?",
+          "respuesta": "La pila entra y sale por el mismo lado; la cola usa lados opuestos."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Rotación de turnos",
+      "consigna": "¿Cómo queda la fila?",
+      "codigo": [
+        "const c = [1, 2, 3];",
+        "c.push(c.shift());",
+        "console.log(c.join(\"-\"));"
+      ],
+      "opciones": [
+        "3-1-2",
+        "1-2-3",
+        "2-3-1"
+      ],
+      "correcta": 2,
+      "exito": "El primero salió y volvió a formarse al final.",
+      "fallo": [
+        "Resuelve primero lo que está dentro de los paréntesis.",
+        "Sigue a un solo elemento: de dónde sale y a dónde entra."
+      ],
+      "pistas": [
+        "Empieza por la operación interior.",
+        "El número que sale por delante regresa por detrás."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace esta instrucción?",
+          "respuesta": "shift retira el primer elemento y push lo agrega al final: es una rotación de turnos."
+        },
+        {
+          "pregunta": "¿Qué hace join?",
+          "respuesta": "Une los elementos en un texto usando el separador indicado."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Cola de impresión",
+      "consigna": "Encola una copia del primer archivo, atiende al primero y muestra quién sigue.",
+      "lineas": [
+        "const cola = [\"a.pdf\"];",
+        "cola.push(cola[0] + \".bak\");",
+        "const primero = cola.shift();",
+        "console.log(primero);",
+        "console.log(cola[0]);"
+      ],
+      "exito": "La copia se formó antes de atender y quedó al frente.",
+      "fallo": [
+        "La copia se crea a partir de un archivo que todavía debe estar en la fila.",
+        "Se reporta primero al atendido y después al siguiente."
+      ],
+      "pistas": [
+        "¿Qué pasa si atiendes antes de crear la copia?",
+        "Revisa la consigna: encolar, atender y mostrar, en ese orden."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "La segunda línea lee el primer archivo, así que debe ejecutarse antes de retirarlo."
+        },
+        {
+          "pregunta": "¿Dónde hay colas reales?",
+          "respuesta": "En las impresoras, los servidores que reciben peticiones y la entrega de mensajes."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Alguien se cuela",
+      "consigna": "La fila debe atender en orden de llegada: primero P1.",
+      "codigo": [
+        "const fila = [];",
+        "fila.push(\"P1\");",
+        "fila.unshift(\"P2\");",
+        "console.log(fila.shift());"
+      ],
+      "linea": 3,
+      "exito": "unshift coloca al frente; en una cola se llega por el final.",
+      "fallo": [
+        "Esa línea no altera el orden de llegada.",
+        "Busca quién entra por el extremo equivocado."
+      ],
+      "pistas": [
+        "Dibuja la fila después de cada línea.",
+        "Una persona nueva terminó delante de quien llegó antes."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace unshift?",
+          "respuesta": "Agrega un elemento al principio del arreglo."
+        },
+        {
+          "pregunta": "¿Cómo debe entrar alguien a una cola?",
+          "respuesta": "Siempre por el final, para respetar el orden de llegada."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Vaciar la fila",
+      "consigna": "¿Cuántos se atendieron y quién queda?",
+      "codigo": [
+        "const cola = [\"x\", \"y\", \"z\"];",
+        "let n = 0;",
+        "while (cola.length > 1) {",
+        "  cola.shift();",
+        "  n++;",
+        "}",
+        "console.log(n, cola[0]);"
+      ],
+      "opciones": [
+        "3 z",
+        "2 z",
+        "2 x"
+      ],
+      "correcta": 1,
+      "exito": "Se atendió en orden hasta dejar solo al último.",
+      "fallo": [
+        "Revisa la condición: ¿con cuántos elementos se detiene?",
+        "shift retira por delante."
+      ],
+      "pistas": [
+        "Anota la fila y el contador en cada vuelta.",
+        "El bucle para antes de que la fila quede vacía."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cuándo se detiene el bucle?",
+          "respuesta": "En cuanto la condición deja de cumplirse, es decir, cuando ya no hay más de un elemento."
+        },
+        {
+          "pregunta": "¿Quién sale con shift?",
+          "respuesta": "El que está en la primera posición."
+        }
+      ]
+    }
+  ]
+}

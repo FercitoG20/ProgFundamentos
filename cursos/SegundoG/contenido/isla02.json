@@ -1,0 +1,185 @@
+{
+  "isla": 2,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Fábrica de dobles",
+      "consigna": "Duplica cada número y muéstralos separados por coma y espacio.",
+      "codigo": [
+        "const n = [1, 2, 3];",
+        "const d = n.___(x => x * 2);",
+        "console.log(d.___(\", \"));"
+      ],
+      "fichas": [
+        "map",
+        "filter",
+        "join",
+        "push",
+        "pop"
+      ],
+      "respuestas": [
+        "map",
+        "join"
+      ],
+      "exito": "map transformó cada elemento y join armó el texto.",
+      "fallo": [
+        "Un método transforma y otro solo selecciona.",
+        "Para imprimir la lista como texto necesitas unir sus elementos."
+      ],
+      "pistas": [
+        "Quieres la misma cantidad de elementos, pero cambiados.",
+        "El segundo método recibe el separador que irá entre los datos."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace map?",
+          "respuesta": "Crea un arreglo nuevo aplicando una función a cada elemento. El original no se modifica."
+        },
+        {
+          "pregunta": "¿Qué es la flecha?",
+          "respuesta": "Es una función corta: a la izquierda lo que recibe y a la derecha lo que devuelve."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "El colador",
+      "consigna": "¿Qué imprime el filtro?",
+      "codigo": [
+        "const e = [12, 18, 25, 15];",
+        "const may = e.filter(x => x >= 18);",
+        "console.log(may.length);",
+        "console.log(may[0]);"
+      ],
+      "opciones": [
+        "2\n18",
+        "3\n12",
+        "2\n25"
+      ],
+      "correcta": 0,
+      "exito": "filter conserva, en orden, solo lo que cumple la condición.",
+      "fallo": [
+        "Comprueba la condición con cada número, incluido el que está justo en el límite.",
+        "El resultado respeta el orden original."
+      ],
+      "pistas": [
+        "Marca con una palomita los números que pasan la prueba.",
+        "Mayor o igual incluye al propio número comparado."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué hace filter?",
+          "respuesta": "Devuelve un arreglo nuevo con los elementos para los que la función responde verdadero."
+        },
+        {
+          "pregunta": "¿Cambia el arreglo original?",
+          "respuesta": "No. El original conserva todos sus elementos."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Línea de montaje",
+      "consigna": "Crea los pedidos, filtra los mayores que 4, duplícalos y muéstralos.",
+      "lineas": [
+        "const pedidos = [3, 8, 5];",
+        "const grandes = pedidos.filter(p => p > 4);",
+        "const dobles = grandes.map(p => p * 2);",
+        "console.log(dobles.join(\" \"));"
+      ],
+      "exito": "Cada etapa entrega un arreglo que alimenta a la siguiente.",
+      "fallo": [
+        "No puedes transformar una lista que aún no se ha creado.",
+        "Observa qué nombre usa cada línea."
+      ],
+      "pistas": [
+        "Sigue la cadena de nombres: uno produce al siguiente.",
+        "Empieza por la línea que escribe los datos originales."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Es una tubería de datos: crear, seleccionar, transformar y mostrar."
+        },
+        {
+          "pregunta": "¿Se pueden encadenar los métodos?",
+          "respuesta": "Sí, porque filter y map devuelven arreglos nuevos que admiten otro método."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Mapa sin respuesta",
+      "consigna": "Cada precio debe subir 5, pero se imprime undefined. Toca la línea corrupta.",
+      "codigo": [
+        "const precios = [10, 20];",
+        "const nuevos = precios.map(p => {",
+        "  p + 5;",
+        "});",
+        "console.log(nuevos[0]);"
+      ],
+      "linea": 3,
+      "exito": "Con llaves, la función necesita return para entregar el valor.",
+      "fallo": [
+        "Busca dónde se calcula algo que nadie recibe.",
+        "map guarda lo que la función devuelve."
+      ],
+      "pistas": [
+        "¿Qué entrega la función en cada vuelta?",
+        "El cálculo está bien hecho, pero se pierde. ¿Qué palabra lo entregaría?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Por qué sale undefined?",
+          "respuesta": "Una función con llaves que no usa return devuelve undefined."
+        },
+        {
+          "pregunta": "¿Cuándo no hace falta return?",
+          "respuesta": "Cuando la función flecha se escribe sin llaves, el resultado de la expresión se devuelve solo."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Entrar y salir",
+      "consigna": "¿Qué imprime con push y pop?",
+      "codigo": [
+        "const r = [1, 2];",
+        "const largo = r.push(3);",
+        "const x = r.pop();",
+        "console.log(largo, x);",
+        "console.log(r.join(\"\"));"
+      ],
+      "opciones": [
+        "2 3\n123",
+        "3 3\n12",
+        "3 2\n13"
+      ],
+      "correcta": 1,
+      "exito": "push informa la nueva longitud y pop entrega lo que retiró.",
+      "fallo": [
+        "push y pop devuelven cosas distintas.",
+        "Anota el arreglo después de cada línea."
+      ],
+      "pistas": [
+        "Uno de los dos métodos devuelve un número que describe el tamaño.",
+        "pop siempre retira del mismo extremo en que push agrega."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué devuelve push?",
+          "respuesta": "Devuelve la nueva cantidad de elementos del arreglo."
+        },
+        {
+          "pregunta": "¿Qué devuelve pop?",
+          "respuesta": "Devuelve el elemento que acaba de quitar del final."
+        }
+      ]
+    }
+  ]
+}

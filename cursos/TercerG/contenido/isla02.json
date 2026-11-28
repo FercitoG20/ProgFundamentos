@@ -1,0 +1,192 @@
+{
+  "isla": 2,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Ficha de alumno",
+      "consigna": "Guarda el nombre dentro del objeto al crearlo.",
+      "codigo": [
+        "class Alumno {",
+        "  ___(nombre) {",
+        "    ___.nombre = nombre;",
+        "  }",
+        "}",
+        "console.log(new Alumno(\"Eli\").nombre);"
+      ],
+      "fichas": [
+        "constructor",
+        "this",
+        "new",
+        "init",
+        "self"
+      ],
+      "respuestas": [
+        "constructor",
+        "this"
+      ],
+      "exito": "El constructor recibe los datos y this los guarda en el objeto.",
+      "fallo": [
+        "El método que se ejecuta al crear tiene un nombre reservado.",
+        "Necesitas referirte al objeto que se está creando."
+      ],
+      "pistas": [
+        "En JavaScript ese método se llama como su función: construir.",
+        "La referencia al propio objeto significa este."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un constructor?",
+          "respuesta": "Un método especial que se ejecuta automáticamente al crear cada instancia."
+        },
+        {
+          "pregunta": "¿Qué representa this?",
+          "respuesta": "El objeto concreto sobre el que se está trabajando."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Valores por defecto",
+      "consigna": "¿Qué totales calcula?",
+      "codigo": [
+        "class P {",
+        "  constructor(x, y = 5) {",
+        "    this.total = x + y;",
+        "  }",
+        "}",
+        "console.log(new P(1).total, new P(1, 2).total);"
+      ],
+      "opciones": [
+        "6 3",
+        "1 3",
+        "6 7"
+      ],
+      "correcta": 0,
+      "exito": "El valor por defecto solo se usa cuando no llega argumento.",
+      "fallo": [
+        "Revisa cuántos datos se envían en cada creación.",
+        "Un argumento enviado reemplaza al valor por defecto."
+      ],
+      "pistas": [
+        "Calcula cada objeto por separado.",
+        "¿Qué vale y cuando nadie lo envía?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué es un valor por defecto?",
+          "respuesta": "El que toma un parámetro cuando la llamada no le proporciona uno."
+        },
+        {
+          "pregunta": "¿Quién llama al constructor?",
+          "respuesta": "Se ejecuta solo cada vez que usas new."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "this olvidado",
+      "consigna": "La caja debe recordar su peso. Toca la línea que no lo guarda.",
+      "codigo": [
+        "class Caja {",
+        "  constructor(peso) {",
+        "    peso = peso;",
+        "  }",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "Sin this, el dato nunca llega al objeto.",
+      "fallo": [
+        "Esa línea tiene la estructura correcta.",
+        "Busca una asignación que no cambia nada fuera del parámetro."
+      ],
+      "pistas": [
+        "¿Dónde queda guardado el valor?",
+        "El parámetro se asigna a sí mismo. ¿A quién debería asignarse?"
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Para qué sirve this punto peso?",
+          "respuesta": "Crea una propiedad dentro del objeto, que sigue viva cuando termina el constructor."
+        },
+        {
+          "pregunta": "¿Qué pasa con los parámetros?",
+          "respuesta": "Desaparecen al terminar la función si no se guardan."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Cuenta nueva",
+      "consigna": "La clase Cuenta ya existe. Define el monto, abre la cuenta, deposita su mismo saldo y muéstralo.",
+      "lineas": [
+        "const inicial = 100;",
+        "const c = new Cuenta(inicial);",
+        "c.depositar(c.saldo);",
+        "console.log(c.saldo);"
+      ],
+      "exito": "El constructor dejó el saldo listo para operar.",
+      "fallo": [
+        "La cuenta necesita el monto para poder abrirse.",
+        "Se muestra el saldo después de la operación."
+      ],
+      "pistas": [
+        "¿Qué línea no depende de las demás?",
+        "Monto, cuenta, operación y reporte."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Qué recibe el constructor?",
+          "respuesta": "Los argumentos que escribes entre paréntesis después del nombre de la clase."
+        },
+        {
+          "pregunta": "¿Por qué va en ese orden?",
+          "respuesta": "Cada paso usa algo creado en el anterior."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "this según quien llama",
+      "consigna": "¿Qué grita cada equipo?",
+      "codigo": [
+        "const rojo = {",
+        "  nombre: \"Rojo\",",
+        "  gritar() { return this.nombre + \"!\"; }",
+        "};",
+        "const azul = { nombre: \"Azul\", gritar: rojo.gritar };",
+        "console.log(rojo.gritar());",
+        "console.log(azul.gritar());"
+      ],
+      "opciones": [
+        "Rojo!\nRojo!",
+        "Rojo!\nAzul!",
+        "Azul!\nAzul!"
+      ],
+      "correcta": 1,
+      "exito": "this apunta al objeto que hace la llamada.",
+      "fallo": [
+        "El método es el mismo, pero quien lo llama cambia.",
+        "Mira qué objeto está antes del punto en cada línea."
+      ],
+      "pistas": [
+        "¿Quién invoca el método en la última línea?",
+        "this no depende de dónde se escribió la función."
+      ],
+      "explicacion_duda": [
+        {
+          "pregunta": "¿Cómo se decide el valor de this?",
+          "respuesta": "Por la forma de llamar: es el objeto que aparece antes del punto."
+        },
+        {
+          "pregunta": "¿Se pueden compartir métodos?",
+          "respuesta": "Sí, dos objetos pueden usar la misma función con sus propios datos."
+        }
+      ]
+    }
+  ]
+}
