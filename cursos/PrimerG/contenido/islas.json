@@ -1,0 +1,12 @@
+[
+  { "id": 1,  "titulo": "Secuenciación", "corto": "SEC",   "color": "#00ffcc", "centro": "torre" },
+  { "id": 2,  "titulo": "Variables",     "corto": "VAR",   "color": "#38bdf8", "centro": "cristal" },
+  { "id": 3,  "titulo": "Condicionales", "corto": "IF",    "color": "#ff9800", "centro": "compuerta" },
+  { "id": 4,  "titulo": "Bucles",        "corto": "LOOP",  "color": "#f44336", "centro": "bucle" },
+  { "id": 5,  "titulo": "Funciones",     "corto": "FUN",   "color": "#c084fc", "centro": "red" },
+  { "id": 6,  "titulo": "Arrays",        "corto": "ARR",   "color": "#22d3ee", "centro": "contenedor" },
+  { "id": 7,  "titulo": "Objetos",       "corto": "OBJ",   "color": "#ffc107", "centro": "engranes" },
+  { "id": 8,  "titulo": "El DOM",        "corto": "DOM",   "color": "#94a3b8", "centro": "proyector" },
+  { "id": 9,  "titulo": "Asincronía",    "corto": "ASYNC", "color": "#4ade80", "centro": "nodo" },
+  { "id": 10, "titulo": "Clases (OOP)",  "corto": "OOP",   "color": "#a5b4fc", "centro": "fabrica" }
+]

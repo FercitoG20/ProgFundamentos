@@ -1,0 +1,107 @@
+{
+  "isla": 3,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Bifurcación de energía",
+      "consigna": "Si energia es mayor que 50 se avanza; en caso contrario se recarga.",
+      "codigo": [
+        "let energia = 80;",
+        "___ (energia > 50) {",
+        "  console.log(\"Avanzar\");",
+        "} ___ {",
+        "  console.log(\"Recargar\");",
+        "}"
+      ],
+      "fichas": ["else", "while", "if", "then", "let"],
+      "respuestas": ["if", "else"],
+      "exito": "if abre el camino cuando la condición es verdadera; else cubre el resto.",
+      "fallo": [
+        "Una condición se evalúa una sola vez y elige entre dos caminos.",
+        "Piensa en las palabras para «si ocurre» y «de lo contrario»."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Límite térmico",
+      "consigna": "¿Qué imprime el sensor de temperatura?",
+      "codigo": [
+        "let temp = 30;",
+        "if (temp > 30) {",
+        "  console.log(\"Calor\");",
+        "} else {",
+        "  console.log(\"Normal\");",
+        "}"
+      ],
+      "opciones": ["Calor", "Normal", "Calor\nNormal"],
+      "correcta": 1,
+      "exito": "30 no es mayor que 30: el operador > excluye el límite.",
+      "fallo": [
+        "Solo se ejecuta uno de los dos bloques, nunca ambos.",
+        "Compara con cuidado: ¿30 es estrictamente mayor que 30?"
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Acceso invertido",
+      "consigna": "Solo deben entrar personas con 18 años o más. Toca la línea errónea.",
+      "codigo": [
+        "let edad = 20;",
+        "let permitido = false;",
+        "if (edad < 18) {",
+        "  permitido = true;",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "La condición debía ser edad >= 18; estaba invertida.",
+      "fallo": [
+        "Esa línea hace su trabajo; el problema es cuándo se permite el acceso.",
+        "Revisa qué edades cumplen la comparación del sistema."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Clasificador de notas",
+      "consigna": "9 o más es Excelente, 6 o más Aprobado y el resto Repetir. nota y r ya existen.",
+      "lineas": [
+        "if (nota >= 9) { r = \"Excelente\"; }",
+        "else if (nota >= 6) { r = \"Aprobado\"; }",
+        "else { r = \"Repetir\"; }",
+        "console.log(r);"
+      ],
+      "exito": "if, else if y else forman una cadena: gana la primera condición verdadera.",
+      "fallo": [
+        "Una cadena empieza con if y termina con else.",
+        "El resultado solo se muestra después de haberlo decidido."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Compuerta doble",
+      "consigna": "¿Cuál es el estado final de la compuerta?",
+      "codigo": [
+        "let llave = true;",
+        "let energia = 0;",
+        "if (llave && energia > 0) {",
+        "  console.log(\"Abierta\");",
+        "} else if (llave || energia > 0) {",
+        "  console.log(\"Parcial\");",
+        "} else {",
+        "  console.log(\"Cerrada\");",
+        "}"
+      ],
+      "opciones": ["Abierta", "Parcial", "Cerrada"],
+      "correcta": 1,
+      "exito": "&& exige ambas condiciones; a || le basta con una.",
+      "fallo": [
+        "&& significa «y»: las dos partes deben ser verdaderas.",
+        "|| significa «o»: evalúa qué pasa cuando solo hay llave."
+      ]
+    }
+  ]
+}

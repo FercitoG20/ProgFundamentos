@@ -1,0 +1,96 @@
+{
+  "isla": 6,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Hangar de naves",
+      "consigna": "Muestra \"Nova\" y después cuántas naves hay.",
+      "codigo": [
+        "let naves = [\"Nova\", \"Orión\"];",
+        "console.log(naves[___]);",
+        "console.log(naves.___);"
+      ],
+      "fichas": ["size", "1", "length", "2", "0"],
+      "respuestas": ["0", "length"],
+      "exito": "Los índices empiezan en 0 y length cuenta los elementos.",
+      "fallo": [
+        "El primer elemento de un array no está en la posición 1.",
+        "La cantidad de elementos se consulta con la propiedad de longitud."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Lectura por índice",
+      "consigna": "¿Qué color imprime?",
+      "codigo": [
+        "let c = [\"rojo\", \"verde\", \"azul\"];",
+        "console.log(c[1]);"
+      ],
+      "opciones": ["rojo", "verde", "azul"],
+      "correcta": 1,
+      "exito": "El índice 1 corresponde al segundo elemento.",
+      "fallo": [
+        "Las posiciones se cuentan desde cero.",
+        "c[0] es el primero; avanza una posición más."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Fuera de rango",
+      "consigna": "Debe imprimir los 3 sensores, pero aparece undefined al final.",
+      "codigo": [
+        "let s = [\"luz\", \"gas\", \"voz\"];",
+        "let n = s.length;",
+        "for (let i = 0; i <= n; i++) {",
+        "  console.log(s[i]);",
+        "}"
+      ],
+      "linea": 3,
+      "exito": "El último índice es length - 1, así que la condición es i < n.",
+      "fallo": [
+        "Tres elementos ocupan los índices 0, 1 y 2.",
+        "Busca dónde se permite que el contador avance de más."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Cola invertida",
+      "consigna": "Agrega C, invierte la lista y muestra el primero: debe salir C.",
+      "lineas": [
+        "let r = [\"A\", \"B\"];",
+        "r.push(\"C\");",
+        "r.reverse();",
+        "console.log(r[0]);"
+      ],
+      "exito": "push agrega al final y reverse lo lleva al principio.",
+      "fallo": [
+        "El orden entre agregar e invertir cambia el resultado.",
+        "Imagina la lista después de cada operación."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Entrar y salir",
+      "consigna": "¿Qué imprime después de push y pop?",
+      "codigo": [
+        "let p = [1, 2];",
+        "p.push(3);",
+        "p.push(4);",
+        "p.pop();",
+        "console.log(p.length, p[2]);"
+      ],
+      "opciones": ["4 3", "3 3", "3 4"],
+      "correcta": 1,
+      "exito": "pop retiró el 4: quedan [1, 2, 3].",
+      "fallo": [
+        "push agrega al final y pop quita el último.",
+        "Escribe el array tras cada línea antes de contar."
+      ]
+    }
+  ]
+}

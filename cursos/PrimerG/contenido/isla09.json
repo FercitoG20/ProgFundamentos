@@ -1,0 +1,96 @@
+{
+  "isla": 9,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "salida",
+      "titulo": "Temporizador",
+      "consigna": "¿En qué orden aparecen los mensajes?",
+      "codigo": [
+        "console.log(\"A\");",
+        "setTimeout(() => console.log(\"B\"), 1000);",
+        "console.log(\"C\");"
+      ],
+      "opciones": ["A\nB\nC", "A\nC\nB", "B\nA\nC"],
+      "correcta": 1,
+      "exito": "setTimeout programa la tarea y el programa sigue sin esperar.",
+      "fallo": [
+        "El temporizador no detiene las líneas siguientes.",
+        "Lo programado se ejecuta cuando pasa el tiempo indicado."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "completar",
+      "titulo": "Aviso diferido",
+      "consigna": "Muestra Listo una sola vez, después de 2 segundos.",
+      "codigo": [
+        "___(() => {",
+        "  console.log(\"Listo\");",
+        "}, ___);"
+      ],
+      "fichas": ["2", "setInterval", "2000", "wait", "setTimeout"],
+      "respuestas": ["setTimeout", "2000"],
+      "exito": "setTimeout ejecuta una vez y su tiempo se mide en milisegundos.",
+      "fallo": [
+        "Una función repite en intervalos; otra se ejecuta una sola vez.",
+        "El tiempo se escribe en milisegundos, no en segundos."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Espera olvidada",
+      "consigna": "obtenerPiloto() devuelve una promesa. Toca la línea que no la esperó.",
+      "codigo": [
+        "async function cargar() {",
+        "  let p = obtenerPiloto();",
+        "  console.log(p.nombre);",
+        "}",
+        "cargar();"
+      ],
+      "linea": 2,
+      "exito": "Faltaba await: sin él, p es una promesa y no el piloto.",
+      "fallo": [
+        "Esa línea es correcta si p ya contiene los datos.",
+        "Busca dónde se pide algo que tarda sin usar await."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Descarga de datos",
+      "consigna": "Pide los datos, conviértelos a JSON, cuenta cuántos hay y muéstralo.",
+      "lineas": [
+        "const res = await fetch(\"/datos\");",
+        "const datos = await res.json();",
+        "const total = datos.length;",
+        "console.log(total);"
+      ],
+      "exito": "Cada await entrega el resultado que necesita el paso siguiente.",
+      "fallo": [
+        "No puedes convertir una respuesta que todavía no llegó.",
+        "Para contar los datos primero deben estar listos."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Fila de prioridades",
+      "consigna": "Nivel experto: ¿qué orden sigue la consola?",
+      "codigo": [
+        "setTimeout(() => console.log(\"1\"), 0);",
+        "Promise.resolve()",
+        "  .then(() => console.log(\"2\"));",
+        "console.log(\"3\");"
+      ],
+      "opciones": ["1\n2\n3", "3\n1\n2", "3\n2\n1"],
+      "correcta": 2,
+      "exito": "Primero el código directo, luego las promesas y al final los temporizadores.",
+      "fallo": [
+        "Ni siquiera un tiempo de 0 se adelanta al código directo.",
+        "Las promesas resueltas tienen prioridad sobre setTimeout."
+      ]
+    }
+  ]
+}

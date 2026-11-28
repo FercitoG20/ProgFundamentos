@@ -1,0 +1,97 @@
+{
+  "isla": 4,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Tres pulsos",
+      "consigna": "El emisor debe enviar exactamente 3 pulsos.",
+      "codigo": [
+        "___ (let i = 0; i ___ 3; i++) {",
+        "  console.log(\"pulso\");",
+        "}"
+      ],
+      "fichas": ["<=", "if", "for", ">", "<"],
+      "respuestas": ["for", "<"],
+      "exito": "Con i en 0, 1 y 2 se emiten tres pulsos.",
+      "fallo": [
+        "El bucle con contador usa inicio, condición y avance.",
+        "Cuenta las vueltas empezando en 0: deben ser exactamente tres."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Contador de señal",
+      "consigna": "¿Qué imprime este bucle?",
+      "codigo": [
+        "for (let i = 1; i <= 3; i++) {",
+        "  console.log(i);",
+        "}"
+      ],
+      "opciones": ["0\n1\n2", "1\n2\n3", "1\n2"],
+      "correcta": 1,
+      "exito": "Empieza en 1 y <= incluye el 3.",
+      "fallo": [
+        "Fíjate en el valor inicial del contador.",
+        "El operador <= también acepta el número del límite."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Bucle sin fin",
+      "consigna": "Debe imprimir 0, 1 y 2, pero nunca termina. Toca la causa.",
+      "codigo": [
+        "let i = 0;",
+        "while (i < 3) {",
+        "  console.log(i);",
+        "  i--;",
+        "}"
+      ],
+      "linea": 4,
+      "exito": "Al restar, i nunca llega a 3. Debía ser i++.",
+      "fallo": [
+        "El bucle termina solo si la condición llega a ser falsa.",
+        "Busca qué le pasa a i en cada vuelta."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Amplificador",
+      "consigna": "Cuenta hasta 3 y multiplica el resultado por 10: la terminal debe mostrar 30.",
+      "lineas": [
+        "let n = 0;",
+        "while (n < 3) { n++; }",
+        "n = n * 10;",
+        "console.log(n);"
+      ],
+      "exito": "El bucle termina por completo antes de continuar con la línea siguiente.",
+      "fallo": [
+        "Si multiplicas antes de contar, multiplicas un cero.",
+        "Declara, repite, transforma y al final muestra."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Suma de pares",
+      "consigna": "¿Cuánto vale la suma final?",
+      "codigo": [
+        "let s = 0;",
+        "for (let i = 2; i <= 6; i += 2) {",
+        "  s += i;",
+        "}",
+        "console.log(s);"
+      ],
+      "opciones": ["12", "6", "20"],
+      "correcta": 0,
+      "exito": "El contador salta de 2 en 2: 2 + 4 + 6 = 12.",
+      "fallo": [
+        "i += 2 hace que el contador avance de dos en dos.",
+        "Acumula en s cada valor de i que cumple la condición."
+      ]
+    }
+  ]
+}

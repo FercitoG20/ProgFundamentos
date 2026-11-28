@@ -1,0 +1,9 @@
+# ProgFundamentos: archivos que nunca deben servirse por HTTP (responden 403)
+Options -Indexes
+
+<Files "base_usuarios.txt">
+    Require all denied
+</Files>
+
+# Historial de git: permitiría reconstruir cualquier archivo del proyecto
+RedirectMatch 403 "/\.git(/|$)"

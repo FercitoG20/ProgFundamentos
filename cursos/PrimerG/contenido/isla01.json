@@ -1,0 +1,94 @@
+{
+  "isla": 1,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "ordenar",
+      "titulo": "Arranque del dron",
+      "consigna": "Sin energía no hay sensores, sin calibrar no se despega y la foto se toma en el aire.",
+      "lineas": [
+        "encenderDron();",
+        "calibrarSensores();",
+        "despegar();",
+        "tomarFoto();"
+      ],
+      "exito": "Cada instrucción preparó el terreno para la siguiente: eso es una secuencia.",
+      "fallo": [
+        "Un programa se ejecuta de arriba hacia abajo, una línea a la vez.",
+        "Pregúntate qué necesita cada acción antes de poder ocurrir."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "completar",
+      "titulo": "Abrir la compuerta",
+      "consigna": "El robot debe tomar la llave, ir hasta la puerta y abrirla.",
+      "codigo": [
+        "robot.___(\"llave\");",
+        "robot.___(\"puerta\");",
+        "robot.___();"
+      ],
+      "fichas": ["caminarA", "abrirPuerta", "recoger", "apagar", "saltar"],
+      "respuestas": ["recoger", "caminarA", "abrirPuerta"],
+      "exito": "Primero consigues lo que necesitas y después lo usas.",
+      "fallo": [
+        "El orden de las órdenes debe seguir el orden de la misión.",
+        "No se puede abrir la puerta sin tener la llave y estar frente a ella."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "salida",
+      "titulo": "Lectura de terminal",
+      "consigna": "¿Qué aparece en la consola al ejecutar este código?",
+      "codigo": [
+        "console.log(\"3\");",
+        "console.log(\"1\");",
+        "console.log(\"2\");"
+      ],
+      "opciones": ["1\n2\n3", "3\n1\n2", "2\n1\n3"],
+      "correcta": 1,
+      "exito": "La consola respeta el orden de las líneas, no el valor de los datos.",
+      "fallo": [
+        "La computadora no ordena los números por su cuenta.",
+        "Imprime cada mensaje en el momento en que llega a su línea."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "bug",
+      "titulo": "Protocolo de higiene",
+      "consigna": "El robot debe lavarse las manos. Toca la línea que está fuera de lugar.",
+      "codigo": [
+        "abrirGrifo();",
+        "mojarManos();",
+        "secarManos();",
+        "enjabonarManos();",
+        "enjuagarManos();"
+      ],
+      "linea": 3,
+      "exito": "Secar antes de enjabonar rompe el proceso: la sintaxis era válida, la lógica no.",
+      "fallo": [
+        "Esa línea sí puede ir en esa posición sin arruinar el lavado.",
+        "Busca la acción que deshace el trabajo previo y se adelanta."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "ordenar",
+      "titulo": "Enlace seguro",
+      "consigna": "Abre el canal, identifícate, transmite el reporte y cierra la conexión.",
+      "lineas": [
+        "abrirCanal();",
+        "enviarCredenciales();",
+        "transmitirReporte();",
+        "cerrarCanal();"
+      ],
+      "exito": "Secuencia de enlace completa. Ya piensas como la máquina: paso a paso.",
+      "fallo": [
+        "Nada viaja por un canal que aún no existe o que ya se cerró.",
+        "Y el servidor no recibe datos de alguien sin identificar."
+      ]
+    }
+  ]
+}

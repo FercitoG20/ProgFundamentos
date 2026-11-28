@@ -1,0 +1,105 @@
+{
+  "isla": 10,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Primer molde",
+      "consigna": "Define la clase Dron y fabrica una instancia.",
+      "codigo": [
+        "___ Dron {",
+        "  constructor(id) {",
+        "    this.id = id;",
+        "  }",
+        "}",
+        "let d = ___ Dron(7);"
+      ],
+      "fichas": ["this", "new", "function", "class", "let"],
+      "respuestas": ["class", "new"],
+      "exito": "class define el molde y new crea un objeto a partir de él.",
+      "fallo": [
+        "Un molde con constructor tiene su propia palabra reservada.",
+        "Para fabricar un objeto se antepone otra palabra al nombre."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Instancias propias",
+      "consigna": "¿Qué nombre imprime?",
+      "codigo": [
+        "class Nave {",
+        "  constructor(n) { this.nombre = n; }",
+        "}",
+        "let a = new Nave(\"Eco\");",
+        "let b = new Nave(\"Sol\");",
+        "console.log(b.nombre);"
+      ],
+      "opciones": ["Eco", "Sol", "Nave"],
+      "correcta": 1,
+      "exito": "Cada instancia guarda sus propios datos.",
+      "fallo": [
+        "El constructor recibe un valor distinto en cada new.",
+        "Identifica con qué dato se creó el objeto b."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "this olvidado",
+      "consigna": "ver() debe devolver la carga, pero el programa falla. Toca la causa.",
+      "codigo": [
+        "class Bateria {",
+        "  constructor(c) { this.carga = c; }",
+        "  ver() { return carga; }",
+        "}",
+        "console.log(new Bateria(9).ver());"
+      ],
+      "linea": 3,
+      "exito": "Dentro de un método, las propiedades se leen con this.carga.",
+      "fallo": [
+        "El dato sí se guarda correctamente en el constructor.",
+        "Revisa cómo un método accede a las propiedades de su objeto."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Contador de misiones",
+      "consigna": "Define la clase, crea un contador, súmale 1 y muestra su valor.",
+      "lineas": [
+        "class Contador { n = 0; sumar() { this.n++; } }",
+        "let c = new Contador();",
+        "c.sumar();",
+        "console.log(c.n);"
+      ],
+      "exito": "Primero el molde, luego el objeto y después sus métodos.",
+      "fallo": [
+        "Una clase debe declararse antes de usar new.",
+        "El método se llama sobre un objeto ya creado, antes de mostrarlo."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Herencia",
+      "consigna": "super llama al método de la clase base. ¿Qué imprime?",
+      "codigo": [
+        "class Robot {",
+        "  hablar() { return \"bip\"; }",
+        "}",
+        "class Guia extends Robot {",
+        "  hablar() { return super.hablar() + \" hola\"; }",
+        "}",
+        "console.log(new Guia().hablar());"
+      ],
+      "opciones": ["bip", "hola", "bip hola"],
+      "correcta": 2,
+      "exito": "Guia reutiliza el saludo de Robot y le agrega el suyo.",
+      "fallo": [
+        "La clase hija redefine el método, pero también usa el original.",
+        "Junta lo que devuelve la base con lo que añade la hija."
+      ]
+    }
+  ]
+}

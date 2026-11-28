@@ -4,117 +4,61 @@ if (!isset($_SESSION['usuario_id'])) {
     header("Location: ../../Navegaciones/login/login.php");
     exit();
 }
+require __DIR__ . '/motor/catalogo.php';
 
-include '../../conexion.php'; 
-
-$id_user = $_SESSION['usuario_id'];
-$total_juegos_mapa1 = 100;
-$query = "SELECT DISTINCT juego_id FROM progreso_usuario WHERE usuario_id = '$id_user' AND grado = 1";
-$res = mysqli_query($conexion, $query);
-
-$pasados_count = 0;
-$niveles_completados = [1];
-
-if($res) {
-    while($row = mysqli_fetch_assoc($res)) {
-        $niveles_completados[] = (int)$row['juego_id']; 
-        $niveles_completados[] = (int)$row['juego_id'] + 1; 
-        $pasados_count++;
-    }
-}
-
-$porcentaje_mapa1 = round(($pasados_count / $total_juegos_mapa1) * 100);
-if ($porcentaje_mapa1 > 100) $porcentaje_mapa1 = 100;
-
-$progreso_json = json_encode(array_values(array_unique($niveles_completados)));
+$nombre_completo = trim(
+    ($_SESSION['usuario_nombre'] ?? '') . ' ' .
+    ($_SESSION['usuario_paterno'] ?? '') . ' ' .
+    ($_SESSION['usuario_materno'] ?? '')
+);
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mapa 1 - Aventura de Programación</title>
+    <link rel="manifest" href="/AppCurso/manifest.json">
+    <meta name="theme-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="ProgFundamentos">
+    <link rel="apple-touch-icon" sizes="180x180" href="/AppCurso/imagenes/iconos/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/AppCurso/imagenes/iconos/favicon-32.png">
+    <link rel="stylesheet" href="motor/motor.css">
     <link rel="stylesheet" href="mapa1.css">
-    
-    <style>
-        .progress-pill {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 8px 15px;
-            border-radius: 12px;
-            color: #00FFCC;
-            font-family: 'Consolas', monospace;
-            font-weight: bold;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border: 1px solid rgba(0, 255, 204, 0.4);
-            box-shadow: 0 0 10px rgba(0,255,204,0.2);
-        }
-        .progress-bar-mini {
-            width: 80px; height: 8px;
-            background: #333; border-radius: 4px; overflow: hidden;
-        }
-        .progress-fill-mini {
-            height: 100%; background: #00FFCC; 
-            width: <?php echo $porcentaje_mapa1; ?>%;
-            transition: width 0.5s ease-in-out;
-            box-shadow: 0 0 8px #00FFCC;
-        }
-    </style>
+    <script type="module" src="mapa1.js"></script>
 </head>
-<body>
+<body class="mapa" data-usuario="<?php echo (int) $_SESSION['usuario_id']; ?>">
 
-    <div class="top-nav-map" style="display: flex; gap: 15px; align-items: center;">
-        <button id="home-button" title="Volver al Home" onclick="window.location.href='../../home.php'">
-            🏠 Home
-        </button>
-        
-        <div class="user-pill">
-            <i class="ri-user-fill"></i> 
-            <?php 
-                echo htmlspecialchars($_SESSION['usuario_nombre'] . ' ' . 
-                $_SESSION['usuario_paterno'] . ' ' . 
-                $_SESSION['usuario_materno']); 
-            ?>
-        </div>
+    <header class="mapa-barra">
+        <a class="btn-icono" href="../../home.php" aria-label="Volver al inicio">🏠</a>
+        <span class="mapa-usuario"><?php echo htmlspecialchars($nombre_completo); ?></span>
+        <div class="marcadores"><span id="racha" title="Racha diaria">🔥 0</span><span id="xp">0 XP</span></div>
+    </header>
 
-        <div class="progress-pill" title="Tu progreso en el 1er Grado">
-            <span><?php echo $porcentaje_mapa1; ?>%</span>
-            <div class="progress-bar-mini">
-                <div class="progress-fill-mini"></div>
-            </div>
+    <section class="mapa-titulo">
+        <h1>Primer Curso de Programación</h1>
+        <p>Núcleos de Lógica · Nivel Bachillerato</p>
+        <div class="avance" title="Tu progreso en el 1er Grado">
+            <div class="avance-pista"><div id="avance-relleno"></div></div>
+            <span id="avance-texto">0%</span>
         </div>
+        <p id="estado-sync" class="estado-sync"></p>
+    </section>
+
+    <!-- Vista vertical: teléfono, tableta y ventanas angostas -->
+    <ol id="ruta" class="ruta"></ol>
+
+    <!-- Vista 3D: escritorio -->
+    <div id="mapa-3d" hidden>
+        <canvas id="map-canvas"></canvas>
+        <button id="reset-view-button" class="btn-icono" type="button">🌍 Vista general</button>
     </div>
 
-    <h1 id="main-title">
-        Primer Curso de Programación
-        <span>Nivel Bachillerato</span>
-    </h1>
+    <div id="aviso" class="aviso panel" role="status" hidden></div>
 
-    <button id="back-to-map" class="map-btn">🗺️ VOLVER AL MAPA</button>
-    <button id="reset-view-button" title="Resetear Vista">🌍 Vista General</button>
-    
-    <canvas id="map-canvas"></canvas>
-
-    <div id="level-popup" class="hidden">
-        <button id="close-popup" title="Cerrar">&times;</button>
-        <h2 id="level-title">Nivel 1</h2>
-        <p id="level-topic">El viaje comienza</p>
-        <button id="play-button">¡Jugar!</button>
-    </div>
-
-    <script src="../../librerias/three.min.js"></script>
-    <script src="../../librerias/CSS2DRenderer.js"></script>
-    <script src="../../librerias/OrbitControls.js"></script>
-    <script src="../../librerias/tween.umd.js"></script>
-    
-    <script>
-        window.PROGRESO_USUARIO = <?php echo $progreso_json; ?>;
-        console.log("🎮 Mapa cargado para: <?php echo $_SESSION['usuario_nombre']; ?>");
-        console.log("📈 Niveles desbloqueados: ", window.PROGRESO_USUARIO);
-    </script>
-
-    <script src="mapa1.js"></script>
+    <script type="application/json" id="catalogo"><?php echo json_para_html(cargar_catalogo()); ?></script>
 </body>
 </html>

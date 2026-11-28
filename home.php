@@ -1,4 +1,10 @@
-<?php $pagina_actual = 'home'; ?>
+<?php
+// La sesión se abre antes de enviar HTML (encabezado.php la reutiliza).
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$pagina_actual = 'home';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +12,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProgFundamentos | Inicio</title>
   <link rel="manifest" href="/AppCurso/manifest.json">
-  <meta name="theme-color" content="#0284c7">
+  <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ProgFundamentos">
+  <link rel="apple-touch-icon" sizes="180x180" href="/AppCurso/imagenes/iconos/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/AppCurso/imagenes/iconos/favicon-32.png">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
   <link rel="stylesheet" href="home.css">
 </head>

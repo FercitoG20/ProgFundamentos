@@ -1,0 +1,94 @@
+{
+  "isla": 7,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Ficha del dron",
+      "consigna": "Crea el objeto dron y muestra su nombre.",
+      "codigo": [
+        "let dron = { nombre___ \"Zeta\" };",
+        "console.log(dron.___);"
+      ],
+      "fichas": ["=", "Zeta", ":", ";", "nombre"],
+      "respuestas": [":", "nombre"],
+      "exito": "Dentro de un objeto se usa clave: valor, y el punto lee la clave.",
+      "fallo": [
+        "Las propiedades de un objeto no se asignan con el signo igual.",
+        "Después del punto va el nombre de la clave, no su contenido."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Daño recibido",
+      "consigna": "¿Cuánta vida le queda al robot?",
+      "codigo": [
+        "let robot = { vida: 3 };",
+        "robot.vida = robot.vida - 1;",
+        "console.log(robot.vida);"
+      ],
+      "opciones": ["3", "2", "-1"],
+      "correcta": 1,
+      "exito": "La propiedad se leyó, se restó 1 y se volvió a guardar.",
+      "fallo": [
+        "Primero se calcula lo que está a la derecha del igual.",
+        "El resultado reemplaza el valor anterior de la propiedad."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Señal indefinida",
+      "consigna": "Debe mostrar 75, pero imprime undefined. Toca la línea errónea.",
+      "codigo": [
+        "let nave = {",
+        "  energia: 75",
+        "};",
+        "console.log(nave.enrgia);"
+      ],
+      "linea": 4,
+      "exito": "Una clave mal escrita no existe y devuelve undefined.",
+      "fallo": [
+        "La definición del objeto es correcta.",
+        "Compara letra por letra el nombre que se está consultando."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Perfil de usuario",
+      "consigna": "Crea el usuario, asígnale alias, añádele su nivel y muestra neo1.",
+      "lineas": [
+        "let user = { nivel: 1 };",
+        "user.alias = \"neo\";",
+        "user.alias = user.alias + user.nivel;",
+        "console.log(user.alias);"
+      ],
+      "exito": "Se pueden agregar propiedades a un objeto y combinarlas después.",
+      "fallo": [
+        "No puedes ampliar un alias que todavía no existe.",
+        "El objeto se crea primero y el resultado se muestra al final."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Dos nombres, un objeto",
+      "consigna": "¿Qué imprime a.hp?",
+      "codigo": [
+        "let a = { hp: 10 };",
+        "let b = a;",
+        "b.hp = 5;",
+        "console.log(a.hp);"
+      ],
+      "opciones": ["10", "5", "15"],
+      "correcta": 1,
+      "exito": "b = a no copia el objeto: ambas variables apuntan al mismo.",
+      "fallo": [
+        "Con objetos, la asignación comparte una referencia.",
+        "Cambiar por medio de b afecta lo que ve a."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "isla": 8,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Localizar un nodo",
+      "consigna": "Busca el elemento con id titulo y cambia su texto.",
+      "codigo": [
+        "let titulo = document.___(\"titulo\");",
+        "titulo.___ = \"En línea\";"
+      ],
+      "fichas": ["value", "getElementById", "querySelectorAll", "textContent", "getElement"],
+      "respuestas": ["getElementById", "textContent"],
+      "exito": "getElementById localiza el nodo y textContent cambia su texto.",
+      "fallo": [
+        "Necesitas el método que busca un solo elemento por su id.",
+        "El texto visible de un nodo no se cambia con value."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "bug",
+      "titulo": "Selector roto",
+      "consigna": "El botón es <button id=\"lanzar\">. Toca la línea que falla.",
+      "codigo": [
+        "// Preparar el botón de lanzamiento",
+        "let b = document.querySelector(\".lanzar\");",
+        "b.textContent = \"Listo\";",
+        "b.disabled = false;"
+      ],
+      "linea": 2,
+      "exito": "El punto busca clases; para un id se usa #lanzar.",
+      "fallo": [
+        "Esa línea funcionaría si la variable b tuviera el botón.",
+        "Revisa el símbolo usado para buscar: ¿es de clase o de id?"
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "ordenar",
+      "titulo": "Alerta en pantalla",
+      "consigna": "Localiza la caja, toma su primer hijo, agrégale ! y muestra su texto.",
+      "lineas": [
+        "let caja = document.querySelector(\"#caja\");",
+        "let p = caja.firstElementChild;",
+        "p.textContent = p.textContent + \"!\";",
+        "console.log(p.textContent);"
+      ],
+      "exito": "Se recorre el árbol del DOM de padre a hijo y luego se modifica.",
+      "fallo": [
+        "No puedes pedir el hijo de un nodo que aún no tienes.",
+        "El texto debe modificarse antes de mostrarlo."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "salida",
+      "titulo": "Interruptor de clase",
+      "consigna": "panel empieza sin clases. ¿Qué imprime la consola?",
+      "codigo": [
+        "panel.classList.add(\"on\");",
+        "panel.classList.toggle(\"on\");",
+        "console.log(panel.classList.contains(\"on\"));"
+      ],
+      "opciones": ["true", "false", "on"],
+      "correcta": 1,
+      "exito": "toggle quitó la clase que ya estaba, y contains responde false.",
+      "fallo": [
+        "toggle agrega la clase si falta y la quita si existe.",
+        "contains responde con verdadero o falso."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "completar",
+      "titulo": "Escuchar el toque",
+      "consigna": "Al hacer clic en el botón, el panel debe activarse.",
+      "codigo": [
+        "boton.___(\"___\", () => {",
+        "  panel.classList.add(\"activo\");",
+        "});"
+      ],
+      "fichas": ["onclick", "click", "appendChild", "addEventListener", "press"],
+      "respuestas": ["addEventListener", "click"],
+      "exito": "addEventListener espera el evento click para ejecutar la función.",
+      "fallo": [
+        "Hay un método que registra quién escucha un evento.",
+        "El nombre del evento se escribe sin el prefijo on."
+      ]
+    }
+  ]
+}

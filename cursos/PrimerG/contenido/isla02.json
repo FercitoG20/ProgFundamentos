@@ -1,0 +1,95 @@
+{
+  "isla": 2,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Primer contenedor",
+      "consigna": "Crea la variable energia con el valor 100 y muestra ese valor.",
+      "codigo": [
+        "___ energia = 100;",
+        "console.log(___);"
+      ],
+      "fichas": ["\"energia\"", "let", "variable", "energia"],
+      "respuestas": ["let", "energia"],
+      "exito": "let declara la variable. Sin comillas, su nombre entrega el valor guardado.",
+      "fallo": [
+        "En JavaScript una variable se declara con la palabra let.",
+        "Con comillas imprimes un texto; sin comillas, el contenido de la variable."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Sobrescritura",
+      "consigna": "¿Qué valor muestra la consola?",
+      "codigo": [
+        "let nivel = 1;",
+        "nivel = 5;",
+        "console.log(nivel);"
+      ],
+      "opciones": ["1", "5", "6"],
+      "correcta": 1,
+      "exito": "Una asignación nueva reemplaza el valor anterior.",
+      "fallo": [
+        "El signo = no suma: guarda un valor dentro de la variable.",
+        "La variable solo recuerda lo último que se le asignó."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Constante corrompida",
+      "consigna": "Este programa se detiene con un error. Toca la línea que lo provoca.",
+      "codigo": [
+        "const PI = 3.14;",
+        "let radio = 2;",
+        "let area = PI * radio * radio;",
+        "PI = 3;",
+        "console.log(area);"
+      ],
+      "linea": 4,
+      "exito": "Una constante declarada con const no admite una nueva asignación.",
+      "fallo": [
+        "Esa línea es válida: declara, calcula o muestra sin romper reglas.",
+        "Revisa cuál intenta cambiar algo que se declaró como const."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Intercambio de núcleos",
+      "consigna": "Intercambia los valores de a y b usando una variable auxiliar llamada aux.",
+      "lineas": [
+        "let a = 1, b = 2;",
+        "let aux = a;",
+        "a = b;",
+        "b = aux;"
+      ],
+      "exito": "aux protegió el valor original de a antes de sobrescribirlo.",
+      "fallo": [
+        "Al escribir en una variable, su valor anterior se pierde.",
+        "Respalda a en aux antes de cambiarla y recupera ese respaldo al final."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Copia independiente",
+      "consigna": "¿Qué imprime la consola?",
+      "codigo": [
+        "let x = 4;",
+        "let y = x;",
+        "x = x + 3;",
+        "console.log(x, y);"
+      ],
+      "opciones": ["7 4", "7 7", "4 4"],
+      "correcta": 0,
+      "exito": "y copió el número 4; cambiar x después no modifica esa copia.",
+      "fallo": [
+        "let y = x copia el valor que x tiene en ese instante.",
+        "Con números, las dos variables quedan independientes después."
+      ]
+    }
+  ]
+}

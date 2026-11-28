@@ -1,0 +1,100 @@
+{
+  "isla": 5,
+  "retos": [
+    {
+      "id": 1,
+      "tipo": "completar",
+      "titulo": "Definir y llamar",
+      "consigna": "Crea la función saludar y después ejecútala.",
+      "codigo": [
+        "___ saludar() {",
+        "  console.log(\"Hola\");",
+        "}",
+        "___();"
+      ],
+      "fichas": ["return", "saludar", "let", "function", "Hola"],
+      "respuestas": ["function", "saludar"],
+      "exito": "function define la tarea; su nombre con paréntesis la ejecuta.",
+      "fallo": [
+        "Primero se declara la función con su palabra reservada.",
+        "Para ejecutarla se escribe su nombre seguido de paréntesis."
+      ]
+    },
+    {
+      "id": 2,
+      "tipo": "salida",
+      "titulo": "Definir no es ejecutar",
+      "consigna": "¿En qué orden aparecen las letras?",
+      "codigo": [
+        "function alerta() {",
+        "  console.log(\"B\");",
+        "}",
+        "console.log(\"A\");",
+        "alerta();"
+      ],
+      "opciones": ["B\nA", "A\nB", "A"],
+      "correcta": 1,
+      "exito": "El cuerpo de una función corre solo cuando se le llama.",
+      "fallo": [
+        "Declarar una función no ejecuta lo que tiene dentro.",
+        "Sigue el flujo y localiza dónde ocurre la llamada."
+      ]
+    },
+    {
+      "id": 3,
+      "tipo": "bug",
+      "titulo": "Retorno perdido",
+      "consigna": "doble(4) debe devolver 8. Toca la línea errónea.",
+      "codigo": [
+        "function doble(n) {",
+        "  let r = n * 2;",
+        "  return n;",
+        "}",
+        "console.log(doble(4));"
+      ],
+      "linea": 3,
+      "exito": "Se calculaba r, pero se devolvía n.",
+      "fallo": [
+        "El cálculo y la llamada están bien escritos.",
+        "Revisa qué valor sale realmente de la función."
+      ]
+    },
+    {
+      "id": 4,
+      "tipo": "ordenar",
+      "titulo": "Llamadas encadenadas",
+      "consigna": "sumar es una función flecha. Úsala dos veces y muestra el total.",
+      "lineas": [
+        "const sumar = (a, b) => a + b;",
+        "let x = sumar(2, 3);",
+        "let y = sumar(x, 10);",
+        "console.log(y);"
+      ],
+      "exito": "El valor que devuelve una llamada alimenta a la siguiente.",
+      "fallo": [
+        "Una función flecha debe existir antes de poder usarse.",
+        "y necesita el resultado guardado en x."
+      ]
+    },
+    {
+      "id": 5,
+      "tipo": "salida",
+      "titulo": "Parámetro por defecto",
+      "consigna": "** eleva a una potencia. ¿Qué imprime la consola?",
+      "codigo": [
+        "function potencia(n, e = 2) {",
+        "  return n ** e;",
+        "}",
+        "console.log(potencia(3));",
+        "console.log(potencia(2, 3));"
+      ],
+      "opciones": ["9\n8", "6\n6", "3\n8"],
+      "correcta": 0,
+      "exito": "Sin segundo argumento, e vale 2; si lo envías, manda tu valor.",
+      "fallo": [
+        "e = 2 solo se usa cuando la llamada no envía ese dato.",
+        "Recuerda que 2 ** 3 es 2 multiplicado por sí mismo tres veces."
+      ]
+    }
+  ]
+}

@@ -15,8 +15,8 @@ include '../../conexion.php';
 $total_completados = 0;
 $promedio_intentos = 0;
 
-$total_juegos_curso = 100;
-$total_juegos_global = 300;
+$total_juegos_curso = 50;    // 10 islas x 5 retos
+$total_juegos_global = 150;  // 3 grados
 
 $porcentaje_curso = 0;
 $porcentaje_global = 0;

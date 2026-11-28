@@ -3,6 +3,10 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 ?>
+<link rel="stylesheet" href="/AppCurso/estilos/estado-red.css">
+<div id="estado-red" class="estado-red" role="status" hidden
+     data-usuario="<?php echo (int) ($_SESSION['usuario_id'] ?? 0); ?>"></div>
+<script type="module" src="/AppCurso/scripts/estado-red.js"></script>
 <nav class="navbar glass-panel">
     <div class="nav-left">
         <div class="nav-brand-title">

@@ -1,187 +1,150 @@
-body {
-    margin: 0;
-    overflow: hidden;
-    font-family: 'Consolas', 'Courier New', monospace;
-    background-color: #000;
+/* Mapa del Primer Grado. Variables y componentes base en motor/motor.css */
+
+body.mapa {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0 env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
 }
 
-#map-canvas {
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    position: absolute;
+.mapa-barra {
+    position: sticky;
     top: 0;
-    left: 0;
-    z-index: 1;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 668px;
+    margin: 0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: linear-gradient(var(--fondo) 75%, transparent);
 }
-
-
-#level-popup {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: rgba(10, 20, 30, 0.95);
-    color: #00FFCC;
-    border: 1px solid #00FFCC;
-    padding: 25px 30px;
-    border-radius: 8px;
-    box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
-    text-align: center;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    z-index: 100;
-    min-width: 250px;
-    pointer-events: auto;
-}
-
-#level-popup.hidden {
-    opacity: 0;
-    transform: translate(-50%, -40%);
-    pointer-events: none;
-}
-
-#level-popup h2 { margin: 0 0 10px; color: #FFF; font-size: 24px; }
-#level-popup p { margin: 0 0 20px; color: #00FFCC; font-size: 16px; }
-
-#play-button {
-    background-color: #00FFCC;
-    color: #000;
-    font-weight: bold;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: all 0.2s;
-}
-#play-button:hover { background-color: #FFF; box-shadow: 0 0 10px #00FFCC; }
-
-#close-popup {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: none;
-    border: none;
-    font-size: 28px;
-    cursor: pointer;
-    color: #555;
-    transition: color 0.2s;
-}
-#close-popup:hover { color: #00FFCC; }
-
-.level-label, .island-center-label {
-    color: #FFF;
-    text-shadow: 0 0 5px #00FFCC;
-    padding: 6px 12px;
-    background-color: rgba(0, 0, 0, 0.7);
-    border: 1px solid #00FFCC;
-    border-radius: 5px;
-    pointer-events: none;
+.mapa-usuario {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 16px;
-    font-weight: bold;
-    text-align: center;
-    line-height: 1.2;
-    transition: opacity 0.4s ease-out;
-}
-
-.island-center-label {
-    font-size: 18px;
-    padding: 8px 15px;
-    border-width: 2px;
-    text-shadow: 0 0 8px #00FFFF;
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
-    background-color: rgba(0, 0, 0, 0.85);
-}
-
-
-
-.user-pill {
-    background: rgba(255, 165, 0, 0.85);
-    padding: 8px 18px;
-    border-radius: 12px;
-    color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.8rem;
     font-weight: 800;
-    font-size: 0.85rem;
     text-transform: uppercase;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: 1px solid rgba(255,255,255,0.2);
 }
 
-.top-nav-map {
-    position: fixed;
-    top: 20px;
-    left: 20px; 
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    z-index: 1000;
+.mapa-titulo { max-width: 640px; margin: 4px auto 18px; padding: 0 14px; text-align: center; }
+.mapa-titulo h1 { margin: 0; font-size: clamp(1.25rem, 6vw, 1.75rem); text-shadow: 0 0 14px rgba(0, 255, 204, 0.6); }
+.mapa-titulo p { margin: 4px 0 10px; color: var(--cian); font-size: 0.85rem; }
+.mapa-titulo .estado-sync { margin: 6px 0 0; color: var(--tenue); }
+
+.avance { display: flex; align-items: center; gap: 10px; max-width: 320px; margin: 0 auto; font: 700 0.85rem var(--mono); color: var(--cian); }
+.avance-pista { flex: 1; height: 8px; overflow: hidden; border-radius: 4px; background: #1e293b; }
+#avance-relleno { width: 0; height: 100%; background: linear-gradient(90deg, var(--cian), var(--azul)); transition: width 0.4s; }
+
+/* ---------- Ruta vertical ---------- */
+
+.ruta {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    max-width: 508px;
+    margin: 0 auto;
+    padding: 0 14px;
+    list-style: none;
 }
-
-#home-button {
-    position: static !important; 
-    margin: 0 !important;
-}
-
-
-
-
-#main-title {
+.ruta li { position: relative; }
+/* Conector entre islas */
+.ruta li:not(:last-child)::after {
+    content: "";
     position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #FFF;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 28px;
+    top: 100%;
+    left: 41px;      /* centro del número de isla */
+    width: 2px;
+    height: 18px;
+    background: var(--borde);
+}
+
+.isla {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 92px;
+    padding: 14px;
+    text-align: left;
+    border-color: var(--color);
+}
+.isla:active { transform: scale(0.98); }
+.isla-numero {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 54px; height: 54px;
+    border: 2px solid var(--color);
+    border-radius: 16px;
+    font: 800 1.3rem var(--mono);
+    color: var(--color);
+    box-shadow: 0 0 16px -2px var(--color), inset 0 0 14px -6px var(--color);
+}
+.isla-datos { display: grid; gap: 3px; min-width: 0; }
+.isla-datos strong { font-size: 1.1rem; }
+.isla-datos small { color: var(--tenue); font-size: 0.82rem; }
+.isla-puntos { display: flex; gap: 5px; margin-top: 4px; }
+.isla-puntos i { width: 18px; height: 5px; border-radius: 3px; background: #334155; }
+.isla-puntos i.hecho { background: var(--cian); box-shadow: 0 0 6px var(--cian); }
+
+.isla.activa { box-shadow: 0 0 22px -8px var(--color); }
+.isla.bloqueada, .isla.construccion { border-color: #334155; opacity: 0.6; }
+.isla.bloqueada .isla-numero, .isla.construccion .isla-numero { border-color: #475569; color: #64748b; box-shadow: none; }
+
+/* ---------- Vista 3D ---------- */
+
+body.con-3d { overflow: hidden; padding: 0; }
+#mapa-3d { position: fixed; inset: 0; z-index: 1; }
+#map-canvas { display: block; touch-action: none; }
+.capa-etiquetas { position: absolute; top: 0; left: 0; pointer-events: none; }
+#reset-view-button { position: absolute; right: 20px; bottom: 20px; }
+
+body.con-3d .mapa-barra { max-width: none; padding: 16px 20px; background: none; }
+body.con-3d .mapa-usuario { flex: 0 1 auto; margin-right: auto; }
+body.con-3d .mapa-titulo { position: relative; z-index: 10; width: max-content; margin: -64px auto 0; pointer-events: none; }
+
+.etiqueta-isla {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    pointer-events: auto;
+    white-space: nowrap;
     text-align: center;
-    text-shadow: 0 0 10px #00FFCC, 0 0 20px #00FFCC;
-    z-index: 50; 
-    pointer-events: none;
-    line-height: 1.2;
+    background: rgba(2, 6, 23, 0.85);
+    border: 1px solid var(--color);
+    border-radius: 10px;
+    box-shadow: 0 0 14px -4px var(--color);
 }
-#main-title span { font-size: 18px; color: #00FFCC; display: block; }
+.etiqueta-isla strong { font-size: 0.85rem; }
+.etiqueta-isla small { font: 0.72rem var(--mono); color: var(--cian); }
+.etiqueta-isla.bloqueada, .etiqueta-isla.construccion { border-color: #475569; box-shadow: none; color: var(--tenue); }
+.etiqueta-isla:hover { border-color: var(--cian); }
+.etiqueta-isla .breve { display: none; }
 
-#home-button {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    background-color: #2196F3;
-    color: white;
-    width: 100px;
-    height: 50px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    font-family: 'Consolas', 'Courier New', monospace;
-    z-index: 50;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: all 0.2s;
+/* Ventanas de escritorio pequeñas: nombres abreviados y título compacto */
+@media (max-width: 1150px), (max-height: 680px) {
+    .etiqueta-isla { gap: 5px; padding: 3px 7px; }
+    .etiqueta-isla .largo { display: none; }
+    .etiqueta-isla .breve { display: inline; }
+    body.con-3d .mapa-titulo h1 { font-size: 1.15rem; }
+    body.con-3d .mapa-titulo p:not(.estado-sync) { display: none; }
+    body.con-3d .avance { margin-top: 6px; }
 }
-#home-button:hover { transform: scale(1.05); box-shadow: 0 0 15px #2196F3; }
 
-#reset-view-button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background-color: #ff9800;
-    color: white;
-    padding: 0 15px;
-    height: 50px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    font-family: 'Consolas', 'Courier New', monospace;
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
     z-index: 50;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: all 0.2s;
+    width: min(92vw, 420px);
+    padding: 14px 18px;
+    transform: translateX(-50%);
+    text-align: center;
+    font-weight: 700;
+    background: rgba(2, 6, 23, 0.95);
+    border-color: var(--cian);
 }
-#reset-view-button:hover { transform: scale(1.05); box-shadow: 0 0 15px #ff9800; }
