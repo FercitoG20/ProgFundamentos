@@ -380,7 +380,7 @@ code, pre { font-family: var(--font-mono); font-size: 0.9rem; font-variant-ligat
     body.nucleo { grid-template-areas: "nav hud" "visor escena" "visor pie" "foot foot"; grid-template-rows: auto minmax(0, 1fr) auto auto; }
     body.nucleo .navbar { align-self: stretch; height: auto; margin-top: 4px; gap: 8px; padding: 0 8px; }
     body.nucleo .brand { margin-right: auto; }
-    body.nucleo .main-title { font-size: 0.78rem; }
+    body.nucleo .main-title { font-size: 0.85rem; }
     body.nucleo .nav-user { display: none; }
     body.nucleo .estado-red { min-width: 28px; padding: 0 9px; }
     body.nucleo .estado-red .corto { display: none; }
@@ -396,9 +396,17 @@ code, pre { font-family: var(--font-mono); font-size: 0.9rem; font-variant-ligat
     .celda { width: 9px; height: 20px; }
     .marcadores span { padding: 0 6px; }
 }
-/* Con poco ancho el nombre de la marca empujaba el menú sobre los controles del reto (queda el logotipo). */
-@media (max-height: 520px) and (min-width: 640px) and (max-width: 920px) and (orientation: landscape) {
-    body.nucleo .main-title { display: none; }
+
+/* La barra ocupa solo la columna del visor: sus piezas se ajustan para que el título siga visible. */
+@media (max-height: 520px) and (min-width: 640px) and (max-width: 979px) and (orientation: landscape) {
+    body.nucleo .navbar { gap: 3px; padding: 0 5px; }
+    body.nucleo .brand { gap: 3px; }
+    body.nucleo .brand-mark { width: 24px; height: 24px; border-radius: 7px; }
+    body.nucleo .main-title { letter-spacing: -0.01em; }
+    body.nucleo .navbar .estado-red { min-width: 22px; padding: 0 3px; }
+    body.nucleo .navbar .arena-boton { position: relative; width: 32px; min-height: 32px; padding: 0; }
+    body.nucleo .navbar .arena-badge { position: absolute; top: -4px; right: -3px; min-height: 15px; padding: 0 3px; gap: 2px; background: var(--bg-solid); font-size: 0.54rem; }
+    body.nucleo .mobile-menu-btn { width: 32px; height: 32px; }
 }
 
 /* Pantallas angostas (iPhone SE y similares) */

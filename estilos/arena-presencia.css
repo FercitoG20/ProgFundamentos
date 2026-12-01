@@ -140,13 +140,20 @@
     .arena-panel li { flex-wrap: wrap; }
     .arena-panel li .arena-btn { width: 100%; }
 }
-/* Teléfonos angostos: el título se compacta y, en los más pequeños, cede su espacio al botón. */
+/* Teléfonos angostos: menos separación para que el título quepa junto a los botones. */
 @media (max-width: 380px) {
     .navbar:has(.arena-boton) { gap: 5px; }
-    .navbar .main-title { font-size: 0.7rem; letter-spacing: 0; }
 }
-@media (max-width: 340px) {
-    .navbar:has(.arena-boton) .main-title { display: none; }
+/* En 360 px o menos el contador pasa a la esquina del botón y las piezas se ajustan. */
+@media (max-width: 360px) {
+    .navbar:has(.arena-boton) { gap: 4px; padding: 0 5px; }
+    .navbar:has(.arena-boton) .brand { gap: 4px; }
+    .navbar:has(.arena-boton) .brand-mark { width: 28px; height: 28px; }
+    .navbar:has(.arena-boton) .main-title { letter-spacing: -0.01em; }
+    .navbar:has(.arena-boton) .estado-red { min-width: 24px; padding: 0 4px; }
+    .navbar:has(.arena-boton) .mobile-menu-btn { width: 36px; height: 36px; }
+    .navbar .arena-boton { position: relative; width: 36px; min-height: 36px; padding: 0; }
+    .navbar .arena-badge { position: absolute; top: -6px; right: -3px; min-height: 16px; padding: 0 4px; gap: 2px; background: var(--bg-solid); font-size: 0.56rem; }
 }
 @media (max-height: 520px) {
     .arena-panel, .arena-avisos { top: calc(54px + env(safe-area-inset-top)); }

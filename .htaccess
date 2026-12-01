@@ -12,3 +12,8 @@ RedirectMatch 403 "/\.git(/|$)"
 <FilesMatch "^config_ia(\.ejemplo)?\.php$">
     Require all denied
 </FilesMatch>
+
+# Token del respaldo del compilador y su plantilla
+<FilesMatch "^config_compilador(\.ejemplo)?\.php$">
+    Require all denied
+</FilesMatch>

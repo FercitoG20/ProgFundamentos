@@ -1,5 +1,5 @@
-// Service Worker de ProgFundamentos (offline-first). Incluye la vista de Clasificación.
-const VERSION = 'v11';
+// Service Worker de ProgFundamentos (offline-first). Incluye la portada, la Clasificación y el Compilador.
+const VERSION = 'v17';
 const ESTATICOS = `progfundamentos-estaticos-${VERSION}`;
 const PAGINAS = `progfundamentos-paginas-${VERSION}`;   // HTML con datos de sesión
 const ESPERA_RED_MS = 4000;
@@ -10,10 +10,11 @@ const MOTOR = `${BASE}/cursos/PrimerG`;
 const GRADOS_EXTRA = [[`${BASE}/cursos/SegundoG`, 2], [`${BASE}/cursos/TercerG`, 3]];
 const ISLAS = Array.from({ length: 10 }, (_, i) => `isla${String(i + 1).padStart(2, '0')}.json`);
 // Tiempo real: nunca se interceptan ni se guardan (Network-Only).
-const SOLO_RED = ['arena', 'generar_retos_ia', 'clasificacion'].map((n) => `${BASE}/api/${n}.php`);
-// Pantallas con datos de sesión que se dejan listas al instalar.
+const SOLO_RED = ['arena', 'generar_retos_ia', 'clasificacion', 'compilar'].map((n) => `${BASE}/api/${n}.php`);
+// Pantallas que se dejan listas al instalar (su barra puede llevar datos de sesión).
 // Las de un grado bloqueado redirigen y por eso no se guardan.
-const PRECARGA_PAGINAS = [`${BASE}/arena.php`, `${BASE}/clasificacion.php`,
+const PRECARGA_PAGINAS = [`${BASE}/home.php`, `${BASE}/arena.php`, `${BASE}/clasificacion.php`,
+  `${BASE}/Navegaciones/compilador.php`,
   ...GRADOS_EXTRA.flatMap(([dir, g]) => [`${dir}/mapa${g}.php`, `${dir}/nucleo${g}.php`])];
 const PRECARGA = [
   `${BASE}/manifest.json`,
@@ -26,14 +27,18 @@ const PRECARGA = [
   `${BASE}/estilos/arena.css`,
   `${BASE}/estilos/rangos.css`,
   `${BASE}/estilos/clasificacion.css`,
-  `${BASE}/scripts/clasificacion.js`,
-  ...['tema.js', 'navegacion.js', 'estado-red.js', 'arena-presencia.js'].map((f) => `${BASE}/scripts/${f}`),
+  `${BASE}/estilos/podio.css`,
+  `${BASE}/estilos/portada.css`,
+  `${BASE}/estilos/compilador.css`,
+  ...['tema.js', 'pwa.js', 'navegacion.js', 'estado-red.js', 'arena-presencia.js', 'clasificacion.js',
+    'portada.js', 'grados-3d.js', 'compilador.js'].map((f) => `${BASE}/scripts/${f}`),
   // Tipografías e iconos locales: la interfaz se ve igual sin conexión.
   ...['fuentes.css', 'plus-jakarta-sans-latin.woff2', 'plus-jakarta-sans-latin-ext.woff2',
     'jetbrains-mono-latin.woff2', 'jetbrains-mono-latin-ext.woff2']
     .map((f) => `${BASE}/librerias/fuentes/${f}`),
   ...['remixicon.css', 'remixicon.woff2'].map((f) => `${BASE}/librerias/remixicon/${f}`),
-  ...['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-32.png']
+  ...['icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png',
+    'apple-touch-icon.png', 'favicon-32.png']
     .map((f) => `${BASE}/imagenes/iconos/${f}`),
   `${MOTOR}/mapa1.css`,
   `${MOTOR}/mapa1.js`,
@@ -109,6 +114,9 @@ async function precargarPagina(ruta) {
     const res = await fetch(url, { credentials: 'same-origin', cache: 'no-cache' });
     if (res.ok && !res.redirected) {
       await guardar(esPagina(url) ? PAGINAS : ESTATICOS, url.href, res, pedidaEn);
+    } else {
+      // Un cuerpo sin leer retiene la conexión: con seis (el máximo por servidor) la instalación se atasca.
+      await res.body?.cancel();
     }
   } catch (err) {
     console.warn('[SW] Precarga pendiente:', ruta);

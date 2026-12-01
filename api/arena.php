@@ -18,16 +18,13 @@
 ini_set('display_errors', '0');
 session_start();
 
-const SEGUNDOS_ONLINE = 20;
-const DURACION_SEGUNDOS = 60;
-const TOTAL_RETOS = 3;
+require_once __DIR__ . '/../jugador.php';   // SEGUNDOS_ONLINE, DURACION_SEGUNDOS, TOTAL_RETOS y BP_ARENA
+
 const VIGENCIA_INVITACION_MS = 19000;   // 15 s en pantalla + margen del polling
 const VIGENCIA_PREPARACION_MS = 30000;  // aceptada pero sin retos: algo falló
 const ESPERA_MAXIMA_INICIO_MS = 10000;  // por si el rival tarda en abrir la arena
 const CUENTA_REGRESIVA_MS = 3500;       // desde que ambos están presentes
 const GRACIA_MS = 1500;                 // respuestas enviadas justo al límite
-// Puntos de Batalla (BP): economía aparte de la XP de mapa. "derrota" premia haber participado.
-const BP_ARENA = ['victoria' => 50, 'empate' => 20, 'derrota' => 5];
 
 function responder(int $codigo, array $datos): void
 {

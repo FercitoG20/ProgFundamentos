@@ -37,7 +37,7 @@ $pagina_actual = 'login';
                 <div class="login-hero">
                     <img class="login-logo" src="/AppCurso/imagenes/iconos/icon-192.png" alt="" width="96" height="96">
                     <h1>Prog<span class="outline">Fundamentos</span></h1>
-                    <p>Inicia sesión para acceder al contenido de tu curso: temario, proyectos y recursos interactivos.</p>
+                    <p>Inicia sesión para acceder al contenido de tu curso: temario, retos y recursos interactivos.</p>
                     <div class="login-chips">
                         <span class="chip"><i class="ri-lightbulb-line" aria-hidden="true"></i> Lógica</span>
                         <span class="chip"><i class="ri-book-open-line" aria-hidden="true"></i> Recursos</span>

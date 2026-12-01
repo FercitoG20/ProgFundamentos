@@ -26,7 +26,8 @@ export function crearPodio({ contenedor, lienzo, lista }) {
         etiquetas.forEach(({ item, nombre, detalle }, i) => {
             const j = top[i];
             nombre.textContent = j ? `@${j.username}` : 'Puesto libre';
-            nombre.title = j ? `@${j.username} · ${j.player_id}` : '';
+            // La portada pública no entrega el #PF a los visitantes.
+            nombre.title = j ? [`@${j.username}`, j.player_id].filter(Boolean).join(' · ') : '';
             detalle.textContent = j ? `${j.bp.toLocaleString('es-MX')} BP` : '—';
             item.classList.toggle('yo', !!j?.yo);
         });

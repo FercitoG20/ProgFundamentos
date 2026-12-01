@@ -13,12 +13,6 @@ $motor = '/AppCurso/cursos/PrimerG';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?php echo $g['nombre']; ?> | ProgFundamentos</title>
-    <link rel="manifest" href="/AppCurso/manifest.json">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <meta name="apple-mobile-web-app-title" content="ProgFundamentos">
-    <link rel="apple-touch-icon" sizes="180x180" href="/AppCurso/imagenes/iconos/apple-touch-icon.png">
     <?php include __DIR__ . '/../../../cabeza.php'; ?>
     <link rel="stylesheet" href="<?php echo $motor; ?>/motor/motor.css">
     <script src="/AppCurso/librerias/three.min.js" defer></script>

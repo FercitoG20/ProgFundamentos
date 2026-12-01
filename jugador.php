@@ -14,6 +14,13 @@ const XP_REQUISITO = [2 => 300, 3 => 500];
 const XP_POR_RETO = 10;
 const XP_PRIMER_INTENTO = 5;
 
+// Reglas de la Arena 1v1: las aplica api/arena.php y las explica la portada.
+const SEGUNDOS_ONLINE = 20;      // en línea = actividad en este margen
+const DURACION_SEGUNDOS = 60;
+const TOTAL_RETOS = 3;
+// Puntos de Batalla (BP): economía aparte de la XP de mapa. "derrota" premia haber participado.
+const BP_ARENA = ['victoria' => 50, 'empate' => 20, 'derrota' => 5];
+
 /** De mayor a menor: el rango es el primero cuyo mínimo alcanzan los BP. */
 const RANGOS = [
     ['clave' => 'diamante', 'nombre' => 'Diamante', 'desde' => 2000],

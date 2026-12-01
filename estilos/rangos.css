@@ -1,9 +1,9 @@
-/* Colores e insignia de los rangos de Arena (clasificacion.php y estadisticas.php). */
+/* Colores e insignia de los rangos de Arena (clasificacion.php, estadisticas.php y home.php). */
 
-body.clasificacion, body.estadisticas {
+body.clasificacion, body.estadisticas, body.portada {
     --oro: #FBBF24; --plata: #CBD5E1; --bronce: #F08A4B; --platino: #7DD3FC; --diamante: #C4A5FF;
 }
-:root[data-theme="light"] :is(body.clasificacion, body.estadisticas) {
+:root[data-theme="light"] :is(body.clasificacion, body.estadisticas, body.portada) {
     --oro: #92580A; --plata: #475569; --bronce: #9A3412; --platino: #0E7490; --diamante: #6D28D9;
 }
 

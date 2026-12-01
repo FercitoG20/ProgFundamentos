@@ -47,9 +47,9 @@ $valor = fn(string $campo) => htmlspecialchars($flash['valores'][$campo] ?? '');
                 <div class="login-hero">
                     <img class="login-logo" src="/AppCurso/imagenes/iconos/icon-192.png" alt="" width="96" height="96">
                     <h1>Únete a <span class="outline">Nosotros</span></h1>
-                    <p>Crea tu cuenta para guardar tu progreso, participar en proyectos y acceder a recursos exclusivos.</p>
+                    <p>Crea tu cuenta para guardar tu progreso, competir en la Arena y acceder a recursos exclusivos.</p>
                     <div class="login-chips">
-                        <span class="chip"><i class="ri-rocket-line" aria-hidden="true"></i> Proyectos</span>
+                        <span class="chip"><i class="ri-code-s-slash-line" aria-hidden="true"></i> Compilador</span>
                         <span class="chip"><i class="ri-graduation-cap-line" aria-hidden="true"></i> Certificados</span>
                     </div>
                 </div>

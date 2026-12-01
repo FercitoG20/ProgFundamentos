@@ -27,6 +27,7 @@ function mostrar(nombre) {
     chip.title = texto;
     chip.setAttribute('aria-label', texto);
     chip.hidden = false;
+    window.dispatchEvent(new CustomEvent('pf:red', { detail: nombre }));
 }
 
 function conSesion() {

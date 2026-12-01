@@ -1,0 +1,239 @@
+/* Compilador Multi-Lenguaje (Navegaciones/compilador.php). Los colores salen de tema.css. */
+
+.comp { width: 100%; padding: 8px max(var(--margen), env(safe-area-inset-right)) 0 max(var(--margen), env(safe-area-inset-left)); }
+
+.comp-titulo { margin-bottom: 16px; text-align: center; }
+.comp-titulo h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+.comp-titulo p { margin: 6px 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+
+/* ---------- Lenguajes ---------- */
+
+.comp-lenguajes {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 6px;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    scrollbar-width: thin;
+}
+.comp-lenguajes button {
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.comp-lenguajes button i { font-size: 1.1rem; }
+.comp-lenguajes button:hover { background: var(--bg-hover); color: var(--text-primary); }
+.comp-lenguajes button[aria-selected="true"] {
+    background: var(--gradient-primary);
+    color: var(--on-primary);
+    box-shadow: 0 10px 22px -14px var(--primary), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.comp-lenguajes button:focus-visible { outline-offset: -3px; }
+
+/* ---------- Distribución ---------- */
+
+.comp-taller {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 14px;
+    /* Lo que queda bajo la barra, el título y los lenguajes: el botón Ejecutar se ve sin desplazarse. */
+    height: clamp(480px, calc(100vh - 262px), 920px);
+    height: clamp(480px, calc(100dvh - 262px), 920px);
+}
+.comp-taller section { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; border-radius: var(--radius); }
+.comp-lateral { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; min-width: 0; min-height: 0; }
+
+.comp-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 52px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--glass-border);
+}
+.comp-barra > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp-barra strong, .comp-barra label, .comp-barra h2 {
+    display: inline-flex; align-items: center; gap: 8px; margin: 0;
+    color: var(--text-primary); font-size: 0.85rem; font-weight: 700;
+}
+.comp-barra i { color: var(--accent-text); }
+.comp-barra h2 small { color: var(--text-muted); font-size: 0.7rem; font-weight: 400; }
+
+.comp-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 40px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.comp-boton:hover { border-color: var(--glass-border-strong); background: var(--bg-hover); }
+.comp-boton.copiado { border-color: var(--success); }
+.comp-boton.copiado i { color: var(--success); }
+
+/* ---------- Editor ---------- */
+
+/* Los números y el texto comparten tipografía e interlineado para ir alineados. */
+.comp-codigo {
+    --letra: 14px;
+    --linea: 22px;
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    background: var(--bg-inset);
+}
+.comp-codigo pre, .comp-codigo textarea {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--letra);
+    line-height: var(--linea);
+    font-variant-ligatures: none;
+}
+.comp-codigo pre {
+    flex: none;
+    min-width: 52px;
+    padding: 12px 10px 48px;        /* el margen inferior compensa la barra de desplazamiento horizontal */
+    overflow: hidden;
+    border-right: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    text-align: right;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.comp-codigo textarea {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 12px 14px;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    resize: none;
+    background: transparent;
+    color: var(--text-primary);
+    caret-color: var(--accent);
+    white-space: pre;
+    overflow-wrap: normal;
+    -moz-tab-size: 4;
+    tab-size: 4;
+}
+.comp-codigo textarea:focus-visible, .comp-entrada textarea:focus-visible, .comp-consola pre:focus-visible { outline-offset: -2px; }
+
+.comp-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--glass-border);
+}
+.comp-acciones .btn-action { min-height: 46px; padding: 0 22px; font-size: 0.92rem; }
+.comp-acciones .btn-action:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.comp-acciones small { color: var(--text-muted); font-size: 0.74rem; }
+kbd {
+    padding: 1px 6px;
+    border: 1px solid var(--glass-border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+}
+
+/* ---------- Entrada y consola ---------- */
+
+.comp-entrada textarea {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    max-height: 260px;
+    padding: 10px 14px;
+    border: 0;
+    resize: vertical;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.comp-entrada textarea::placeholder { color: var(--text-muted); }
+
+.comp-consola pre {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    background: var(--bg-inset);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.comp-consola pre:empty::before { content: attr(data-vacia); color: var(--text-muted); }
+.comp-consola .err { color: var(--danger); }
+.comp-consola .aviso { color: var(--warning); }
+.comp-consola .info { color: var(--text-muted); font-style: italic; }
+
+.comp-estado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.74rem;
+}
+.comp-estado span { padding: 3px 10px; border: 1px solid var(--glass-border); border-radius: 999px; color: var(--text-secondary); }
+.comp-estado .bien { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+.comp-estado .mal { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+
+.comp-nota { margin: 14px 0 0; color: var(--text-muted); font-size: 0.78rem; text-align: center; }
+
+/* ---------- Adaptación ---------- */
+
+@media (max-width: 980px) {
+    .comp-taller { grid-template-columns: minmax(0, 1fr); height: auto; }
+    .comp-codigo { flex: none; height: clamp(300px, 55vh, 620px); height: clamp(300px, 55dvh, 620px); }
+    .comp-lateral { grid-template-rows: auto auto; }
+    .comp-consola pre { flex: none; height: clamp(220px, 40vh, 420px); height: clamp(220px, 40dvh, 420px); }
+}
+
+@media (max-width: 640px) {
+    .comp-titulo p { font-size: 0.85rem; }
+    .comp-lenguajes button { padding: 0 12px; }
+    /* En pantallas angostas los botones de la barra quedan como iconos (con nombre accesible). */
+    .comp-boton:not(#comp-ejemplo) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .comp-boton { position: relative; min-width: 44px; min-height: 44px; }
+    .comp-acciones .btn-action { width: 100%; }
+}
+
+/* En pantallas táctiles, menos de 16px hace que iOS amplíe la página al enfocar. Sin teclado físico sobran los atajos. */
+@media (pointer: coarse) {
+    .comp-codigo { --letra: 16px; --linea: 24px; }
+    .comp-entrada textarea { font-size: 16px; }
+    .comp-acciones small { display: none; }
+}

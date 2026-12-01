@@ -1,2 +1,4 @@
 # Clave privada de la API de IA
 config_ia.php
+# Token del respaldo del compilador
+config_compilador.php

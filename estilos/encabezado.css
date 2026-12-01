@@ -22,7 +22,7 @@
     border-radius: 11px;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 18px -8px var(--accent);
 }
-.main-title { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
+.main-title { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
 .main-title .highlight { color: var(--accent-text); }
 
 .nav-user {
@@ -129,6 +129,8 @@
     text-align: center;
 }
 .footer-fijo p { margin: 0; }
+.footer-fijo a { color: var(--accent-text); text-decoration: none; }
+.footer-fijo a:hover { text-decoration: underline; }
 
 /* ---------- Pantallas de aplicación (mapa y retos): barra y pie ocupan su propia fila ---------- */
 
@@ -161,11 +163,6 @@ body.app .footer-fijo {
     .nav-menu .btn-action { padding: 0 12px; }
     .nav-menu .btn-theme { margin-left: 4px; margin-right: 4px; }
     .main-title { font-size: 0.9rem; }
-}
-
-/* En la franja más justa el isotipo basta: así caben el @username y el #PF completos. */
-@media (min-width: 1181px) and (max-width: 1260px) {
-    .brand .main-title { display: none; }
 }
 
 @media (max-width: 1180px) {
@@ -202,7 +199,7 @@ body.app .footer-fijo {
     .navbar { gap: 8px; padding: 0 10px; }
     .brand { gap: 8px; margin-right: auto; }
     .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
-    .main-title { font-size: 0.82rem; }
+    .main-title { font-size: clamp(0.85rem, 3.5vw, 1.05rem); }
     /* El nombre pasa al menú para que el logo y el título quepan siempre. */
     .nav-user { display: none; }
     .nav-menu { width: 100%; }
@@ -219,7 +216,7 @@ body.app .footer-fijo {
     .navbar { gap: 6px; padding: 0 8px; }
     .brand { gap: 6px; }
     .brand-mark { width: 30px; height: 30px; }
-    .main-title { font-size: 0.72rem; letter-spacing: 0; }
+    .main-title { letter-spacing: 0; }
     .mobile-menu-btn { width: 40px; height: 40px; }
 }
 
